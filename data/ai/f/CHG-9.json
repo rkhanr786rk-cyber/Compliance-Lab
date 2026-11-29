@@ -1,24 +1,25 @@
 {
- "purpose": "Form CHG-9 is used for the registration of creation or modification of a charge relating to debentures.",
- "who": "The company and the charge holder, or insolvency resolution professional, resolution professional, or liquidator for companies under resolution or liquidation",
- "when": "Within a period of thirty days of the date of creation or modification of charge",
+ "purpose": "Form CHG-9 is used for the registration of creation or modification of charges relating to debentures, or for filing by a charge-holder when a company fails to register it, or for signing by an insolvency professional, resolution professional, or liquidator for companies under resolution or liquidation.",
+ "who": "The company and the charge-holder, or the charge-holder upon company failure, or the insolvency resolution professional, resolution professional, or liquidator for companies under resolution or liquidation",
+ "when": "Within a period of thirty days of the date of creation or modification of charge, or within the period as specified in section 77",
  "steps": [
-  "Prepare particulars of the charge and a copy of the instrument creating or modifying the charge.",
-  "Ensure Form CHG-9 is duly signed by the company and the charge holder, or by the insolvency resolution professional, resolution professional, or liquidator for companies under resolution or liquidation.",
-  "File Form CHG-9 with the Registrar along with the fee within thirty days of the date of creation or modification of the charge.",
-  "If not filed within thirty days, file within the period specified in section 77 on payment of additional fee or advalorem fee as prescribed."
+  "Prepare the particulars of the charge together with a copy of the instrument creating or modifying the charge.",
+  "Ensure the form is duly signed by the company and the charge-holder, or by the insolvency resolution professional, resolution professional, or liquidator if under resolution or liquidation.",
+  "File Form CHG-9 with the Registrar along with the required fee within thirty days of creation or modification, or within the period specified in section 77.",
+  "If filed by the charge-holder due to company failure, submit the particulars and instrument in Form CHG-9.",
+  "For belated filings, include a supporting declaration from the company signed by its company secretary or a director stating that the late filing does not adversely affect the rights of other intervening creditors."
  ],
  "checklist": [
   "Particulars of the charge",
-  "Copy of the instrument creating or modifying the charge for debentures",
-  "Signatures of the company and the charge holder, or the insolvency resolution professional, resolution professional, or liquidator where applicable",
-  "Fee, additional fee, or advalorem fee as applicable"
+  "A copy of the instrument creating or modifying the charge",
+  "Signatures of the company and the charge-holder, or the appropriate insolvency resolution professional, resolution professional, or liquidator",
+  "Declaration from the company signed by its company secretary or a director for belated filings"
  ],
  "attachments": [
-  "Copy of the instrument creating or modifying the charge"
+  "A copy of the instrument creating or modifying the charge"
  ],
  "watch": "Not stated in the Rules text",
- "h": "f6b5366b70a0",
+ "h": "82ce92477b06",
  "m": "gemini-3.5-flash-lite",
- "d": "2026-11-16"
+ "d": "2026-11-29"
 }

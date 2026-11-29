@@ -1,24 +1,24 @@
 {
- "purpose": "Form DPT-3 is used by companies to file a return of deposit or particulars of transactions not considered as deposit or both. It is also used to file details of monies accepted from members by a specified IFSC public company or a private company.",
- "who": "Every company to which these rules apply (other than Government company for certain specific returns).",
- "when": "On or before the 30th day of June of every year (or within ninety days from 31st March, 2019 for the specific one-time return under Rule 16A(3)).",
+ "purpose": "Form DPT-3 is used for filing a return of deposit or particulars of transactions not considered as deposit or both, including details of monies accepted from members by certain companies and a onetime return of outstanding receipt of money or loans.",
+ "who": "Every company to which these rules apply (except government companies as specified for certain returns).",
+ "when": "On or before the 30th day of June of every year, or within ninety days from 31st March, 2019 for the onetime return.",
  "steps": [
-  "Gather the required information and particulars as on the 31st day of March of that year.",
+  "Gather the required information and particulars as on the 31st day of March of the year.",
   "Ensure the information is duly audited by the auditor of the company.",
-  "Obtain the declaration from the auditor to be submitted in Form DPT-3.",
-  "File the return in Form DPT-3 with the Registrar along with the required fee."
+  "Prepare the declaration to be submitted by the auditor in Form DPT-3.",
+  "File the return in Form DPT-3 with the Registrar along with the required fee.",
+  "For specific private companies accepting monies under Rule 3, file the details of monies so accepted to the Registrar in Form DPT-3."
  ],
  "checklist": [
-  "Information contained as on the 31st day of March of that year",
-  "Audit of the information by the auditor of the company",
+  "Information contained as on the 31st day of March of the year",
+  "Audited information by the auditor of the company",
   "Declaration by the auditor to be submitted in Form DPT-3",
-  "Fee as provided in the Companies (Registration Offices and Fees) Rules, 2014"
+  "Fee as provided in the Companies (Registration Offices and Fees) Rules, 2014",
+  "Details of monies accepted from members if applicable"
  ],
- "attachments": [
-  "Declaration by the auditor"
- ],
- "watch": "Every company must file the return on or before the 30th day of June of every year.",
- "h": "20141d204bc4",
+ "attachments": [],
+ "watch": "Contravention of the rules may attract punishment with a fine extending to five thousand rupees and a further fine for continuing contraventions.",
+ "h": "294d2949e477",
  "m": "gemini-3.5-flash-lite",
- "d": "2026-11-16"
+ "d": "2026-11-29"
 }

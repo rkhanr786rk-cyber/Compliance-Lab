@@ -28,28 +28,28 @@
   "d": "2026-11-11"
  },
  "4": {
-  "summary": "This rule explains how certain companies must file their cost audit report and related documents with the Central Government. Companies required to submit this report must use a specific digital format known as XBRL. The filing must be done using e-Form CRA-4 for financial years starting on or after April 1, 2014.",
+  "summary": "This rule explains how certain companies must file their cost audit reports and related documents with the Central Government. Companies that need to send these reports must use a specific electronic format and form. This applies to financial years starting on or after April 1, 2014.",
   "points": [
-   "Applies to companies required to furnish a cost audit report to the Central Government.",
-   "Filings must use the XBRL taxonomy given in Annexure-III.",
-   "Must be submitted using e-Form CRA-4.",
-   "Applies to financial years starting on or after April 1, 2014."
+   "Applies to companies required to furnish a cost audit report and other documents to the Central Government.",
+   "Must use the XBRL taxonomy given in Annexure-III.",
+   "Filing must be done using e-Form CRA-4.",
+   "Applies for financial years commencing on or after 1st April, 2014."
   ],
-  "example": "Meera Textiles Private Limited is required to submit a cost audit report and other documents to the Central Government. To follow the rules correctly for its financial year, the company prepares its report using the specified XBRL taxonomy. It submits the required information through e-Form CRA-4 as mandated by the law.",
+  "example": "Alpha Motors Private Limited is required to furnish a cost audit report to the Central Government. To comply with the rules, the company prepares its report and other required documents for the financial year. Instead of submitting paper copies or general digital files, Alpha Motors Private Limited files the report using the specified XBRL taxonomy in e-Form CRA-4.",
   "terms": [
    {
     "term": "XBRL taxonomy",
-    "meaning": "A specific electronic dictionary and format used for business and financial reporting."
+    "meaning": "A standardized electronic dictionary or format used to report business and financial data."
    },
    {
     "term": "e-Form CRA-4",
-    "meaning": "An electronic form designated for filing cost audit reports and related documents."
+    "meaning": "A specific electronic form designated for filing cost audit reports and related documents."
    }
   ],
-  "watch": "Make sure to use the exact electronic form and taxonomy specified in the rules for your cost audit filing.",
-  "h": "248e7f952d69",
+  "watch": "Make sure to use the exact electronic form and taxonomy specified rather than submitting documents in a standard format.",
+  "h": "cb0ed22b6bbb",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "This rule gives a short title to the rules about filing company documents in a specific digital language. It states that these rules start working as soon as they are published in the official government publication. No extra details are provided in the text.",

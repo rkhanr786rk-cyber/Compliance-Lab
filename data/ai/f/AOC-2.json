@@ -1,20 +1,20 @@
 {
- "purpose": "Form AOC-2 is used to contain the particulars of contracts or arrangements with related parties referred to in sub-section (1) of section 188.",
+ "purpose": "Form AOC-2 is used to contain the particulars of contracts or arrangements with related parties referred to in sub-section (1) of section 188 within the Board's Report.",
  "who": "Not stated in the Rules text",
  "when": "Not stated in the Rules text",
  "steps": [
-  "Identify contracts or arrangements with related parties referred to in sub-section (1) of section 188.",
-  "Prepare the particulars of these related party contracts or arrangements.",
-  "Include the particulars in the Form AOC-2.",
-  "Include Form AOC-2 in the Report of the Board."
+  "Prepare the stand alone financial statements of the company.",
+  "Identify particulars of contracts or arrangements with related parties referred to in sub-section (1) of section 188.",
+  "Include the particulars of related party contracts or arrangements in e-Form AOC-2.",
+  "Incorporate the Form AOC-2 details into the Report of the Board."
  ],
  "checklist": [
-  "Particulars of contracts or arrangements with related parties referred to in section 188(1)",
-  "Stand alone financial statements of the company"
+  "Stand alone financial statements of the company",
+  "Particulars of contracts or arrangements with related parties under section 188(1)"
  ],
  "attachments": [],
  "watch": "Not stated in the Rules text",
- "h": "bedea693515b",
+ "h": "88a07c06470e",
  "m": "gemini-3.5-flash-lite",
- "d": "2026-11-16"
+ "d": "2026-11-29"
 }

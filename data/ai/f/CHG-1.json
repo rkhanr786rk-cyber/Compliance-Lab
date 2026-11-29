@@ -1,25 +1,25 @@
 {
- "purpose": "Form CHG-1 is used for the registration of creation or modification of charges other than debentures, or for belated applications to the Registrar.",
- "who": "The company and the charge holder, or the charge-holder in case of default, or the insolvency resolution professional, resolution professional, or liquidator for companies under resolution or liquidation.",
+ "purpose": "Form CHG-1 is used for the registration of the creation or modification of a charge for other than debentures, or by a charge-holder when the company fails to do so.",
+ "who": "The company and the charge holder, the charge-holder if the company fails to register, or the insolvency resolution professional, resolution professional, or liquidator for companies under resolution or liquidation.",
  "when": "Within a period of thirty days of the date of creation or modification of charge, or within the period specified in section 77.",
  "steps": [
-  "Prepare particulars of the charge in Form No. CHG-1.",
-  "Include a copy of the instrument creating or modifying the charge.",
-  "Ensure the form is duly signed by the company and the charge holder, or by the insolvency resolution professional, resolution professional, or liquidator if under resolution or liquidation.",
-  "File the form with the Registrar along with the required fee."
+  "Prepare the particulars of the charge together with a copy of the instrument, if any, creating or modifying the charge.",
+  "Have the form duly signed by the company and the charge holder, or by the insolvency resolution professional, resolution professional, or liquidator for companies under resolution or liquidation.",
+  "Attach a copy of every instrument evidencing any creation or modification of charge verified as required by the rules.",
+  "File the form with the Registrar along with the fee."
  ],
  "checklist": [
   "Particulars of the charge",
-  "Copy of the instrument creating or modifying the charge",
-  "Signatures of the company and the charge holder",
-  "Declaration from the company signed by its company secretary or a director for belated filings"
+  "A copy of the instrument creating or modifying the charge, if any",
+  "Verification certificate for the instrument",
+  "Declaration from the company signed by its company secretary or a director if it is a belated filing"
  ],
  "attachments": [
-  "A copy of the instrument creating or modifying the charge",
-  "Declaration from the company signed by its company secretary or a director for belated filings"
+  "A copy of the instrument creating or modifying the charge, if any",
+  "Declaration from the company signed by its company secretary or a director for belated filing"
  ],
- "watch": "Belated filing declarations must state that the filing shall not adversely affect the rights of any other intervening creditors.",
- "h": "edc62f5c7021",
+ "watch": "For companies under resolution or liquidation, the form must be signed by the insolvency resolution professional, resolution professional, or liquidator.",
+ "h": "a7a44c97c837",
  "m": "gemini-3.5-flash-lite",
- "d": "2026-11-16"
+ "d": "2026-11-29"
 }

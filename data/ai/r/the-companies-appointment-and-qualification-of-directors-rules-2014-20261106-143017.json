@@ -473,31 +473,31 @@
   "d": "2026-11-13"
  },
  "17": {
-  "summary": "Every company must keep a register at its registered office containing specific personal details and security holdings of its directors and key managerial personnel. The company must also file a return with the Registrar for any appointments or changes regarding these individuals. This rule ensures proper record-keeping of company management and their shares.",
+  "summary": "Every company must keep a register of its directors and key managerial personnel at its registered office. This register must contain personal details, contact information, and details of any securities they hold in the company or its related groups. Companies are also required to file a return with the Registrar of Companies whenever a director or key managerial person is appointed or changes.",
   "points": [
-   "Companies must keep a register of directors and key managerial personnel at their registered office.",
-   "The register must include personal details like names, addresses, dates of birth, and security holdings.",
-   "Details of securities held in the company, holding companies, subsidiaries, and associates must be recorded.",
-   "A return of particulars for appointments or changes must be filed with the Registrar using Form DIR-12."
+   "Companies must keep a register of directors and key managerial personnel at the registered office.",
+   "The register includes personal particulars like names, dates of birth, addresses, and identification numbers.",
+   "The register must also record details of securities held in the company, holding companies, subsidiaries, and associates.",
+   "A return of appointment or changes must be filed with the Registrar in Form DIR-12."
   ],
-  "example": "Meera Textiles Private Limited appointed a new director, Mr. Sharma. The company immediately recorded his full name, residential address, date of birth, and other required personal particulars in their official register kept at the registered office. They also noted the details of the company shares he owns. Within thirty days of his appointment, Meera Textiles filed Form DIR-12 with the Registrar to report this change.",
+  "example": "Meera Textiles Private Limited keeps a register at its registered office for all its directors and key managerial personnel. When Director Mr. Sharma acquires shares in the company, the specific details of these securities, including the date of acquisition, price paid, and mode of holding, are recorded in this register. Later, when a new manager is appointed, Meera Textiles Private Limited files the required return in Form DIR-12 with the Registrar.",
   "terms": [
    {
     "term": "Key managerial personnel",
-    "meaning": "Top executives of a company such as the chief executive officer, managing director, company secretary, or chief financial officer."
+    "meaning": "Top corporate officers such as the chief executive officer, company secretary, or chief financial officer."
+   },
+   {
+    "term": "Securities",
+    "meaning": "Financial instruments like shares or bonds issued by a company."
    },
    {
     "term": "Dematerialized form",
-    "meaning": "Holding securities electronically in an account rather than on physical paper certificates."
-   },
-   {
-    "term": "Cessation",
-    "meaning": "The event or date when a person stops holding an office or position."
+    "meaning": "Holding securities electronically rather than on physical paper certificates."
    }
   ],
-  "watch": "People often confuse keeping the internal register at the registered office with filing the official return to the Registrar.",
-  "h": "6a3ad3e2d803",
+  "watch": "Note that holding a Director Identification Number is optional for key managerial personnel.",
+  "h": "9da7110405d4",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-13"
+  "d": "2026-11-29"
  }
 }

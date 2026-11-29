@@ -1,21 +1,22 @@
 {
- "purpose": "Form CHG-4 is used to give intimation to the Registrar of the payment or satisfaction in full of any charge registered under Chapter VI.",
- "who": "A company or charge holder (or for companies under resolution or liquidation, signed by the Insolvency resolution professional, resolution professional, or liquidator).",
- "when": "Within a period of three hundred days from the date of the payment or satisfaction in full of any charge registered under Chapter VI.",
+ "purpose": "Form CHG-4 is used by a company or charge holder to give intimation of the payment or satisfaction in full of any charge registered under Chapter VI to the Registrar.",
+ "who": "A company or charge holder (or insolvency resolution professional, resolution professional, or liquidator for companies under resolution or liquidation)",
+ "when": "Within a period of three hundred days from the date of the payment or satisfaction in full of any charge registered under Chapter VI",
  "steps": [
-  "Ensure payment or satisfaction in full of the charge has occurred.",
+  "Determine the date of payment or satisfaction in full of the charge.",
   "Prepare Form CHG-4.",
-  "Include the required fee.",
-  "Give intimation of the payment or satisfaction to the Registrar."
+  "Ensure the form is signed by the insolvency resolution professional, resolution professional, or liquidator if the company is under resolution or liquidation.",
+  "Submit Form CHG-4 to the Registrar along with the fee."
  ],
  "checklist": [
-  "Form CHG-4",
-  "Details of the payment or satisfaction in full of the charge",
-  "Required fee"
+  "Verify that payment or satisfaction in full of the charge has occurred.",
+  "Check that Form CHG-4 is used.",
+  "Confirm the filing is done within a period of three hundred days from the date of payment or satisfaction.",
+  "Ensure the proper signature of the insolvency resolution professional, resolution professional, or liquidator is obtained if the company is under resolution or liquidation."
  ],
  "attachments": [],
- "watch": "Intimation must be given within a period of three hundred days from the date of the payment or satisfaction in full.",
- "h": "4d12dc361f4a",
+ "watch": "Not stated in the Rules text",
+ "h": "9efd78e07aa2",
  "m": "gemini-3.5-flash-lite",
- "d": "2026-11-16"
+ "d": "2026-11-29"
 }

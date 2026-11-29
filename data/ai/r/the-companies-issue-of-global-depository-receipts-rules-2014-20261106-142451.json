@@ -29,31 +29,31 @@
   "d": "2026-11-11"
  },
  "9": {
-  "summary": "This rule explains that normal laws for public share issues do not apply when a company issues depository receipts. The document used to offer these receipts is also not treated as a standard prospectus. Until the receipts are redeemed, only the name of the overseas depository bank is listed in the company's member register.",
+  "summary": "This rule explains that general company laws regarding public issues and prospectuses do not apply when a company issues depository receipts. It also states that the offer document for depository receipts is not a prospectus. Finally, it requires the name of the overseas depository bank to stay in the company's Register of Members until the receipts are redeemed.",
   "points": [
-   "Public issue rules of the Act do not apply to depository receipts.",
-   "The offer document for depository receipts is not a prospectus.",
-   "The overseas depository bank's name goes into the Register of Members until the receipts are redeemed."
+   "Rules about public issue of shares or debentures do not apply to issuing depository receipts.",
+   "A depository receipts offer document is not treated as a prospectus under the Act.",
+   "The name of the overseas depository bank must be kept in the company's Register of Members until the depository receipts are redeemed."
   ],
-  "example": "Meera Textiles Private Limited decides to issue depository receipts. The company prepares an offer document for this process. Instead of treating this paper like a standard public prospectus, the regular prospectus rules do not apply to it. Meanwhile, the company updates its Register of Members to show the name of the overseas depository bank, and this name stays there until the depository receipts are fully redeemed.",
+  "example": "Meera Textiles Private Limited decides to issue depository receipts. The company prepares an offer document for this issue. According to the rule, this document is not treated as a prospectus. Furthermore, until the depository receipts are redeemed, the name of the overseas depository bank is entered in the Register of Members of Meera Textiles Private Limited.",
   "terms": [
    {
     "term": "Prospectus",
-    "meaning": "An official document inviting the public to buy shares or debentures."
+    "meaning": "An official document inviting people to buy shares or debentures."
    },
    {
-    "term": "Redemption",
-    "meaning": "The act of buying back or clearing out an investment or financial instrument."
+    "term": "Depository Receipts",
+    "meaning": "Financial instruments representing underlying shares."
    },
    {
     "term": "Register of Members",
-    "meaning": "An official book kept by a company that records the details of its members."
+    "meaning": "An official list of a company's members or shareholders."
    }
   ],
-  "watch": "People often confuse a depository receipts offer document with a regular company prospectus, but this rule clarifies they are not treated the same.",
-  "h": "86a7c68461d7",
+  "watch": "Do not assume that normal prospectus rules apply to depository receipt offer documents.",
+  "h": "dfc604f022ac",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "This rule gives a short name to these specific regulations and states when they officially start. It tells us that these rules are called the Companies (Issue of Global Depository Receipts) Rules, 2014. They became active on the 1st day of April, 2014.",

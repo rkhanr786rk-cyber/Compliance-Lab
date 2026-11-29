@@ -50,26 +50,27 @@
   "d": "2026-11-11"
  },
  "6": {
-  "summary": "This rule explains how an official document called a letter of request is sent. It states that the sending must happen in the exact way decided by the Ministry of Corporate Affairs. The text provided is very short and does not give details about who receives the letter or why.",
+  "summary": "This rule simply states how a letter of request must be sent. It must be sent in the way that the Ministry of Corporate Affairs decides. No other details are provided in the text.",
   "points": [
-   "The letter of request must be transmitted.",
-   "The transmission must follow the manner specified by the Ministry of Corporate Affairs."
+   "A letter of request is used under the law.",
+   "It must be sent in a specific manner.",
+   "The Ministry of Corporate Affairs decides how it is transmitted."
   ],
-  "example": "An inspector appointed under the Companies Act, 2013 needs to send a letter of request related to an ongoing inquiry into Meera Textiles Private Limited. To do this correctly, the inspector checks the official guidelines issued by the Ministry of Corporate Affairs to find out the proper method for sending the document. The inspector then uses that exact specified manner to transmit the letter of request.",
+  "example": "An inspector appointed to investigate Alpha Trading Private Limited needs to send a letter of request abroad. To ensure it is done correctly, the inspector checks the official guidelines provided by the Ministry of Corporate Affairs to find out the exact method for sending this document.",
   "terms": [
    {
     "term": "Letter of request",
-    "meaning": "An official written document asking for information or assistance."
+    "meaning": "A formal document asking for help or information, often sent to authorities in another place."
    },
    {
-    "term": "Transmit",
-    "meaning": "To send or pass something from one place or person to another."
+    "term": "Transmitted",
+    "meaning": "Sent or passed on from one person or place to another."
    }
   ],
-  "watch": "Do not assume any specific method of sending the letter unless the Ministry officially states it.",
-  "h": "33d63bed748c",
+  "watch": "Do not assume any specific method or time limit for sending the letter, as the text does not mention them.",
+  "h": "2c191d873ea2",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "This rule gives a specific name to a set of regulations made under the Companies Act, 2013. It tells us that these rules start applying from a specific date. Because the text is very short, it does not explain how inspections or investigations are actually carried out.",

@@ -81,32 +81,32 @@
   "d": "2026-11-11"
  },
  "14": {
-  "summary": "This rule sets the requirements for companies issuing securities through a private placement. It covers shareholder approvals, limits on the number of people who can receive an offer, application procedures, and filing returns. It also restricts offers to bodies corporate or nationals from countries sharing a land border with India without prior approval.",
+  "summary": "A company must get shareholder approval by a special resolution before offering securities through a private placement. The offer can go to no more than two hundred persons in a financial year, and payments must come from the subscriber's bank account. Additionally, specific application forms must be used and a return of allotment must be filed with the Registrar.",
   "points": [
-   "A company must get prior approval from shareholders by a special resolution before making a private placement offer.",
-   "Offers cannot be made to more than two hundred persons in aggregate in a financial year, calculated individually for each kind of security.",
-   "The application letter must be serially numbered, addressed specifically to the person, and sent within thirty days of recording their name.",
-   "Payment for securities must come from the subscriber's bank account, and the company must keep records of it."
+   "Shareholders must approve the offer through a special resolution before the company makes a private placement.",
+   "Offers cannot be made to more than two hundred persons in aggregate in a financial year, counted separately for each kind of security.",
+   "Payment for securities must be made directly from the bank account of the person subscribing.",
+   "The company must send a serially numbered application form specifically addressed to the chosen person."
   ],
-  "example": "Meera Textiles Private Limited wanted to issue shares through a private placement to a select group of investors. The board passed a resolution and the company sought approval from its shareholders by a special resolution. The company prepared serially numbered application forms addressed specifically to each investor. They ensured the total number of persons did not exceed two hundred in the financial year. Each investor paid for their shares directly from their own bank account, and Meera Textiles maintained a complete record of the payments received.",
+  "example": "Meera Textiles Private Limited wanted to raise funds by offering equity shares to a select group of investors through a private placement. The board of directors ensured that the proposal received prior approval from the shareholders by a special resolution. They prepared a serially numbered application letter in Form PAS-4 and addressed it specifically to thirty chosen individuals. Each investor made their subscription payment directly from their own bank account. After the allotment, the company filed a return of allotment with the Registrar in Form PAS-3 within the required time.",
   "terms": [
    {
-    "term": "Private placement",
-    "meaning": "An offer or invitation to subscribe to securities made to a select group of persons by a company."
-   },
-   {
     "term": "Special resolution",
-    "meaning": "A resolution passed by a required majority of shareholders as specified in the Act."
+    "meaning": "A resolution passed by a high majority of votes of shareholders as required by the company law."
    },
    {
-    "term": "Debenture",
-    "meaning": "A type of debt instrument or security acknowledging a loan to a company."
+    "term": "Private placement",
+    "meaning": "An offer or invitation to subscribe to securities given to a select group of persons."
+   },
+   {
+    "term": "Securities",
+    "meaning": "Financial instruments like shares or debentures issued by a company."
    }
   ],
-  "watch": "Remember that the limit of two hundred persons is counted separately for each kind of security like equity shares, preference shares, or debentures.",
-  "h": "9e5b44ef8d73",
+  "watch": "Remember that the limit of two hundred persons is counted separately for each kind of security such as equity shares, preference shares, or debentures.",
+  "h": "2444199b3d39",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "This rule gives a short title to the rules about company prospectuses and the allotment of securities. It states that these rules officially started on the 1st day of April, 2014. The text is very short and only covers the name and the start date.",

@@ -111,27 +111,28 @@
   "d": "2026-11-11"
  },
  "10": {
-  "summary": "This rule deals with old applications or pending proceedings for closing down a company that were filed before the current rules started. If these old requests were kept on hold because information or documents were missing, they will be finished using the older rules once the needed details are given. The text mostly focuses on handling these past pending cases based on older laws.",
+  "summary": "This rule explains how companies can apply to remove their name from the official register using a specific form and fee. It sets conditions that a company must file its overdue financial and annual returns before making this application. Additionally, it restricts companies from filing this application after the Registrar has already issued a specific notice to remove the name.",
   "points": [
-   "Old applications or pending proceedings filed before the new rules will be processed after missing information is submitted.",
-   "The handling of these specific pending cases follows the rules made under the older Companies Act, 1956.",
-   "The process applies only if the authority is satisfied with the submitted information or document."
+   "An application to remove a company name must be made in Form STK-2 with the required fee.",
+   "A company must file all overdue financial statements and annual returns up to the year it stopped business before applying.",
+   "If the Registrar has already started removal action, the company must file all pending overdue returns before submitting Form STK-2.",
+   "Once the Registrar issues a notice in Form STK-7, the company is not allowed to file an application in Form STK-2."
   ],
-  "example": "Meera Textiles Private Limited had filed an old application for striking off its name before the current rules began. The Registrar of Companies kept the file pending because a specific document was missing. Once Meera Textiles Private Limited submitted the required document to the satisfaction of the authority, the pending proceeding was handled in accordance with the rules made under the Companies Act, 1956.",
+  "example": "Meera Textiles Private Limited stopped its business operations last year. Before closing down officially, the directors realized they had missed filing some financial statements and annual returns. To follow the rules, Meera Textiles Private Limited must file all those overdue returns first. After submitting those pending papers, they can proceed to apply for the removal of the company's name using the designated form and fee, provided the Registrar has not already issued a notice in Form STK-7.",
   "terms": [
    {
     "term": "Registrar of Companies",
     "meaning": "The government authority that keeps records of companies."
    },
    {
-    "term": "Striking off",
-    "meaning": "Removing the name of a company from the official register."
+    "term": "Overdue returns",
+    "meaning": "Required company reports that were not filed on time."
    }
   ],
-  "watch": "People might confuse these old transition rules with the brand new application process under current forms.",
-  "h": "e8daacb4e5ec",
+  "watch": "People often get confused about whether they can file the removal application after a removal notice has already been issued by the Registrar.",
+  "h": "fd55ccd43b76",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "This rule gives a short name to the set of rules used for removing company names from the official register. It also tells us when these rules start to apply. Because the text is very short, it only explains the title and the start date of the rules.",

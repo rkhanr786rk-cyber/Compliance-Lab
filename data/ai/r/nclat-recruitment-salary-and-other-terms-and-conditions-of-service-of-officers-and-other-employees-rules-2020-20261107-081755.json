@@ -393,26 +393,26 @@
   "d": "2026-11-12"
  },
  "17": {
-  "summary": "These rules do not cancel special benefits for certain groups. Any existing benefits for Scheduled Castes, Scheduled Tribes, and other special categories remain safe. The Central Government's orders on age relaxation and reservations continue to apply.",
+  "summary": "These rules do not cancel any special benefits given to certain groups of people. Benefits like reservations and age relaxations continue as decided by the Central Government. This protects the rights of special categories when jobs are filled.",
   "points": [
-   "Rules do not change reservations for special categories.",
-   "Age-limit relaxations remain protected.",
-   "Central Government orders on concessions still apply."
+   "Rules do not affect job reservations.",
+   "Age limits can still be relaxed for special groups.",
+   "Central Government orders on concessions remain fully valid."
   ],
-  "example": "When hiring staff for the National Company Law Appellate Tribunal, the management follows the new service rules. A candidate belonging to the Scheduled Castes applies for a position and claims an age-limit relaxation. Because the rules protect these special concessions based on Central Government orders, the tribunal properly grants the age relaxation to the candidate without any conflict.",
+  "example": "Aman applies for a job at the National Company Law Appellate Tribunal under a category reserved for Scheduled Castes. The hiring team checks his application. Even though normal recruitment rules apply, Aman receives the age relaxation promised to his community because these rules do not take away special benefits given by the Central Government.",
   "terms": [
    {
-    "term": "Saving",
-    "meaning": "A legal provision that keeps existing rights or rules safe and unchanged."
+    "term": "Reservation",
+    "meaning": "Setting aside a certain number of jobs or positions for specific groups of people."
    },
    {
-    "term": "Concession",
-    "meaning": "A special advantage or allowance given to a person or group."
+    "term": "Concessions",
+    "meaning": "Special favors or allowances given to help specific groups meet requirements more easily."
    }
   ],
-  "watch": "People often think new service rules cancel older reservation policies, but this rule protects them.",
-  "h": "6bfdf934abc2",
+  "watch": "Do not assume that these employment rules remove benefits given to reserved categories by the government.",
+  "h": "fc08d49e2829",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-12"
+  "d": "2026-11-29"
  }
 }

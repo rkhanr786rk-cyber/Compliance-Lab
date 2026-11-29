@@ -1,19 +1,20 @@
 {
- "purpose": "Form AOC-1 is used to provide the statement containing the salient feature of the financial statement of a company's subsidiary or subsidiaries, associate company or companies and joint venture or ventures under the first proviso to sub-section (3) of section 129.",
+ "purpose": "Form AOC-1 is the statement containing the salient features of the financial statement of a company's subsidiary or subsidiaries, associate company or companies and joint venture or ventures under the first proviso to sub-section (3) of section 129.",
  "who": "Not stated in the Rules text",
  "when": "Not stated in the Rules text",
  "steps": [
-  "Prepare the statement containing salient features of financial statements of subsidiaries, associate companies, and joint ventures.",
-  "Ensure the statement is in e-Form AOC-1 as required under the first proviso to sub-section (3) of section 129."
+  "Identify if the company has subsidiaries, associates, or joint ventures.",
+  "Prepare the statement containing the salient features of their financial statements.",
+  "Use e-Form AOC-1 for the statement."
  ],
  "checklist": [
-  "Salient features of financial statements of subsidiaries",
-  "Salient features of financial statements of associate companies",
-  "Salient features of financial statements of joint ventures"
+  "Salient features of financial statement of subsidiary or subsidiaries",
+  "Salient features of financial statement of associate company or companies",
+  "Salient features of financial statement of joint venture or ventures"
  ],
  "attachments": [],
- "watch": "Ensure compliance with the first proviso to sub-section (3) of section 129.",
- "h": "f075e7f9e79f",
+ "watch": "Not stated in the Rules text",
+ "h": "d1443818e13a",
  "m": "gemini-3.5-flash-lite",
- "d": "2026-11-16"
+ "d": "2026-11-29"
 }

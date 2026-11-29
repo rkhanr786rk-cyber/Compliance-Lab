@@ -79,26 +79,26 @@
   "d": "2026-11-11"
  },
  "4": {
-  "summary": "This rule requires an auditor to explain why they gave a negative or cautious answer in their report. If the auditor cannot form any opinion at all on a specific matter, they must state that fact and give the reasons for it. These requirements ensure that readers understand the basis of the auditor's conclusions.",
+  "summary": "This rule requires an auditor to explain why they give a negative or qualified answer in their report. If the auditor cannot form any opinion on a specific matter, they must state that fact along with their reasons. These requirements ensure that readers of the report understand the grounds for the auditor's conclusions or lack thereof.",
   "points": [
-   "If an auditor gives an unfavourable or qualified answer, they must state the basis for it.",
-   "If an auditor cannot express an opinion on a specified matter, they must indicate that fact.",
-   "The auditor must provide reasons why it is not possible to give an opinion."
+   "Unfavourable or qualified answers must include the basis for that answer.",
+   "If the auditor cannot express an opinion on a matter, that fact must be stated.",
+   "Reasons must be provided explaining why an opinion is not possible."
   ],
-  "example": "Meera Textiles Private Limited hired an independent auditor to review their financial records for the year. When the auditor prepared the final report, they found certain inventory records missing and could not form an opinion on that specific matter. Following the rules, the auditor clearly stated in the report that they were unable to express an opinion on the inventory, and provided the reasons why giving an opinion was not possible.",
+  "example": "Aarav is auditing Meera Textiles Private Limited. While reviewing the company accounts, he finds some financial records missing. Because of this, Aarav gives a qualified answer on that specific matter in his report. Following the rule, he clearly writes down the basis for this qualified answer so everyone reading the report understands why he reached that conclusion.",
   "terms": [
    {
-    "term": "unfavourable or qualified",
-    "meaning": "A negative answer or a cautious answer with certain exceptions or reservations."
+    "term": "Unfavourable",
+    "meaning": "A negative finding or conclusion by the auditor regarding a company matter."
    },
    {
-    "term": "auditor's report",
-    "meaning": "A formal document written by an independent expert expressing an opinion on a company's financial records."
+    "term": "Qualified",
+    "meaning": "An auditor report statement that is limited or contains certain exceptions."
    }
   ],
-  "watch": "A common confusion is assuming this rule specifies a penalty or deadline, but the text mentions none.",
-  "h": "dc8069c451a9",
+  "watch": "People often confuse an unfavourable answer with simply not giving any opinion at all, but the rule treats them as two distinct situations requiring different explanations.",
+  "h": "caf96d2ede71",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-13"
+  "d": "2026-11-29"
  }
 }

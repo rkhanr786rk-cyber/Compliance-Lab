@@ -308,15 +308,15 @@
   "d": "2026-11-11"
  },
  "19": {
-  "summary": "This rule allows any holder of company securities to appoint a nominee using a specific form so that the securities pass to that person if the holder dies. If there are multiple joint holders, they must all agree and sign together on the same form. The nominee can later choose to become the registered owner of the securities or transfer them after showing the required proof of death.",
+  "summary": "This rule lets people who own company shares or debentures name a person to take over those securities if they die. The company must record this nomination and update its records within a set time. After the owner passes away, the nominee can choose to become the new owner or transfer the securities to someone else.",
   "points": [
-   "Security holders can name a person to receive their shares upon death by filing Form No. SH.13.",
-   "If multiple people own securities together, all joint holders must sign the nomination form.",
-   "The company must record the nomination request within two months of receiving the completed form.",
-   "A nominee can choose to register as the new security holder or transfer the securities after the holder passes away.",
-   "The holder can cancel or change the nominee at any time by giving notice to the company."
+   "A securities holder can appoint a nominee using Form No. SH.13.",
+   "If multiple people own securities together, all of them must agree on the nominee.",
+   "The company must record the nomination request within two months of receiving the form.",
+   "A nominee can choose to become the registered holder or transfer the securities after the owner dies.",
+   "The holder can cancel or change the nominee at any time using Form No. SH.14."
   ],
-  "example": "Aarav held shares in Meera Textiles Private Limited. He filled out Form No. SH.13 to name his sister, Priya, as his nominee. After Aarav passed away, Priya provided the death certificate and her election notice to the company so she could register herself as the new holder of the shares.",
+  "example": "Aman holds shares in Meera Textiles Private Limited. He fills out Form No. SH.13 to name his sister, Priya, as his nominee so she will get the shares if he dies. Meera Textiles receives the form and records the nomination in its records. Later, Aman passes away. Priya provides the required evidence and the death certificate, and tells the company in writing that she wants to register herself as the new holder of Aman's shares.",
   "terms": [
    {
     "term": "Securities",
@@ -324,17 +324,17 @@
    },
    {
     "term": "Nominee",
-    "meaning": "A person chosen by the security holder to receive the securities in the event of the holder's death."
+    "meaning": "A person chosen by the securities holder to receive the securities in the event of the holder's death."
    },
    {
-    "term": "Joint holders",
-    "meaning": "More than one person who jointly own the same shares or securities."
+    "term": "Debentures",
+    "meaning": "A type of debt instrument issued by a company that acknowledges a loan."
    }
   ],
-  "watch": "A nominee does not get voting rights in company meetings until they officially become the registered holder of the securities.",
-  "h": "510d7e69743b",
+  "watch": "A nominee does not get voting rights in company meetings until they are actually registered as the official holder of the securities.",
+  "h": "877447197269",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "This rule gives a formal name to the rules regarding company shares and debentures under the law. It also states the exact date when these rules start applying. The text is very brief and only provides this title and start date.",

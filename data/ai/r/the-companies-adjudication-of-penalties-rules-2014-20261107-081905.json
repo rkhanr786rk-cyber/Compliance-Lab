@@ -150,31 +150,31 @@
   "d": "2026-11-13"
  },
  "6": {
-  "summary": "This rule explains how the Regional Director handles an appeal against an order made by an adjudicating officer. The Regional Director sends the appeal to the officer for a reply, fixes a hearing date, and eventually passes a signed and dated order. Copies of the final order are shared with all concerned parties and the Central Government.",
+  "summary": "This rule explains how the Regional Director handles an appeal against an order made by an adjudicating officer. It sets out the process for sending notices, giving replies, holding hearings, and issuing final orders. Both parties are given a fair chance to present their case before a decision is reached.",
   "points": [
-   "The Regional Director gives the adjudicating officer a notice to file a reply within a set time not exceeding twenty-one days.",
-   "The Regional Director notifies both parties of the hearing date, giving at least thirty days notice.",
-   "If someone fails to appear for the hearing, the Regional Director may decide the appeal in their absence.",
-   "Every final order must be dated, signed, and sent as a certified copy to the appellant, the officer, and the Central Government."
+   "The Regional Director sends a copy of the appeal and a notice to the adjudicating officer to file a reply within a set period.",
+   "The adjudicating officer must share a copy of any reply or written representation with the appellant right away.",
+   "The Regional Director notifies both parties of the hearing date, which must be at least thirty days after the notification.",
+   "If a party fails to appear at the hearing, the Regional Director can decide the appeal in their absence."
   ],
-  "example": "Meera Textiles Private Limited filed an appeal against an order passed by an adjudicating officer. The Regional Director accepted the appeal and asked the officer to submit a reply within twenty-one days. Later, the Regional Director sent a notice to Meera Textiles and the officer, scheduling a hearing date that was at least thirty days away. When Meera Textiles missed the hearing due to an emergency, the Regional Director decided the appeal in their absence, but later restored the appeal after Meera Textiles showed a valid reason for missing it.",
+  "example": "An appeal was filed by Meera Textiles Private Limited against an order passed by an adjudicating officer. The Regional Director accepted the appeal and sent a copy to the officer with a notice to reply within twenty-one days. Later, the Regional Director notified both Meera Textiles Private Limited and the officer about the hearing date, making sure it was not earlier than thirty days from the notice. On the hearing day, the Regional Director heard the case and issued a signed order.",
   "terms": [
    {
+    "term": "Appellant",
+    "meaning": "The person or company that makes an appeal against an order."
+   },
+   {
     "term": "Adjudicating officer",
-    "meaning": "An officer appointed to adjudge penalties under the Act."
+    "meaning": "The official who passed the original order that is now being challenged."
    },
    {
     "term": "Ex-parte",
     "meaning": "Done in the absence of one of the parties."
-   },
-   {
-    "term": "Appellant",
-    "meaning": "The person or company who files an appeal against an order."
    }
   ],
-  "watch": "People often confuse the initial reply period with the hearing notice period, but they have separate timelines.",
-  "h": "85fa5ef8cd9f",
+  "watch": "An ex-parte order decided in someone's absence can be set aside later if they show a good reason for missing the hearing.",
+  "h": "445f1aa0a763",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-13"
+  "d": "2026-11-29"
  }
 }

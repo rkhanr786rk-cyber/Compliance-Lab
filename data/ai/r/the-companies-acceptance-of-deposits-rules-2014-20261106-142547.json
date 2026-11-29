@@ -279,13 +279,13 @@
   "d": "2026-11-11"
  },
  "21": {
-  "summary": "This rule sets the punishment for breaking deposit rules when no other specific punishment is mentioned in the Act. Both the company and the responsible officer in default can face fines. If the violation continues, an extra daily fine may also apply.",
+  "summary": "This rule explains the punishment for breaking deposit rules when no other specific punishment is mentioned in the Act. Both the company and the responsible officer can face fines. Additional daily fines apply if the violation continues.",
   "points": [
-   "Applies to certain companies and persons who break deposit rules.",
-   "The fine for breaking the rules can go up to five thousand rupees.",
-   "If the violation keeps happening after the first day, an extra fine of up to five hundred rupees per day can be charged."
+   "Applies to certain companies or persons who break the deposit rules.",
+   "The company and any officer in default can be punished with a fine up to five thousand rupees.",
+   "If the violation keeps going after the first day, there is an extra fine of up to five hundred rupees for every ongoing day."
   ],
-  "example": "Meera Textiles Private Limited broke a rule about accepting deposits, and no separate punishment was written in the Act for this specific mistake. Because of this, both the company and the officer who was at fault faced a fine of up to five thousand rupees. Since the company kept breaking the rule day after day, they also had to pay an extra fine of up to five hundred rupees for every single day the violation continued.",
+  "example": "Meera Textiles Private Limited broke a deposit rule under the Companies Act. Since the Act did not provide a specific punishment for this exact violation, the rule applied. The company and the officer in default were each given a fine of up to five thousand rupees. Because they delayed fixing the issue for three extra days, they also had to pay an additional fine of up to five hundred rupees for every single day the violation continued.",
   "terms": [
    {
     "term": "contravenes",
@@ -293,17 +293,17 @@
    },
    {
     "term": "officer who is in default",
-    "meaning": "an official of the company who is responsible for the mistake or rule-breaking"
+    "meaning": "an officer of the company who is responsible for the violation"
    },
    {
     "term": "continuing one",
-    "meaning": "a violation that keeps happening over multiple days without being fixed"
+    "meaning": "a violation that keeps happening day after day without being fixed"
    }
   ],
-  "watch": "Make sure to note that the extra daily fine only applies when the violation continues past the first day.",
-  "h": "99218a524052",
+  "watch": "People often confuse the initial lump-sum fine with the daily fine that adds up for each day the violation continues.",
+  "h": "89e081c1f980",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "8": {
   "summary": "This rule sets the duties for a trustee who protects people who deposit money with a company. The trustee must make sure the company has enough assets to repay the deposits with interest. They must also check advertisements, fix rule breaches, and protect the overall interests of the depositors.",

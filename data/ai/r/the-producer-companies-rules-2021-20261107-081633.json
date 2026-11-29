@@ -18,33 +18,33 @@
   "d": "2026-11-11"
  },
  "5": {
-  "summary": "A Producer Company must put its general reserve money into specific approved places. These options include government securities, fixed deposits, bonds, and various types of banks. It can also invest in certain co-operative societies, shares, or public financial institutions.",
+  "summary": "This rule explains where a Producer Company is allowed to invest money from its general reserves. The company can choose one option or a mix of several approved options. These options include government securities, bank deposits, and shares in certain societies or financial institutions.",
   "points": [
-   "Invest in approved securities, fixed deposits, units, and bonds from governments, co-operative societies, or scheduled banks.",
-   "Invest in co-operative banks, State co-operative banks, co-operative land development banks, or Central co-operative banks.",
-   "Invest with any other scheduled bank.",
-   "Invest in securities listed under section 20 of the Indian Trusts Act, 1882, or shares and securities of co-operative societies.",
-   "Invest in the shares, securities, or assets of public financial institutions specified in the Companies Act."
+   "Investments can be made in approved securities, fixed deposits, units, and bonds from governments, co-operative societies, or scheduled banks.",
+   "Funds can be placed in various types of co-operative banks or any other scheduled bank.",
+   "Money can be put into securities listed under section 20 of the Indian Trusts Act, 1882.",
+   "Investments are also allowed in shares or securities of co-operative societies, including inter-State ones.",
+   "The company can invest in shares, securities, or assets of public financial institutions defined under the Companies Act."
   ],
-  "example": "Meera Textiles Private Limited, a Producer Company, has saved money in its general reserves. To follow the rules, the company decides to invest these reserve funds safely. They choose to put the money into fixed deposits and bonds issued by a scheduled bank, and also buy shares in a local co-operative society.",
+  "example": "Meera Textiles Private Limited, registered as a Producer Company, wanted to invest money saved in its general reserves. Following the rules, the board decided to place a portion of the funds into fixed deposits with a scheduled bank. They also invested some money in bonds issued by the Central Government. Both choices are fully permitted under the investment rules for general reserves.",
   "terms": [
    {
     "term": "General reserves",
-    "meaning": "Money kept aside by a company from its profits for future needs."
+    "meaning": "A portion of company profits set aside for future needs or growth."
    },
    {
     "term": "Scheduled bank",
-    "meaning": "A bank that is listed under a specific official schedule of the Reserve Bank of India."
+    "meaning": "A bank listed in the second schedule of the Reserve Bank of India Act, 1934."
    },
    {
-    "term": "Securities",
-    "meaning": "Financial instruments like bonds or shares that hold monetary value and can be traded."
+    "term": "Approved securities",
+    "meaning": "Safe financial instruments backed by the government or trusted authorities."
    }
   ],
-  "watch": "People often confuse general reserves with daily operational money, but this rule only applies to investments made from general reserves.",
-  "h": "1aa2170b78b6",
+  "watch": "Do not assume these investment rules apply to all types of company funds; they specifically apply to money from general reserves.",
+  "h": "685398c08004",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "This rule gives a short title to the rules and states when they become active. It applies to Producer Companies under the Companies Act, 2013. The rules start on the day they are published in the Official Gazette.",

@@ -80,26 +80,26 @@
   "d": "2026-11-11"
  },
  "4": {
-  "summary": "When a company auditor finds a problem or cannot answer a specific question in their report, they must explain why. This rule ensures that shareholders and readers know the reasons behind any negative or missing answers. It applies directly to the auditor's official report.",
+  "summary": "This rule requires company auditors to explain themselves clearly when they find problems or cannot give a clear opinion on certain matters. If their answer to a question is negative or has conditions, they must write down why. If they cannot answer a question at all, they must state that they are unable to answer and give the reasons for it.",
   "points": [
-   "If an auditor gives an unfavourable or qualified answer, they must state the reasons.",
-   "If an auditor cannot express an opinion on a question, they must state that fact and explain why.",
-   "The explanation must be included directly in the auditor's report."
+   "If an auditor gives an unfavourable or qualified answer, they must state the reasons for it.",
+   "If an auditor cannot express an opinion on a question, they must state that fact.",
+   "The auditor must also explain why it is not possible to give an answer."
   ],
-  "example": "Aarav Auditor is reviewing the accounts of Meera Textiles Private Limited. When checking a specific question in the report, Aarav finds a serious issue and gives a qualified answer. According to the rule, Aarav must write down the exact reasons for this qualified answer in the final report. Later, when Aarav cannot figure out an answer to another question, the report must clearly state that no opinion could be given, along with the reasons why.",
+  "example": "Meera Textiles Private Limited hired an auditor to review their financial accounts. When answering the mandatory questions, the auditor found that some inventory records were missing and gave a qualified answer. Following the rules, the auditor clearly wrote down the reasons why this answer was given. On another complex question regarding a disputed tax liability, the auditor could not form any opinion at all. The auditor's report clearly stated this inability and explained why no answer could be provided.",
   "terms": [
    {
     "term": "unfavourable or qualified answer",
-    "meaning": "An answer in the report that points out a problem, disagreement, or exception found by the auditor."
+    "meaning": "An answer by the auditor that points out a problem, disagreement, or limitation in the company's financial records."
    },
    {
     "term": "auditor's report",
-    "meaning": "The official written document where the auditor gives their professional opinion on a company's financial records."
+    "meaning": "The official written document prepared by an independent auditor after examining a company's accounts."
    }
   ],
-  "watch": "Do not confuse giving reasons for a problem with fixing the problem itself; the rule only requires the auditor to explain the issue, not to correct it.",
-  "h": "ed7861253322",
+  "watch": "Do not forget that auditors must provide reasons not only for negative answers, but also whenever they cannot form an opinion at all.",
+  "h": "dff2fb3ce949",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-13"
+  "d": "2026-11-29"
  }
 }

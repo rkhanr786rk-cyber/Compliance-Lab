@@ -24,32 +24,31 @@
   "d": "2026-11-11"
  },
  "14": {
-  "summary": "This rule protects certain government officials and bodies from being sued or prosecuted for actions done in good faith under these rules. It also outlines the different functional divisions of the Authority, such as administration, claims, and legal enforcement. Additionally, it lists the specific post designations and pay scales for the office.",
+  "summary": "This rule protects government officials and the Authority from legal action for anything they do or try to do honestly under these rules. It ensures they are not sued or prosecuted for carrying out their duties in good faith. The text also outlines various functional divisions and staff positions for the Authority.",
   "points": [
-   "No legal proceedings can be brought against the Central Government, the Authority, or their officers and employees for things done in good faith under these rules.",
-   "The Authority is organized into specific functional divisions including administration, investment management, and claims settlement.",
-   "Schedule I specifies the designations and pay scales for posts like General Manager and Accounts Officers.",
-   "The Chairperson has the power to re-allocate functions or merge divisions based on administrative needs."
+   "No legal proceedings or suits can be brought against the Central Government or the Authority.",
+   "Members, officers, and employees of the Authority are also protected from prosecution.",
+   "The protection applies to any action done or intended to be done in good faith under these rules."
   ],
-  "example": "Mr. Sharma, an officer working for the Investor Education and Protection Fund Authority, processed a refund claim for an investor from Meera Textiles Private Limited believing it was correct and done honestly. Later, a disgruntled person tried to file a lawsuit against Mr. Sharma personally for processing this claim. Because Mr. Sharma acted in good faith under the official rules, the law protects him and no legal proceedings can be brought against him for this action.",
+  "example": "Mr. Sharma, an officer at the Investor Education and Protection Fund Authority, processed a refund claim for a citizen working at Meera Textiles Private Limited. He acted honestly based on the documents provided. Later, another party disputed the refund and tried to file a lawsuit against Mr. Sharma personally. Because Mr. Sharma acted in good faith while doing his official duties under these rules, he is legally protected from the suit or prosecution.",
   "terms": [
    {
     "term": "Good faith",
-    "meaning": "Acting honestly with a sincere intention, without any unfair or dishonest motives."
+    "meaning": "Acting honestly with a sincere intention, without any unfair or fraudulent purpose."
    },
    {
     "term": "Suit",
-    "meaning": "A legal action or court case brought against someone."
+    "meaning": "A civil legal action brought in a court by one person or party against another."
    },
    {
-    "term": "Disgorged amount",
-    "meaning": "Funds that a person or company was ordered to give up because they were improperly obtained."
+    "term": "Prosecution",
+    "meaning": "The institution and conducting of legal proceedings against someone in respect of a criminal charge."
    }
   ],
-  "watch": "People often confuse protection in good faith with immunity for careless or dishonest actions, but protection only applies when things are done honestly.",
-  "h": "fc4c26c87abf",
+  "watch": "People often confuse protection for good faith actions with immunity from all legal review, but it only applies when actions are done honestly under the rules.",
+  "h": "dfb06ddccbd2",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "This rule gives a specific official name to the rules about the Investor Education and Protection Fund Authority. It also states that these rules start to apply on the day they are published in the Official Gazette. The provided text is very short, so it only tells us the title and the starting date.",

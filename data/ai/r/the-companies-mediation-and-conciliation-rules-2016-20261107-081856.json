@@ -750,31 +750,31 @@
   "d": "2026-11-13"
  },
  "30": {
-  "summary": "Certain types of company disputes cannot be sent to mediation or conciliation under these rules. These include serious matters like fraud, criminal offences, and cases affecting the public or people who are not part of the case. It ensures that sensitive or large-scale issues are handled through proper legal channels instead of settlement talks.",
+  "summary": "This rule lists specific types of company disputes that cannot be sent to mediation or conciliation. It helps ensure that serious matters like fraud, public interest issues, and active criminal cases are handled through official legal channels instead. These exclusions keep certain sensitive or complex situations out of informal dispute resolution.",
   "points": [
-   "Matters involving company inspections, investigations, or pending compounding applications cannot be referred.",
-   "Cases with serious allegations like fraud, forgery, or coercion are excluded.",
-   "Cases involving criminal prosecutions and non-compoundable offences are not allowed.",
-   "Cases affecting public interest or numerous non-party individuals cannot be referred."
+   "Matters involving official inspection, investigation, or compounding applications cannot be referred.",
+   "Cases with serious allegations such as fraud, forgery, or coercion are excluded.",
+   "Cases involving criminal prosecution and offences that cannot be compounded are not allowed.",
+   "Matters affecting public interest or the rights of many absent people cannot be sent for mediation."
   ],
-  "example": "Meera Textiles Private Limited is facing an official investigation under Chapter XIV of the Companies Act, 2013. The management wants to resolve the ongoing disputes quickly through mediation. However, because the matter relates to an active investigation under this specific chapter, the authorities cannot refer the dispute to mediation or conciliation. The case must proceed through the regular legal process instead of a settlement meeting.",
+  "example": "Alpha Logistics Private Limited faced a serious dispute involving allegations of document fabrication and forgery by one of its directors. The management wanted to resolve the matter quickly through informal talks. However, because the case involved serious and specific allegations of forgery, it could not be referred to mediation or conciliation under the rules.",
   "terms": [
    {
     "term": "Mediation or conciliation",
-    "meaning": "A process where a neutral person helps parties try to reach a settlement."
+    "meaning": "Informal processes where a neutral person helps parties try to reach a settlement."
    },
    {
     "term": "Compounding",
-    "meaning": "A legal process to settle certain offences by paying a requested amount to avoid prosecution."
+    "meaning": "A legal process to settle certain company law offences by paying a prescribed amount."
    },
    {
     "term": "Tribunal",
-    "meaning": "A specialized official body set up to handle specific legal disputes."
+    "meaning": "A specialized legal body set up to handle specific types of disputes."
    }
   ],
-  "watch": "Do not assume that all company disputes can be settled out of court through mediation.",
-  "h": "650e312deede",
+  "watch": "People often think all business disputes can be settled out of court, but serious matters like fraud or public interest cases are strictly excluded.",
+  "h": "ac5a9ba63e3a",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-13"
+  "d": "2026-11-29"
  }
 }

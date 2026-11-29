@@ -102,25 +102,30 @@
   "d": "2026-11-12"
  },
  "5": {
-  "summary": "This rule says that small mistakes in how the Authority does its work do not cancel its decisions. As long as the mistake does not change the main outcome of the case, the action remains valid. It protects official work from being ruined by minor procedural errors.",
+  "summary": "This rule protects the work of the National Financial Reporting Authority from being cancelled over minor mistakes. If a small step in the procedure was done incorrectly, but the main decision of the case is still correct, the action remains valid. It ensures that paperwork errors do not ruin a fair decision.",
   "points": [
-   "Mistakes in Authority procedure do not make actions invalid.",
-   "The rule only applies if the mistake does not affect the merits of the case."
+   "Acts of the Authority are not invalid due to minor mistakes.",
+   "The mistake must be related only to the procedure.",
+   "The irregularity must not affect the true merits of the case."
   ],
-  "example": "The National Financial Reporting Authority held a meeting to review an audit matter for ABC Enterprises Private Limited. During the meeting, a minor clerical step in sending out the notice was delayed by a day. However, the review itself was fair and focused entirely on the correct financial facts. Because this minor timing error did not affect the actual merits of the case, the Authority's final decision remained fully valid and legal.",
+  "example": "The National Financial Reporting Authority held a meeting to review an audit matter for ABC Enterprises Private Limited. Due to a sudden office shift, the physical notice for the meeting was posted one day later than usual, which is a procedural irregularity. However, all members attended, discussed the facts fairly, and reached a correct decision based on the financial records. Because this procedural mistake did not affect the merits of the case, the action of the Authority remains completely valid under this rule.",
   "terms": [
    {
     "term": "Authority",
     "meaning": "The National Financial Reporting Authority."
    },
    {
+    "term": "Irregularities",
+    "meaning": "Small mistakes or failures in following the exact steps of a procedure."
+   },
+   {
     "term": "Merits",
-    "meaning": "The core facts and legal issues of a case, rather than minor technical details."
+    "meaning": "The core facts and true substance of a case."
    }
   ],
-  "watch": "People often confuse minor procedural mistakes with major errors that actually change the outcome of a case.",
-  "h": "1cbba1791289",
+  "watch": "People often confuse minor procedural mistakes with major errors that actually change the fairness of the final outcome.",
+  "h": "7891bd650a77",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-12"
+  "d": "2026-11-29"
  }
 }

@@ -51,26 +51,26 @@
   "d": "2026-11-11"
  },
  "8": {
-  "summary": "This rule states that no fee needs to be paid when legal proceedings are moved to the Tribunal under these rules. It applies even if other rules say a fee is required. This makes the transfer free of cost for the parties involved.",
+  "summary": "This rule explains that no fee is required to be paid when legal proceedings are moved to the Tribunal under these rules. It applies despite anything written in the National Company Law Tribunal Rules, 2016. This makes the transfer process free of cost.",
   "points": [
-   "No fee shall be payable for proceedings transferred to the Tribunal.",
-   "This rule applies despite anything to the contrary in the National Company Law Tribunal Rules, 2016."
+   "No fee is payable for proceedings transferred to the Tribunal.",
+   "This rule applies regardless of anything in the National Company Law Tribunal Rules, 2016."
   ],
-  "example": "A legal case involving Alpha Builders Private Limited was pending in court. Due to new rules, this pending case had to be moved to the Tribunal. Because of Rule 8, Alpha Builders Private Limited did not have to pay any fee for this transfer process.",
+  "example": "Meera Textiles Private Limited has a pending legal proceeding that is being shifted to the Tribunal according to the transfer rules. Because of Rule 8, the company does not have to pay any fee for this transfer of proceedings to the Tribunal.",
   "terms": [
    {
     "term": "Tribunal",
-    "meaning": "A special official body set up to handle legal cases."
+    "meaning": "The National Company Law Tribunal where company law cases are handled."
    },
    {
     "term": "Proceedings",
-    "meaning": "Ongoing legal actions or court cases."
+    "meaning": "Legal actions or court cases."
    }
   ],
-  "watch": "People often confuse this with other filing fees, but it only applies specifically to cases transferred under these rules.",
-  "h": "1d91dacd5bcc",
+  "watch": "People might mistakenly think a fee is required because of other tribunal rules, but this specific rule waives it.",
+  "h": "8b763eeeaa6b",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "This rule gives a short name to the rules about moving pending company cases and tells us when they start. Most parts start on December 15, 2016. However, rule 4 starts later on April 1, 2017.",

@@ -51,27 +51,32 @@
   "d": "2026-11-11"
  },
  "31": {
-  "summary": "This rule specifies how companies must measure quantities for their cost records and audit reports. The Unit of Measurement for each heading must match the standard provided in the Customs Tariff Act, 1975. It ensures consistency in reporting product and service metrics.",
+  "summary": "This rule sets the Unit of Measurement for each Customs Tariff Act Heading. The measurement unit must match what is provided in the Customs Tariff Act of 1975 for that specific heading. It also outlines the standard format of the Cost Audit Report.",
   "points": [
-   "The Unit of Measurement must follow the Customs Tariff Act, 1975.",
-   "Cost auditors verify records based on standards and proper information.",
-   "Cost audit reports include specific opinions and observations regarding cost records."
+   "The Unit of Measurement must match the Customs Tariff Act, 1975.",
+   "Cost auditors must review cost records and state their opinions in Form CRA-3.",
+   "Auditors report whether proper cost records and branch returns have been maintained.",
+   "Auditors give observations and suggestions based on verified data."
   ],
-  "example": "Meera Textiles Private Limited is preparing its cost audit report for the financial year. When listing the Unit of Measurement for its goods, the company uses the exact measurement unit provided in the Customs Tariff Act, 1975 for that specific Customs Tariff Act Heading.",
+  "example": "Meera Textiles Private Limited appointed a cost auditor to examine its cost records for the financial year. The cost auditor reviewed the company's books and prepared Form CRA-3. In the report, the auditor verified that the Unit of Measurement for their products matched the Customs Tariff Act, 1975, and recorded observations regarding the cost of production.",
   "terms": [
    {
-    "term": "Unit of Measurement",
-    "meaning": "A standard quantity used to measure goods or services."
+    "term": "Cost Auditor",
+    "meaning": "An accountant appointed to audit the cost records of a company."
    },
    {
-    "term": "Cost Auditor",
-    "meaning": "A professional appointed to check and report on a company's cost records."
+    "term": "Customs Tariff Act Heading",
+    "meaning": "A specific category or classification for goods under the Customs Tariff Act."
+   },
+   {
+    "term": "Form CRA-3",
+    "meaning": "The prescribed form used for the Cost Audit Report."
    }
   ],
-  "watch": "Ensure the Unit of Measurement strictly matches the Customs Tariff Act, 1975 without inventing local units.",
-  "h": "354daf333f30",
+  "watch": "Make sure to use the exact Unit of Measurement specified in the Customs Tariff Act, 1975, for the corresponding heading.",
+  "h": "27c2d818501a",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "2": {
   "summary": "This rule explains how companies must record, calculate, and adjust employee costs for cost accounting purposes. It covers how to assign wages, benefits, bonuses, and special items like idle time or separation costs. It also lists items that must be excluded, such as penalties and abnormal costs.",

@@ -22,26 +22,26 @@
   "d": "2026-11-12"
  },
  "2": {
-  "summary": "This rule lists the specific people who serve as part-time members of the National Financial Reporting Authority. It includes government officials, heads of specific institutes, and other designated professionals. The rule simply names these individuals and their official positions.",
+  "summary": "This rule names the specific people and positions that make up the part-time members of the National Financial Reporting Authority. It lists government officials, board heads, and other named professionals who serve in these roles. The list has been updated over time through official amendments.",
   "points": [
-   "The National Financial Reporting Authority includes several specific part-time members.",
-   "Members consist of designated government officers, bank and board executives, and institute leaders.",
-   "The list names individuals by their specific official titles and roles."
+   "The authority includes specific government officials like a Joint Secretary and a Comptroller and Auditor General representative.",
+   "It includes heads and members from the Institute of Chartered Accountants of India.",
+   "It includes representatives from the Reserve Bank of India and the Securities and Exchange Board of India."
   ],
-  "example": "At Star Technologies Private Limited, the management was discussing regulatory bodies and their structures. They looked at the National Financial Reporting Authority to understand who makes up its part-time members. They noted that the members include specific government officials, the President of the Institute of Chartered Accountants of India, and other designated professionals listed in the official rules.",
+  "example": "Meera Textiles Private Limited was reviewing the official list of members for the National Financial Reporting Authority to see who holds the part-time roles. They checked the rules and found that the positions include specific officials like a Joint Secretary from the Ministry of Corporate Affairs, the President of the Institute of Chartered Accountants of India, and other designated professionals named in the official text.",
   "terms": [
    {
-    "term": "Part-time member",
-    "meaning": "A member of an organization who does not work there for full-time hours."
+    "term": "Part-time members",
+    "meaning": "People who serve on a board or authority without working there full-time."
    },
    {
-    "term": "Comptroller and Auditor General",
-    "meaning": "An official government position responsible for auditing government receipts and expenditures."
+    "term": "Authority",
+    "meaning": "An official body set up to manage or regulate a specific area."
    }
   ],
-  "watch": "This rule only lists the names and positions of part-time members and does not contain any duties, penalties, or procedures.",
-  "h": "100cd4aaa5fa",
+  "watch": "Do not assume these names are permanent, as the text shows some entries have been updated through amendments.",
+  "h": "07d546206eb9",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-12"
+  "d": "2026-11-29"
  }
 }

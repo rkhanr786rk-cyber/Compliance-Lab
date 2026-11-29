@@ -76,26 +76,26 @@
   "d": "2026-11-11"
  },
  "4": {
-  "summary": "This rule requires an auditor to explain the reasons behind any negative or qualified remarks in their report. If the auditor cannot form an opinion on a specific matter, they must clearly state that inability along with the reasons. This ensures transparency in the audit process.",
+  "summary": "When a company auditor writes a report, they must explain any negative or modified answers. If the auditor cannot form an opinion on a specific matter, they must clearly state that inability along with the reasons. This ensures transparency in how the company's financial state is reported.",
   "points": [
    "If an auditor gives an unfavourable or qualified answer, they must state the basis for it.",
-   "If an auditor cannot express an opinion on a specified matter, they must indicate that fact.",
-   "The auditor must provide reasons why they cannot give an opinion on that matter."
+   "If an auditor cannot express an opinion on a matter, they must indicate this fact.",
+   "The auditor must provide reasons why they cannot give an opinion on that specific matter."
   ],
-  "example": "Meera Textiles Private Limited hired an independent auditor to review their financial records. During the audit, the auditor found discrepancies in inventory valuation and decided to give a qualified answer on that matter. According to the rules, the auditor clearly stated the basis for this qualified answer in the official report. Additionally, because missing records prevented the auditor from forming any opinion on a separate loan transaction, the report explicitly indicated this inability and explained why giving an opinion was not possible.",
+  "example": "Aarav Textiles Private Limited hired an auditor named Rohan to review their accounts. During the audit, Rohan found discrepancies in the inventory records and had to give a qualified answer in his report. According to the rules, Rohan must write down the exact basis for this qualified answer so everyone reading the report understands why it was given.",
   "terms": [
    {
-    "term": "Qualified answer",
-    "meaning": "An auditor's report that includes a reservation or limitation on a specific part of the company's financials."
+    "term": "qualified answer",
+    "meaning": "An auditor's report that includes a reservation or limitation on a specific part of the company's accounts."
    },
    {
-    "term": "Auditor's report",
-    "meaning": "A formal document written by an independent auditor giving their opinion on a company's financial statements."
+    "term": "unfavourable answer",
+    "meaning": "An auditor's report response that points out a negative finding or problem regarding the accounts."
    }
   ],
-  "watch": "Do not confuse a qualified answer with a complete refusal to audit; it simply means there is a specific exception or reservation noted by the auditor.",
-  "h": "9dcc55e15f6f",
+  "watch": "Do not confuse giving a negative answer with refusing to give any opinion at all, as both require different types of explanations.",
+  "h": "9261f41ce7b2",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-13"
+  "d": "2026-11-29"
  }
 }

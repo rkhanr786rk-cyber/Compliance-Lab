@@ -458,25 +458,25 @@
   "d": "2026-11-12"
  },
  "20": {
-  "summary": "This rule gives the Central Government the power to relax any provision of these specific rules for any group or category of persons. It allows for flexibility in applying the rules when needed. No other details or conditions are provided in the text.",
+  "summary": "This rule gives the Central Government the power to make exceptions to any part of these rules. The relaxation can apply to a specific group or category of people. It allows the government flexibility in how the rules are applied.",
   "points": [
-   "The Central Government can relax any provision of these rules.",
-   "This relaxation applies to any class or category of persons."
+   "The Central Government holds the power to relax rules.",
+   "Relaxation applies to any class or category of persons."
   ],
-  "example": "Suppose the Central Government issues new rules regarding service conditions for tribunal members. A group of members belonging to a specific category faces a unique situation that makes a particular rule hard to follow. Under this rule, the Central Government decides to relax that specific provision for this entire category of persons to ease their situation.",
+  "example": "The Central Government decided to issue a special order for all tribunal members belonging to a specific category. Under this order, certain requirements in the service rules were eased for them, ensuring they could perform their duties smoothly without being bound by the strict wording of the standard provisions.",
   "terms": [
    {
     "term": "Central Government",
-    "meaning": "The national government of the country."
+    "meaning": "The main national government of the country."
    },
    {
     "term": "Relax",
     "meaning": "To make a rule less strict or grant an exemption from it."
    }
   ],
-  "watch": "Do not assume this rule applies to individuals; it specifically applies to a class or category of persons.",
-  "h": "8cfea06c9430",
+  "watch": "People often think relaxation applies to everyone automatically, but it only applies to the specific class or category chosen by the government.",
+  "h": "ecd085852a08",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-12"
+  "d": "2026-11-29"
  }
 }

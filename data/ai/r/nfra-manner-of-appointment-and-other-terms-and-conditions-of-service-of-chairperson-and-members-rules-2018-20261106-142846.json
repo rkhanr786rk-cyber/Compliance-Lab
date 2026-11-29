@@ -524,25 +524,26 @@
   "d": "2026-11-12"
  },
  "22": {
-  "summary": "This rule deals with how doubts or questions about the meaning of these rules are handled. It states that the Central Government will make the final decision on any interpretation issues. No other details or conditions are provided in the text.",
+  "summary": "This rule explains how doubts or disagreements about the meaning of these rules are handled. It states that the decision of the Central Government on any such question is final. No other authority can change that final decision.",
   "points": [
-   "If any question arises on how to understand these rules, the Central Government decides.",
-   "The decision made by the Central Government on the interpretation is final."
+   "Questions may arise regarding how these rules should be interpreted.",
+   "The Central Government has the power to decide on the correct interpretation.",
+   "The decision made by the Central Government on the meaning is final."
   ],
-  "example": "A dispute arose at Zenith Private Limited regarding how a specific provision in the National Financial Reporting Authority rules should be understood. Since people read the text differently, they referred the matter upward. Ultimately, the Central Government provided the final decision on the interpretation of the rules.",
+  "example": "A disagreement arose at Meera Textiles Private Limited about how to read a specific part of the National Financial Reporting Authority rules. The members could not agree on what the words actually meant. Because the text says that the decision of the Central Government is final, the matter was referred to the Central Government. The Central Government gave its final decision on the meaning, which resolved the confusion.",
   "terms": [
    {
     "term": "Interpretation",
-    "meaning": "The act of explaining or figuring out the meaning of something written, such as a rule or law."
+    "meaning": "Explaining or figuring out the true meaning of written words or rules."
    },
    {
     "term": "Central Government",
     "meaning": "The national government of the country."
    }
   ],
-  "watch": "Remember that only the Central Government's decision is final when a question of interpretation comes up.",
-  "h": "c15e4c990015",
+  "watch": "People often get confused thinking that courts can change this interpretation, but the text strictly makes the Central Government's decision final.",
+  "h": "88fad2c18322",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-12"
+  "d": "2026-11-29"
  }
 }

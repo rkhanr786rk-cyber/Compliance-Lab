@@ -1,30 +1,30 @@
 {
  "1": {
-  "summary": "These rules explain how officers of the Serious Fraud Investigation Office can arrest people during an investigation under the Companies Act. They set out who has the power to arrest, how arrests must be recorded, and how long the documents must be kept. The rules apply differently depending on whether the company is a regular company, a Government company, or a foreign company.",
+  "summary": "These rules explain how officers of the Serious Fraud Investigation Office can arrest someone during an investigation. They set out who has the power to arrest people for companies, government companies, and foreign companies. They also explain the paperwork and records that must be kept after an arrest.",
   "points": [
-   "Certain SFIO officers can arrest a person if they have written reasons to believe the person is guilty of an offence.",
-   "If an Additional Director or Assistant Director makes an arrest, they need prior written approval from the Director of the SFIO.",
-   "Arresting officers must sign the arrest order and personal search memo, give copies to the arrested person, and get a written acknowledgement.",
-   "Arrest documents must be sent to the Director of the SFIO in a sealed envelope within twenty-four hours."
+   "Directors, Additional Directors, and Assistant Directors of the SFIO can arrest people based on written reasons.",
+   "Arresting someone in a government or foreign company needs prior written approval from the Central Government.",
+   "Officers must sign the arrest order and personal search memo, and give them to the arrested person.",
+   "Copies of all arrest documents must be sent to the Director of the SFIO within twenty-four hours in a sealed envelope."
   ],
-  "example": "Mr. Sharma, an officer at the Serious Fraud Investigation Office, was looking into the affairs of Meera Textiles Private Limited. Based on documents he found, Mr. Sharma had written reasons to believe that Mr. Verma, an employee of the company, had committed an offence. Since Mr. Sharma was an Assistant Director, he first obtained the prior written approval of the Director of the SFIO. He then arrested Mr. Verma, signed the arrest order and personal search memo, and served them on Mr. Verma, obtaining his written acknowledgement.",
+  "example": "Mr. Roy works as an investigator for the Serious Fraud Investigation Office. He is looking into the affairs of Meera Textiles Private Limited. Based on documents he found, Mr. Roy believes a manager named Mr. Das has committed an offence. Mr. Roy writes down his reasons and arrests Mr. Das. He signs the arrest order and a personal search memo, and hands them to Mr. Das to sign as an acknowledgement.",
   "terms": [
    {
-    "term": "Official Gazette",
-    "meaning": "The official government publication used to announce new rules and laws."
+    "term": "SFIO",
+    "meaning": "Serious Fraud Investigation Office, an agency that investigates corporate fraud."
    },
    {
-    "term": "Impugned",
-    "meaning": "Challenged or questioned in a higher court."
+    "term": "Official Gazette",
+    "meaning": "The official public journal or government newspaper where new rules and laws are published."
    },
    {
     "term": "Mutatis mutandis",
-    "meaning": "With necessary changes having been made."
+    "meaning": "With necessary changes in details having been made."
    }
   ],
-  "watch": "Do not assume that every officer can order an arrest freely, as some officers require prior written approval from the Director of the SFIO or the Central Government.",
-  "h": "2e2ee669e9aa",
+  "watch": "People often confuse who must give approval, as government companies require Central Government approval while regular companies do not.",
+  "h": "9519ebf96f49",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  }
 }

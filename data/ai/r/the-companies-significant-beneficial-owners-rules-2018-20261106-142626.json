@@ -121,33 +121,28 @@
   "d": "2026-11-11"
  },
  "8": {
-  "summary": "These rules do not apply when shares in a reporting company are held by specific government bodies, government-controlled entities, or certain regulated investment funds. They also do not apply to the company's own holding company, provided that holding company is reported in a specific form. This means certain government and regulated entities are excused from the usual reporting requirements.",
+  "summary": "These rules about significant beneficial owners do not apply in certain cases where shares are held by specific government bodies, authorities, or regulated investment funds. For example, shares held by the Central Government, State Governments, or mutual funds are exempt. However, if a holding reporting company holds the shares, its details must still be reported using a specific form.",
   "points": [
-   "The rules do not apply if shares are held by the authority under section 125 of the Act.",
-   "The rules do not apply to a holding reporting company, but its details must be reported in Form No. BEN-2.",
-   "The rules do not apply to the Central Government, State Governments, or local authorities.",
-   "The rules do not apply to entities or bodies corporate controlled by the government.",
-   "The rules do not apply to investment vehicles and funds regulated by SEBI, RBI, IRDAI, or PFRDA."
+   "The rules do not apply when shares are held by specific government authorities and agencies.",
+   "Shares held by a holding reporting company are exempt, provided its details are reported in Form No. BEN-2.",
+   "The rules do not apply to shares held by the Central Government, State Governments, or local authorities.",
+   "Regulated investment vehicles like mutual funds and alternative investment funds are exempt from these rules."
   ],
-  "example": "Aarav Tech Private Limited is a reporting company. Its shares are partly held by a mutual fund registered with the Securities and Exchange Board of India. Because this mutual fund is a regulated investment vehicle listed in the rules, the specific reporting rules for significant beneficial owners do not apply to that shareholding in the same manner.",
+  "example": "Meera Textiles Private Limited is a company whose shares are held by an alternative investment fund registered with the Securities and Exchange Board of India. Because regulated investment vehicles are exempt under these rules, the reporting requirements for significant beneficial owners do not apply to this specific shareholding.",
   "terms": [
    {
-    "term": "reporting company",
+    "term": "Reporting company",
     "meaning": "A company that is required to comply with these specific rules."
    },
    {
-    "term": "body corporate",
-    "meaning": "A legal entity, such as a company or corporation, that has a separate legal identity."
-   },
-   {
-    "term": "holding reporting company",
-    "meaning": "A parent reporting company that holds shares in another reporting company."
+    "term": "Investment Vehicles",
+    "meaning": "Funds or financial structures like mutual funds that pool money from investors to buy assets."
    }
   ],
-  "watch": "Do not assume that all companies are exempt; only specific government-backed, holding, and regulated investment entities are excused.",
-  "h": "25f52f1b3623",
+  "watch": "People often confuse the total exemption of government and mutual fund holdings with holding reporting companies, which still require details to be reported in Form No. BEN-2.",
+  "h": "90e76fc36276",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "This rule gives a short name to these company regulations and tells us when they start. The text is very short and only explains the title and the start date, without giving any extra details. Because of this, there are no other rules or steps mentioned here to follow.",

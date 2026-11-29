@@ -705,30 +705,26 @@
   "d": "2026-11-12"
  },
  "24": {
-  "summary": "This rule explains the penalties when a company breaks any of the provisions under rule 2. Both the company and the responsible officer can face a fine of up to five thousand rupees. If the rule-breaking continues after the first day, an extra fine of up to five hundred rupees can be added for each extra day.",
+  "summary": "This rule explains the penalties for breaking provisions under rule 2. Both the company and any officer in default can face fines. If the violation continues, additional daily fines may apply.",
   "points": [
-   "Applies to any company falling under rule 2 that breaks the rules.",
-   "The company and every officer in default face a fine up to five thousand rupees.",
-   "If the violation continues, an extra fine of up to five hundred rupees applies for every day after the first day."
+   "Applies to companies falling under rule 2 that break any rule provisions.",
+   "The company and every officer in default can be punished with a fine up to five thousand rupees.",
+   "If the violation continues after the first day, a further fine up to five hundred rupees per day can be charged."
   ],
-  "example": "Meera Textiles Private Limited, a company falling under rule 2, broke one of the prescribed rules. Because of this violation, the company and its responsible manager were ordered to pay a fine of up to five thousand rupees. Since they did not fix the problem immediately and the violation continued for several more days, an additional fine of up to five hundred rupees was charged for every single day that the violation kept going after the first day.",
+  "example": "Meera Textiles Private Limited falls under rule 2. The company breaks a rule provision. Under the law, both the company and the officer in default face a fine that may extend to five thousand rupees. Because the violation continues past the first day, they also face an extra fine that may extend to five hundred rupees for every day the violation keeps going.",
   "terms": [
    {
     "term": "contravenes",
     "meaning": "breaks a law or rule"
    },
    {
-    "term": "officer who is in default",
-    "meaning": "a company employee or manager who is responsible for the rule being broken"
-   },
-   {
-    "term": "continuing one",
-    "meaning": "a violation that does not stop and keeps happening over multiple days"
+    "term": "officer in default",
+    "meaning": "an officer of the company who is responsible for the violation"
    }
   ],
-  "watch": "People often confuse the initial fine with the daily fine, but they are separate charges applied for ongoing violations.",
-  "h": "99d11d14fb28",
+  "watch": "Make sure to note that daily fines only apply when the violation is a continuing one.",
+  "h": "fc89f03f2c2f",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-13"
+  "d": "2026-11-29"
  }
 }

@@ -1,17 +1,18 @@
 {
  "2": {
-  "summary": "This rule limits most companies to having a maximum of two layers of subsidiary companies. Certain special companies, such as banks and insurance firms, are exempt from this restriction. Companies that already had extra layers before the rule must report them and cannot add new ones.",
+  "summary": "This rule restricts most companies from having more than two layers of subsidiaries. Certain special companies like banks, insurance firms, and government companies are exempt from this limit. Existing companies with too many layers must file a specific return and cannot add any new layers.",
   "points": [
    "Most companies cannot have more than two layers of subsidiaries.",
-   "Wholly owned subsidiaries are not counted when calculating the number of layers.",
-   "Certain companies like banks, insurance companies, and government companies are exempt.",
-   "Companies with excess layers before the rule must file a return in Form CRL-1 within the given period."
+   "Subsidiaries that are 100 percent owned do not count towards the two-layer limit.",
+   "Banking, insurance, government, and certain financial companies are exempt from this rule.",
+   "Companies with excess layers must file Form CRL-1 within one hundred and fifty days.",
+   "Violating these rules can lead to fines for the company and responsible officers."
   ],
-  "example": "Meera Textiles Private Limited is a standard manufacturing firm. It owns Sunshine Fabrics Private Limited, which in turn owns Pearl Garments Private Limited. This creates two layers of subsidiaries, which is allowed under the rule. If Meera Textiles wants to buy a foreign company that has its own deeper layers of subsidiaries as permitted by foreign laws, it is allowed to do so under the provided exception.",
+  "example": "Meera Textiles Private Limited is an ordinary manufacturing company in India. It owns Alpha Textiles Private Limited, which in turn owns Beta Textiles Private Limited. This setup creates two layers of subsidiaries, which is allowed under the rule. Meera Textiles cannot create any further layers of subsidiaries below Beta Textiles. If Meera Textiles instead wants to buy a foreign company that already has three layers of subsidiaries under the laws of that foreign country, it is permitted to do so.",
   "terms": [
    {
     "term": "Subsidiary",
-    "meaning": "A company that is controlled by another company."
+    "meaning": "A company controlled by another company."
    },
    {
     "term": "Wholly owned subsidiary",
@@ -19,13 +20,13 @@
    },
    {
     "term": "Contravenes",
-    "meaning": "Breaks or acts against a rule or law."
+    "meaning": "Breaches or breaks the rules."
    }
   ],
-  "watch": "People often forget that wholly owned subsidiaries are not counted when calculating the total number of layers.",
-  "h": "eaf402c6f111",
+  "watch": "People often confuse the rule by thinking completely owned subsidiaries count towards the layer limit, but they do not.",
+  "h": "6394a5795514",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "The provided text is very short and only gives the official title and start date for a specific set of company rules. It does not explain what the restriction on layers actually means or how it works. Therefore, it is unclear from this text alone what the rule requires.",

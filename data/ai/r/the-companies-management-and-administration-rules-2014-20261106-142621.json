@@ -409,14 +409,14 @@
   "d": "2026-11-11"
  },
  "31": {
-  "summary": "This rule explains how a company must prepare and file a special report on its annual general meeting. The report includes details like meeting dates, attendee numbers, business transacted, and a fair summary of proceedings. It must be signed properly and filed with the Registrar within thirty days of the meeting.",
+  "summary": "Companies must prepare a specific report on their annual general meeting in addition to the standard meeting minutes. This report needs to include meeting details, member attendance, and a fair summary of proceedings, and must be filed with the Registrar within thirty days. It must be signed by the Chairman or designated directors and company secretary.",
   "points": [
-   "The report is prepared in addition to the standard minutes of the meeting.",
-   "It must be signed and dated by the Chairman or specific directors and the company secretary.",
-   "It must include meeting details, attendance, quorum confirmation, and business results.",
-   "A copy must be filed with the Registrar in Form No. MGT.15 within thirty days along with the required fee."
+   "The report is prepared in addition to the minutes of the general meeting.",
+   "It must be signed and dated by the Chairman, or by two directors including the managing director and the company secretary if the Chairman cannot sign.",
+   "It must include details like meeting time, venue, attendance, quorum confirmation, and business results.",
+   "A copy of the report must be filed with the Registrar in Form No. MGT.15 within thirty days along with the required fee."
   ],
-  "example": "Meera Textiles Private Limited successfully held its annual general meeting. Afterward, the company prepared a special report detailing the date, venue, attendance, and business transacted, ensuring it included a fair summary of the proceedings. The Chairman signed and dated the document. Within thirty days of the meeting concluding, the company filed a copy of this report with the Registrar in Form No. MGT.15 along with the prescribed fee.",
+  "example": "After holding its annual general meeting, Meera Textiles Private Limited prepared a report detailing the date, venue, attendance, and business transacted. The Chairman signed and dated the document. The company secretary then submitted this report in Form No. MGT.15 along with the fee to the Registrar within thirty days of the meeting concluding.",
   "terms": [
    {
     "term": "Quorum",
@@ -424,17 +424,17 @@
    },
    {
     "term": "Registrar",
-    "meaning": "An official authority designated under the Act to receive company filings and documents."
+    "meaning": "The government authority designated to receive company filings."
    },
    {
     "term": "Minutes",
     "meaning": "The official written record of the discussions and decisions made during a meeting."
    }
   ],
-  "watch": "Make sure to file the report within thirty days of the meeting ending, and remember it is separate from the regular meeting minutes.",
-  "h": "7355538bf845",
+  "watch": "Remember that this report is separate from the regular minutes and must be filed using the specific Form No. MGT.15.",
+  "h": "5d6d7eeb2472",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "This rule gives a short name to a specific set of company regulations and states when they begin. They are called the Companies (Management and Administration) Rules, 2014. They started applying from April 1, 2014.",

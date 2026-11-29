@@ -1,20 +1,24 @@
 {
- "purpose": "Form SH-1 is used for particulars of every share certificate as specified in the Companies (Share Capital and Debentures) Rules, 2014.",
+ "purpose": "Form SH-1 is used for recording particulars of every share certificate issued in lieu of an original certificate for the purpose of transfer to the Investor Education and Protection Fund.",
  "who": "Not stated in the Rules text",
  "when": "Not stated in the Rules text",
  "steps": [
-  "Receive an application for the issue of a new share certificate from the Company Secretary or the person authorised by the Board on behalf of the concerned shareholder.",
-  "Issue a new share certificate for each such shareholder.",
-  "Record the particulars of every share certificate in Form No. SH-1."
+  "The Board authorises the Company Secretary or another person to sign the necessary documents.",
+  "For shares held in physical form, the authorised person makes an application on behalf of the shareholder to the company for a new share certificate.",
+  "The company issues a new share certificate and states the required text on the face of the certificate.",
+  "The company records the new certificate in the register maintained for the purpose.",
+  "The company records the particulars of the share certificate in Form No. SH-1.",
+  "The company informs the depository by way of corporate action to convert the physical shares to demat and transfer them to the DEMAT account of the Authority."
  ],
  "checklist": [
-  "Verify that the new share certificate states on the face that it was issued in lieu of the previous share certificate for the purpose of transfer to IEPF.",
-  "Ensure particulars of the share certificate are recorded in the register maintained for the purpose.",
-  "Verify that Form SH-1 is used as specified in the Companies (Share Capital and Debentures) Rules, 2014."
+  "Ensure Board authorisation is given to the Company Secretary or authorised person.",
+  "Verify that the new share certificate includes the required statement on its face.",
+  "Ensure particulars of the share certificate are entered in Form SH-1.",
+  "Check that the new certificate is recorded in the register maintained for the purpose."
  ],
  "attachments": [],
- "watch": "Ensure particulars of every share certificate match Form No. SH-1.",
- "h": "c5d467a382ad",
+ "watch": "Not stated in the Rules text",
+ "h": "8facae5b2a21",
  "m": "gemini-3.5-flash-lite",
- "d": "2026-11-18"
+ "d": "2026-11-29"
 }

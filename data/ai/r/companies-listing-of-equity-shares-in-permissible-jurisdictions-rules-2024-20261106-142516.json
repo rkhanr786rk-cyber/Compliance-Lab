@@ -53,27 +53,32 @@
   "d": "2026-11-11"
  },
  "5": {
-  "summary": "This rule lists the types of companies that cannot list their equity instruments in permissible jurisdictions. It covers companies with specific legal structures, financial issues, past defaults, or pending winding-up proceedings. Certain exceptions apply, such as for companies with negative net worth if they meet specific allotment conditions.",
+  "summary": "Certain companies are not allowed to list their equity instruments in permissible jurisdictions. These rules list specific conditions that block a company from doing so, such as having a negative net worth, unpaid deposits, or pending winding-up cases. If a company fixes certain past mistakes, it may become eligible again after a certain period.",
   "points": [
-   "Companies registered under section 8, Nidhi companies, or companies limited by guarantee with share capital cannot list.",
-   "Companies with public deposits, negative net worth (unless an exception applies), or unpaid dues to banks and secured creditors are barred.",
-   "Companies with pending winding-up or resolution proceedings, or those that defaulted on filing annual returns and financial statements without fixing it, cannot list."
+   "Companies registered for charity or declared as Nidhi are not eligible.",
+   "Companies with outstanding public deposits or a negative net worth cannot list unless they meet specific buyer allotment conditions.",
+   "Companies with unpaid bank or creditor dues, or pending winding-up and insolvency proceedings, are barred.",
+   "Companies that failed to file annual returns or financial statements on time and have not fixed that default are not eligible."
   ],
-  "example": "Meera Textiles Private Limited wants to list its equity instruments in a permissible jurisdiction. However, the company currently has outstanding deposits accepted from the public. Because of this active public deposit, Meera Textiles Private Limited is not eligible to list its equity instruments under these rules.",
+  "example": "Meera Textiles Private Limited wants to list its equity instruments in a permissible jurisdiction. However, the company currently has unpaid dues with a public financial institution. Because of this default in paying its dues, Meera Textiles Private Limited is not eligible to issue its equity instruments for listing under these rules until the proper conditions are met.",
   "terms": [
    {
     "term": "net worth",
-    "meaning": "The total value of assets minus liabilities as defined under section 2 of the Act."
+    "meaning": "The total value of assets minus total liabilities as defined under the Act."
    },
    {
     "term": "winding-up",
     "meaning": "The legal process of closing down a company and settling its affairs."
+   },
+   {
+    "term": "default",
+    "meaning": "A failure to fulfill an obligation, such as failing to pay money owed or file required documents."
    }
   ],
-  "watch": "A company with a negative net worth can still list if it meets the specific qualified institutional buyers allotment rule.",
-  "h": "2257781537f1",
+  "watch": "A company with a negative net worth might still be eligible if it meets the special allotment rules for qualified institutional buyers.",
+  "h": "019126cd3f91",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "3": {
   "summary": "These rules explain which types of public companies can issue their shares to list them on permitted stock exchanges in foreign countries. They apply to normal unlisted public companies, listed public companies following specific market rules, and unlisted public companies in certain special financial centres. They do not apply to normal public companies located within those special financial centres.",

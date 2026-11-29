@@ -76,31 +76,31 @@
   "d": "2026-11-11"
  },
  "5": {
-  "summary": "Existing entities like firms or trusts must fulfill specific duties when registering as a company under the Companies Act. These include notifying their original registrar, attaching recent financial statements, and declaring any pending court cases. Certain entities must also wait ten years after registration before changing their company type again.",
+  "summary": "This rule sets obligations for firms, societies, trusts, or limited liability partnerships seeking to register as a company. They must submit specific accounts, notify their original registrar, and share pending legal cases along with their application. Certain entities face limits on future conversions or applications depending on their history.",
   "points": [
-   "A firm, society, or trust must inform its original registrar within fifteen days of getting a registration certificate and submit dissolution documents.",
-   "An applicant must attach recent accounts certified by an auditor and previous year financial statements to Form No. URC. 1.",
-   "Notice must be given to the original registrar, who has twenty-one days to raise any objections.",
-   "Details of any pending court proceedings or cases involving the entity must be attached to Form No. URC. 1."
+   "Firms, societies, or trusts must inform their original registrar and provide dissolution documents after getting a registration certificate.",
+   "Applicants must attach recent certified statements of accounts and previous year audited statements.",
+   "Notice must be given to the original registrar allowing them twenty-one days to raise objections.",
+   "A statement of any pending court proceedings involving the entity must be attached to the application."
   ],
-  "example": "Greenwoods Trust decided to register as a company under the Companies Act. Before applying, it sent a formal notice to the Registrar of Trusts to invite any objections. It also attached a statement of accounts prepared just ten days prior, certified by an auditor, along with a list of all pending court cases involving the trust.",
+  "example": "Green Leaf Society decided to register as a company under the Act. They sent an intimation and notice to the Registrar of Societies, giving them twenty-one days to raise any objections. They also attached their recent statement of accounts certified by the auditor and a list of any pending court proceedings to Form No. URC. 1. After successful registration, Green Leaf Society understood they could not apply to convert into another kind of company for ten years.",
   "terms": [
    {
     "term": "Dissolution",
-    "meaning": "The official closing down or ending of a firm, society, or trust."
+    "meaning": "The official closing or ending of a firm, society, or trust."
    },
    {
     "term": "Audited Financial Statements",
-    "meaning": "Official financial reports that have been checked and verified by an independent accountant."
+    "meaning": "Official financial records checked and verified by an auditor."
    },
    {
-    "term": "Pendency",
-    "meaning": "The state of being waiting or undecided, usually referring to ongoing legal proceedings or court cases."
+    "term": "Revalued",
+    "meaning": "Assessed again to determine a new value for assets."
    }
   ],
-  "watch": "Make sure to submit the auditor-certified accounts that are prepared within fifteen days before seeking registration.",
-  "h": "bacec44e2e7a",
+  "watch": "Ensure you notify the correct original registrar and wait the full response time before assuming no objections.",
+  "h": "e04d790a9416",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  }
 }

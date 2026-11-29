@@ -93,31 +93,31 @@
   "d": "2026-11-13"
  },
  "5": {
-  "summary": "Banking and insurance companies must apply Indian Accounting Standards notified by their respective regulators like RBI and IRDA. An insurance company must still provide necessary financial statement data to help its parent or investor prepare consolidated financial statements. Insurers may use Ind AS 104 for this purpose until IRDA notifies Ind AS 117.",
+  "summary": "Banking and insurance companies must apply accounting standards notified by their specific regulators, such as the Reserve Bank of India. However, an insurance company must still provide compliant financial data if its parent company needs it to prepare group financial statements. Insurers may use specific older standards until their regulator notifies the newer standard.",
   "points": [
-   "Banking companies apply Ind AS notified by the Reserve Bank of India.",
-   "Insurance companies apply Ind AS notified by the Insurance Regulatory Development Authority.",
-   "Insurers must provide compliant financial data for parent company consolidated statements.",
-   "Insurers may use Ind AS 104 until IRDA notifies Ind AS 117."
+   "Banking companies apply standards notified by the Reserve Bank of India.",
+   "Insurance companies apply standards notified by the Insurance Regulatory Development Authority.",
+   "Insurance companies must provide financial statement data for their parent company when required.",
+   "Insurers may use Ind AS 104 until the insurance regulator notifies Ind AS 117."
   ],
-  "example": "Meera Textiles Private Limited is the parent company of Sunrise Insurance Company Limited. To prepare its group financial statements, Meera Textiles asks Sunrise Insurance Company Limited to provide financial statement data. Sunrise Insurance Company Limited provides the data using Ind AS 104 as required for the parent company's consolidated financial statements.",
+  "example": "Arogya Insurance Company Limited is owned by Sunshine Holdings Private Limited. Sunshine Holdings needs to prepare its group financial statements and asks Arogya Insurance Company Limited for financial data. Following the rules, Arogya Insurance Company Limited provides its financial statement data complying with the standards required for this purpose so that Sunshine Holdings can complete its reports.",
   "terms": [
    {
     "term": "Ind AS",
-    "meaning": "Indian Accounting Standards used for company financial statements."
+    "meaning": "Indian Accounting Standards used for preparing financial statements."
    },
    {
     "term": "Consolidated financial statements",
-    "meaning": "Combined financial statements of a parent company and all its subsidiaries."
+    "meaning": "Combined financial statements of a parent company and its related companies."
    },
    {
-    "term": "Venturer",
-    "meaning": "A party to a joint venture that has joint control over the venture."
+    "term": "Insurer",
+    "meaning": "An insurance company."
    }
   ],
-  "watch": "Do not confuse the general accounting standards with the specific rules issued by the RBI and IRDA for banks and insurers.",
-  "h": "71f2f80a88ba",
+  "watch": "Make sure not to confuse general companies with banking and insurance companies, as banking and insurance follow standards from their own specific regulators.",
+  "h": "5cd6ce8bbb5c",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-13"
+  "d": "2026-11-29"
  }
 }

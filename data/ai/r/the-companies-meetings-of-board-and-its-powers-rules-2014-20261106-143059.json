@@ -192,32 +192,31 @@
   "d": "2026-11-11"
  },
  "17": {
-  "summary": "This rule explains when a company can pay compensation to a director for losing their office. Specific details must be shared with members, who must then approve it by passing a resolution. Additionally, companies with certain financial defaults cannot make these payments.",
+  "summary": "This rule explains when a director can receive compensation for losing their office. Specific details must be shared with members, who must then approve the payment by passing a resolution. Furthermore, companies that have certain unpaid debts, taxes, or worker dues are banned from making these compensation payments to top managers.",
   "points": [
-   "Particulars like the director name, proposed amount, and reason must be disclosed to members.",
-   "Members must pass a resolution at a general meeting to approve the payment.",
-   "Payments to top leaders like managing directors cannot exceed specific legal limits.",
-   "No compensation can be paid if the company has defaults in public deposits, loans, taxes, or employee dues."
+   "Members of the company must receive detailed disclosures and pass a resolution approving any compensation payment to a director.",
+   "Compensation paid to a managing director, whole-time director, or manager cannot exceed the limit set out under section 202.",
+   "Companies in default on public deposits, debentures, bank loans, taxes, employee dues, or preference shares cannot make loss of office compensation payments to top managers."
   ],
-  "example": "Meera Textiles Private Limited planned to give a compensation payment to its managing director, Mr. Sharma, for his retirement. Before making any payment, the company disclosed all required details, such as the exact amount and the reasons, to its members at a general meeting. The members reviewed the details and passed a resolution approving the payment. Because the company had no pending tax, loan, or employee dues defaults, the compensation process followed the rules correctly.",
+  "example": "At Meera Textiles Private Limited, the managing director is retiring due to a business takeover. Before any retirement compensation can be given, the company must disclose specific particulars like the proposed amount, reasons, and payment sources to the members. The members must then approve this payment through a resolution at a general meeting. However, if Meera Textiles has unpaid bank loans or pending employee wages, the company is legally barred from making this compensation payment altogether.",
   "terms": [
    {
-    "term": "Compensation",
-    "meaning": "Money given to a person to make up for a loss, such as losing a job or office."
-   },
-   {
     "term": "Resolution",
-    "meaning": "A formal decision or vote made by the members of a company."
+    "meaning": "A formal decision passed by members at a meeting."
    },
    {
     "term": "Debentures",
-    "meaning": "A type of debt instrument or bond issued by a company that acknowledges a loan."
+    "meaning": "A type of debt instrument issued by a company that acknowledges a loan."
+   },
+   {
+    "term": "Statutory dues",
+    "meaning": "Payments required by law, such as taxes or worker wages."
    }
   ],
-  "watch": "Make sure to check if the company has any unpaid statutory dues or loan defaults, as this completely blocks compensation payments.",
-  "h": "028097980fa5",
+  "watch": "Check carefully whether the company has any unpaid debts or taxes, as these automatically block compensation payments to managers.",
+  "h": "d9f42786b604",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "This rule gives a short title to a specific set of company regulations and states when they become active. It says the rules are called the Companies (Meetings of Board and its Powers) Rules, 2014. They started applying from the first day of April in the year 2014.",

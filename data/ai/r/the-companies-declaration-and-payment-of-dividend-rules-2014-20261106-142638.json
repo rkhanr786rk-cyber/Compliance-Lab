@@ -45,31 +45,31 @@
   "d": "2026-11-13"
  },
  "3": {
-  "summary": "This rule explains how a company can declare a dividend using its saved-up reserves when it does not make enough profit in a year. The company must follow specific limits on the dividend rate and the amount it withdraws. It must also use the withdrawn money to cover current losses first and keep a minimum amount left in its reserves.",
+  "summary": "If a company does not have enough profits in a year, it can still declare a dividend using its saved-up free reserves. However, the company must follow strict limits on the rate, the amount drawn, and the leftover reserves. This helps protect the financial health of the company while still allowing payouts.",
   "points": [
-   "The dividend rate cannot be more than the average of the rates declared in the previous three years, unless no dividend was declared in those years.",
-   "The total amount drawn from accumulated profits cannot exceed one-tenth of the company's paid-up share capital and free reserves.",
-   "The drawn amount must first be used to set off losses incurred in the current year before declaring any equity dividend.",
-   "After the withdrawal, the remaining reserves must not fall below fifteen per cent of the paid-up share capital."
+   "The dividend rate cannot be higher than the average rate of the past three years, unless no dividend was declared in those years.",
+   "The total money taken from reserves cannot exceed one-tenth of the paid-up share capital plus free reserves.",
+   "The money drawn must first be used to cover losses of the current year before giving any dividend on equity shares.",
+   "After taking money out, the remaining reserves must stay at least fifteen percent of the paid-up share capital."
   ],
-  "example": "Meera Textiles Private Limited made little profit this year and wants to declare a dividend from its free reserves. Based on the rules, the company checks its previous three years of dividends to find the average rate. It ensures the total money taken out does not exceed one-tenth of its paid-up share capital and free reserves. Meera Textiles then uses this money to clear any current year losses first. Finally, the company confirms that its remaining reserves stay above fifteen per cent of its paid-up share capital before paying out anything to shareholders.",
+  "example": "Meera Textiles Private Limited made very little profit this year. To keep shareholders happy, the directors want to use their free reserves to pay a dividend. They check their past records and calculate the average dividend rate of the previous three years. They ensure that the total money they withdraw does not exceed one-tenth of their paid-up share capital and free reserves combined, and that they first cover any current year losses. Finally, they verify that their leftover reserves remain above fifteen percent of their paid-up share capital.",
   "terms": [
    {
-    "term": "free reserves",
-    "meaning": "Saved-up profits of a company that are free to be used for giving out dividends."
+    "term": "Free reserves",
+    "meaning": "Saved-up profits of a company that are legally available for distribution as dividends."
    },
    {
-    "term": "paid-up share capital",
-    "meaning": "The total amount of money that shareholders have paid to the company in exchange for shares."
+    "term": "Paid-up share capital",
+    "meaning": "The total amount of money that shareholders have paid to the company for their shares."
    },
    {
-    "term": "audited financial statement",
-    "meaning": "Official company money reports that have been checked and verified by an auditor."
+    "term": "Equity shares",
+    "meaning": "Ordinary shares in a company where shareholders have voting rights and variable dividends."
    }
   ],
-  "watch": "People often confuse free reserves with all company funds, but this rule specifically applies only to saved-up profits that are free to use.",
-  "h": "5c4c28e9cd94",
+  "watch": "People often confuse paid-up share capital with total authorized capital when calculating the limits for withdrawal.",
+  "h": "98bb79c260c0",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-13"
+  "d": "2026-11-29"
  }
 }

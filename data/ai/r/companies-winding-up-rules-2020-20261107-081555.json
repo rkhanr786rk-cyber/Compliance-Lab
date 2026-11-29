@@ -5007,31 +5007,31 @@
   "d": "2026-11-12"
  },
  "191": {
-  "summary": "This rule allows certain people to look at the official case files when a company is closing down. Government officers and former directors can inspect the files for free. Other people, like people who owe money or people to whom money is owed, must pay a fee to look at the files or get copies.",
+  "summary": "This rule explains who can look at the official file of a company that is being closed down, also known as being wound up. It sets different fees and rights for government officers, former directors, creditors, and contributors. People who want to take copies of documents must pay a specific charge per page.",
   "points": [
-   "Authorised Central Government officers and former company directors can inspect the liquidation files for free at reasonable times.",
-   "These persons can also get copies or extracts of documents by paying five rupees per page.",
-   "Contributors and creditors with admitted claims must pay one hundred rupees to inspect the files.",
-   "Contributors and creditors can also receive copies of documents by paying five rupees per page."
+   "Central Government officers and past directors can inspect the file for free at reasonable times.",
+   "Past directors and officers can take copies of documents by paying five rupees for each page.",
+   "Creditors with accepted claims and contributors can inspect the file after paying one hundred rupees.",
+   "Creditors and contributors can also get copies of documents by paying five rupees per page."
   ],
-  "example": "Meera Textiles Private Limited is currently being wound up. Mr. Sharma, who was a director of the company, visits the office to check the file of proceedings. Because he is a former director, he can inspect the file free of charge at a reasonable time. Later, he asks for a copy of a document and pays five rupees per page for it. Meanwhile, Ms. Gupta, a creditor whose claim has been admitted, pays a fee of one hundred rupees to inspect the same file of proceedings.",
+  "example": "Meera Textiles Private Limited is currently being wound up. Mr. Sharma, a former director of the company, wants to check the file of proceedings. He can inspect the file free of charge at a reasonable time. If he wants to take a copy of a document from the file, he must pay five rupees for each page he copies.",
   "terms": [
    {
-    "term": "Winding up",
-    "meaning": "The legal process of closing down a company and settling its affairs."
+    "term": "wound up",
+    "meaning": "The official process of closing down a company and ending its business."
    },
    {
-    "term": "Contributory",
-    "meaning": "A person liable to contribute to the assets of a company in the event of its being wound up."
+    "term": "contributory",
+    "meaning": "A person who is required to contribute to the assets of a company when it is being wound up."
    },
    {
-    "term": "Creditor",
-    "meaning": "A person or company to whom money is owed by the company."
+    "term": "creditor",
+    "meaning": "A person or company to whom the company owes money."
    }
   ],
-  "watch": "Note that former directors get free inspection, but creditors and contributors have to pay a fee to inspect.",
-  "h": "d0326d066248",
+  "watch": "Do not confuse the free inspection right of past directors with creditors, who must pay one hundred rupees to inspect.",
+  "h": "0a84a240228b",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-12"
+  "d": "2026-11-29"
  }
 }

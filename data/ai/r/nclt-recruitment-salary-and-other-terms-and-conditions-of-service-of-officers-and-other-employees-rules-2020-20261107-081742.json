@@ -386,27 +386,27 @@
   "d": "2026-11-12"
  },
  "17": {
-  "summary": "These rules do not cancel any special benefits given to certain groups of people. Benefits like job reservations and age relaxations remain fully protected. The Central Government decides these special concessions from time to time.",
+  "summary": "This rule protects special benefits given to certain groups of people when hiring for the National Company Law Tribunal. It ensures that rules about age limits and reservations for these groups remain fully active. These protections are based on orders issued by the Central Government.",
   "points": [
-   "Rules do not affect reservations or age relaxations.",
-   "Applies to Scheduled Castes, Scheduled Tribes, and other Backward Classes.",
-   "Also protects economically weaker sections, ex-servicemen, and special categories.",
-   "Concessions follow Central Government rules and orders."
+   "Special reservations and age relaxations are not affected by these new rules.",
+   "Groups protected include Scheduled Castes, Scheduled Tribes, and Other Backward Classes.",
+   "Economically weaker sections, ex-servicemen, and other special categories are also included.",
+   "Protections follow the orders issued by the Central Government from time to time."
   ],
-  "example": "A candidate belonging to the Scheduled Castes applies for a job under the National Company Law Tribunal. During the recruitment process, the candidate receives the age-limit relaxation promised by government orders. Other applicants wonder if the new recruitment rules remove these benefits. The hiring authority clarifies that the saving rule protects all official relaxations and reservations. Therefore, the candidate successfully proceeds with the age concession intact.",
+  "example": "Aarav applies for a job at the National Company Law Tribunal. He belongs to a category listed under the Central Government reservation orders. Even though the tribunal has new general service rules, Aarav still receives the age-limit relaxation and reservation benefits promised to his group by the government.",
   "terms": [
    {
     "term": "Reservation",
-    "meaning": "Setting aside specific jobs or positions for certain protected groups of people."
+    "meaning": "A system that sets aside a certain percentage of jobs or seats for specific communities."
    },
    {
     "term": "Ex-servicemen",
     "meaning": "People who have previously served in the armed forces."
    }
   ],
-  "watch": "Do not assume these rules remove existing benefits for special categories.",
-  "h": "2b8da4900c0d",
+  "watch": "Do not assume these rules cancel out existing government benefits for reserved categories.",
+  "h": "671f24f08b09",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-12"
+  "d": "2026-11-29"
  }
 }

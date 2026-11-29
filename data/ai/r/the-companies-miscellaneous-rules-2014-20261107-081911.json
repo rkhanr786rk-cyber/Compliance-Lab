@@ -241,26 +241,26 @@
   "d": "2026-11-13"
  },
  "11": {
-  "summary": "This rule explains what happens to old company applications or forms that were waiting for a decision before these new rules started. If an application was stuck because it needed more information or documents, it will be finished under the older Companies Act of 1956 once you provide what is asked. It applies to requests given to the Central Government, Regional Director, or Registrar.",
+  "summary": "This rule explains how older company applications or forms are handled if they were filed before these rules started but kept pending because information or documents were missing. Once the missing details are given and approved, the authority will finish processing the case using the older rules from 1956. This ensures that paperwork started long ago is judged by the laws that were active back then.",
   "points": [
    "Applies to applications or forms filed before these rules started.",
    "Applies when the application was not finished because information or documents were missing.",
-   "Once you give the needed information to the authority's satisfaction, the case is decided using the 1956 Act rules."
+   "Once the missing information is submitted and accepted, the application will be decided using the rules made under the Companies Act, 1956."
   ],
-  "example": "Meera Textiles Private Limited filed a form with the Registrar before the new rules began. The Registrar kept it pending because a document was missing. Under this rule, once Meera Textiles submits the proper document to the Registrar's satisfaction, their pending form will be processed and finished according to the older rules made under the Companies Act, 1956.",
+  "example": "In 2013, Meera Textiles Private Limited filed an application with the Registrar of Companies, but it remained pending because a document was missing. Recently, Meera Textiles submitted the required document to the satisfaction of the authority. According to the rule, the Registrar will now finish processing this pending application by following the rules made under the older Companies Act of 1956, rather than newer rules.",
   "terms": [
    {
     "term": "Central Government",
-    "meaning": "The national government of the country."
+    "meaning": "The national government authority handling company matters."
    },
    {
-    "term": "Registrar",
-    "meaning": "An official who handles company records and documents."
+    "term": "Registrar of Companies",
+    "meaning": "An office appointed to handle company registrations and official documents."
    }
   ],
-  "watch": "Do not confuse this with current rules, as these pending old cases are finished using the older 1956 Act rules.",
-  "h": "5d1d435c4e0a",
+  "watch": "A common confusion is assuming newer rules apply to all old pending forms, but this rule specifically directs certain pending cases to be handled using older 1956 rules.",
+  "h": "8436432232fa",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-13"
+  "d": "2026-11-29"
  }
 }

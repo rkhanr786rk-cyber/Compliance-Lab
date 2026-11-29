@@ -29,33 +29,32 @@
   "d": "2026-11-11"
  },
  "10": {
-  "summary": "This rule outlines the specific duties that a company secretary must perform for a company. These duties include guiding directors, organizing meetings, getting official approvals, and helping the board maintain good corporate governance. The company secretary must also carry out any other duties assigned by the board or the law.",
+  "summary": "This rule outlines the main duties of a company secretary in a company. The secretary guides directors, helps organize and manage meetings, and obtains required official approvals. They also represent the company before regulators and perform any other duties assigned by the board.",
   "points": [
-   "Provide guidance to directors on their duties, responsibilities, and powers.",
-   "Organize and attend board, committee, and general meetings while keeping their minutes.",
-   "Obtain required approvals from the board, meetings, the government, and other authorities.",
-   "Represent the company before various regulators and authorities under the Act.",
-   "Assist the board in corporate governance and daily company affairs."
+   "Provide guidance to directors regarding their duties, responsibilities, and powers.",
+   "Help arrange and attend board, committee, and general meetings while keeping minutes.",
+   "Obtain necessary approvals from the board, general meetings, and government authorities.",
+   "Represent the company before various regulators and assist the board in corporate governance."
   ],
-  "example": "At Meera Textiles Private Limited, the directors needed advice on their powers and responsibilities. The company secretary, Mr. Sharma, provided the necessary guidance and helped organize the upcoming board meeting. He also prepared the meeting minutes and ensured that all required approvals from the government were properly obtained.",
+  "example": "At Meera Textiles Private Limited, the directors needed advice on their legal powers. The company secretary provided the required guidance. Later, the secretary helped organize the annual general meeting, recorded the meeting minutes, and obtained the necessary approvals from the board. When a government regulator requested documents, the company secretary represented Meera Textiles to submit them properly.",
   "terms": [
    {
     "term": "Minutes",
-    "meaning": "The written official record of what happened during a meeting."
-   },
-   {
-    "term": "Corporate governance",
-    "meaning": "The system of rules and practices by which a company is directed and controlled."
+    "meaning": "The written official record of what was discussed and decided during a meeting."
    },
    {
     "term": "Regulators",
-    "meaning": "Official authorities responsible for supervising and enforcing rules under the law."
+    "meaning": "Official bodies or authorities that make and enforce rules for companies."
+   },
+   {
+    "term": "Corporate governance",
+    "meaning": "The system of rules and best practices by which a company is directed and controlled."
    }
   ],
-  "watch": "People often confuse the duties of a company secretary with those of the board of directors, but the secretary assists and guides the board rather than making executive decisions.",
-  "h": "6a265068499e",
+  "watch": "A company secretary has duties specified under the law as well as any other tasks assigned by the board.",
+  "h": "c63c046944be",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "This rule gives a short title to the rules and states when they start. The provided text is very short and only contains administrative details about the naming and start date. It does not contain any other information or rules.",

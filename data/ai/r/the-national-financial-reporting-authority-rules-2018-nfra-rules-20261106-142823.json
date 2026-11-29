@@ -103,28 +103,28 @@
   "d": "2026-11-11"
  },
  "19": {
-  "summary": "This rule allows the National Financial Reporting Authority to join global or regional groups of independent audit regulators. It also permits the Authority to give or take help from foreign audit regulators during the investigation of an auditor.",
+  "summary": "This rule allows the National Financial Reporting Authority to join international groups of independent audit regulators. It also permits the Authority to give or receive help when investigating an auditor, following Indian laws.",
   "points": [
-   "The Authority can join regional or international groups of independent audit regulators and standard-setters.",
-   "The terms of joining these international associations are decided by the Authority as it deems fit.",
-   "The Authority may provide help to or receive help from foreign independent audit regulators.",
-   "Any help given or received regarding the investigation of an auditor must follow Indian laws."
+   "The Authority can join regional or international associations of independent audit regulators and standard-setters.",
+   "Membership terms are decided by the Authority as it deems fit.",
+   "The Authority can provide or receive assistance from foreign independent audit regulators during auditor investigations.",
+   "Any assistance given or received must follow Indian laws."
   ],
-  "example": "The National Financial Reporting Authority decides to join an international association of independent audit regulators to share best practices. Later, during an inquiry into an auditor at Meera Textiles Private Limited, the Authority receives investigative assistance from a foreign independent audit regulator, ensuring all actions follow Indian laws.",
+  "example": "The National Financial Reporting Authority decides to join a global group of independent audit regulators to share knowledge. Later, a foreign independent audit regulator asks for help investigating an auditor based in India. Following Indian laws, the Authority provides the requested assistance to the foreign regulator.",
   "terms": [
    {
-    "term": "Auditor",
-    "meaning": "A person or firm officially appointed to check and verify company accounts."
+    "term": "Authority",
+    "meaning": "The National Financial Reporting Authority set up under the law."
    },
    {
-    "term": "Regulator",
-    "meaning": "An official body that creates and enforces rules to control how an industry operates."
+    "term": "Regulators",
+    "meaning": "Official bodies that supervise and check rules are followed."
    }
   ],
-  "watch": "People often confuse these international associations with commercial trade groups, but they are specifically meant for audit regulators and standard-setters.",
-  "h": "09f889e35123",
+  "watch": "People often confuse these rules with general company operations, but they apply specifically to the National Financial Reporting Authority and international audit matters.",
+  "h": "812d46d2a460",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "This rule gives a short title to a specific set of government regulations. It also states when these regulations start to apply. Because the text is very short, it does not explain what the regulations actually do.",

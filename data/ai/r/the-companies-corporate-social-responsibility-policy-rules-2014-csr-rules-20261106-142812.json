@@ -164,27 +164,26 @@
   "d": "2026-11-11"
  },
  "10": {
-  "summary": "This rule explains how a company must handle any unspent money meant for Corporate Social Responsibility. Until a specific fund is named under the Act, the company must transfer any unspent CSR money into any fund listed in Schedule VII. This ensures the money still goes toward approved social welfare activities.",
+  "summary": "This rule deals with the transfer of unspent corporate social responsibility amounts. Until a specific fund is named in Schedule VII, any unspent corporate social responsibility amount must be transferred by the company to any fund included in that Schedule. It ensures that funds meant for social welfare are properly moved when not spent.",
   "points": [
-   "Unspent CSR money must be moved by the company.",
-   "The transfer goes to any fund included in schedule VII of the Act.",
-   "This applies until a specific fund is named under section 135."
+   "Unspent corporate social responsibility amounts must be transferred to a fund included in Schedule VII.",
+   "This requirement applies until a specific fund is specified in Schedule VII for the purposes of the Act."
   ],
-  "example": "Meera Textiles Private Limited found itself with some unspent Corporate Social Responsibility money at the end of the year. Because a specific fund was not yet named under the law for this purpose, the company decided to follow the rule. The managers transferred the unspent CSR amount to an approved fund listed in Schedule VII of the Act so the funds could still be used for proper social activities.",
+  "example": "Meera Textiles Private Limited has an unspent corporate social responsibility amount at the end of the year. Because a specific fund is not yet named in Schedule VII for this purpose, the company transfers the unspent corporate social responsibility amount to another fund included in Schedule VII of the Act.",
   "terms": [
    {
-    "term": "Corporate Social Responsibility",
-    "meaning": "Activities and programs undertaken by companies to help society as specified in Schedule VII of the Act."
+    "term": "Corporate Social Responsibility (CSR)",
+    "meaning": "A company's sense of responsibility towards the community and environment, often fulfilled through specific projects and programs."
    },
    {
     "term": "Schedule VII",
-    "meaning": "A list in the law that sets out the types of activities and funds allowed for social responsibility spending."
+    "meaning": "A list in the law that sets out the activities, areas, and subjects approved for corporate social responsibility spending."
    }
   ],
-  "watch": "Make sure to transfer the money only to funds included in Schedule VII of the Act.",
-  "h": "1412250e7c90",
+  "watch": "",
+  "h": "5bef57eeb276",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "This rule gives a short name to these company rules and says when they start to apply. It tells us they are called the Companies Corporate Social Responsibility Policy Rules, 2014. They started working on the first day of April in the year 2014.",

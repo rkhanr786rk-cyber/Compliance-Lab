@@ -226,33 +226,32 @@
   "d": "2026-11-11"
  },
  "13": {
-  "summary": "Specific classes of companies must appoint an internal auditor who can be an individual, a partnership firm, or a body corporate. Existing companies that meet the criteria must comply within six months of the commencement of the section. The company's Audit Committee or Board decides how the internal audit is conducted.",
+  "summary": "Certain classes of companies must appoint an internal auditor under the rules. This internal auditor can be an individual, a partnership firm, or a body corporate. Existing companies that meet the criteria must comply within six months.",
   "points": [
    "Every listed company must appoint an internal auditor.",
-   "Unlisted public companies and private companies must appoint an internal auditor if they meet specific financial thresholds regarding share capital, turnover, loans, borrowings, or deposits.",
-   "The internal auditor may be an employee of the company or an outsider, and can be an individual, a partnership firm, or a body corporate.",
-   "Existing companies falling under these criteria must comply within six months.",
-   "The Audit Committee or the Board decides the scope and methodology of the audit in consultation with the internal auditor."
+   "Unlisted public companies and private companies meeting specific financial thresholds must appoint an internal auditor.",
+   "The internal auditor may be an individual, partnership firm, or body corporate, and may or may not be an employee.",
+   "The Audit Committee or Board decides the scope, functioning, periodicity, and methodology in consultation with the internal auditor."
   ],
-  "example": "Meera Textiles Private Limited is a private company. During the preceding financial year, its turnover reached two hundred crore rupees. Because it met this financial threshold, the company became required to appoint an internal auditor. The Board of Directors consulted with the internal auditor to set the scope, functioning, and methodology for conducting the internal audit.",
+  "example": "Meera Textiles Private Limited is a private company that reached a high turnover during the preceding financial year. Because it meets this financial threshold under the rules, the company must appoint an internal auditor. The board of directors sits down with the chosen internal auditor to decide the scope and methodology for conducting the internal audit.",
   "terms": [
    {
     "term": "listed company",
-    "meaning": "A company that has any of its securities listed on any recognized stock exchange."
+    "meaning": "a company which has any of its securities listed on any recognised stock exchange"
    },
    {
     "term": "turnover",
-    "meaning": "The total amount of sales made by a company during a financial year."
+    "meaning": "the total amount of revenue recognised in the profit and loss account of the company"
    },
    {
     "term": "body corporate",
-    "meaning": "A legal term for a corporation or company, including foreign companies."
+    "meaning": "a company or a legal entity incorporated outside India, but does not include a co-operative society"
    }
   ],
-  "watch": "An internal auditor does not strictly need to be an employee of the company.",
-  "h": "e2f100e857f9",
+  "watch": "Check whether your company falls under unlisted public or private category as specific monetary thresholds apply.",
+  "h": "c7b78da23b01",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "This rule gives a specific name to a set of regulations about company accounts. It also states the exact date when these rules start applying. No other details or requirements are included in this text.",

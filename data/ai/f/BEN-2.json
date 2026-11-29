@@ -1,19 +1,20 @@
 {
- "purpose": "Form BEN-2 is used by a reporting company to file a return with the Registrar regarding the declaration of significant beneficial owners in shares.",
- "who": "The reporting company",
- "when": "Within a period of thirty days from the date of receipt of the declaration by the reporting company.",
+ "purpose": "Form BEN-2 is used by a reporting company to file a return of significant beneficial owners in shares with the Registrar upon receipt of a declaration under rule 3. It is also used to report details of a holding reporting company.",
+ "who": "Reporting company",
+ "when": "Within a period of thirty days from the date of receipt of such declaration by it",
  "steps": [
   "Receive a declaration under rule 3.",
-  "Prepare Form BEN-2.",
+  "Prepare the return in Form No. BEN-2.",
   "File the return with the Registrar along with the prescribed fees."
  ],
  "checklist": [
   "Declaration received under rule 3",
-  "Prescribed fees as per Companies (Registration offices and fees) Rules, 2014"
+  "Details of the holding reporting company if applicable",
+  "Prescribed fees under the Companies (Registration offices and fees) Rules, 2014"
  ],
  "attachments": [],
- "watch": "The return must be filed within thirty days from the date of receipt of the declaration.",
- "h": "a24c8bf2be79",
+ "watch": "File the return within a period of thirty days from the date of receipt of the declaration.",
+ "h": "746bb51dbfed",
  "m": "gemini-3.5-flash-lite",
- "d": "2026-11-16"
+ "d": "2026-11-29"
 }

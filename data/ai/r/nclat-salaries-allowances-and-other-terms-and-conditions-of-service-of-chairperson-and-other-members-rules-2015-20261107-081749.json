@@ -440,25 +440,21 @@
   "d": "2026-11-12"
  },
  "19": {
-  "summary": "This rule gives the Central Government the power to make exceptions to any part of these specific rules for a whole group or type of people. It allows flexibility in how the rules are applied to certain classes of persons. It does not provide any specific time limits or penalties.",
+  "summary": "The Central Government has the power to relax any provision of these rules for any class or category of persons. This means they can make exceptions to the rules when needed. It applies broadly to specific groups as stated in the text.",
   "points": [
-   "The Central Government can relax any provision of these rules.",
-   "This power applies to any class or category of persons."
+   "The Central Government can relax rules.",
+   "This applies to any class or category of persons."
   ],
-  "example": "The Central Government decides to apply a specific relaxation regarding service conditions for a particular category of members serving on the tribunal. Because the rules permit the government to relax any provision for a class of persons, this entire group of members receives the adjusted terms without violating the framework.",
+  "example": "A group of newly appointed members at the tribunal faced a unique administrative situation regarding their service conditions. Because the strict rules created an unexpected hurdle for this specific category of persons, the Central Government used its official authority to relax the relevant provision for them, ensuring their service terms could proceed smoothly without breaking any administrative guidelines.",
   "terms": [
-   {
-    "term": "Central Government",
-    "meaning": "The national government of the country."
-   },
    {
     "term": "Relax",
     "meaning": "To make a rule less strict or grant an exemption from it."
    }
   ],
-  "watch": "People often confuse relaxing a rule for a whole group with changing the law permanently for everyone.",
-  "h": "37a0e01287f0",
+  "watch": "Do not assume this power applies to individuals unless they fall under a specified class or category.",
+  "h": "8122718843e7",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-12"
+  "d": "2026-11-29"
  }
 }

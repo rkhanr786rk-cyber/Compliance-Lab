@@ -181,32 +181,28 @@
   "d": "2026-11-11"
  },
  "13": {
-  "summary": "This rule explains who must sign specific charge forms when a company is going through resolution or liquidation. The designated official must sign these forms and file them with the Registrar. This applies to companies currently under resolution or liquidation processes.",
+  "summary": "This rule explains who needs to sign specific official forms for companies that are currently undergoing resolution or liquidation. Certain e-forms related to company charges must be signed by the person managing this special process. Once signed, these forms are filed with the Registrar.",
   "points": [
    "Form No. CHG-1, CHG-4, CHG-8, and CHG-9 must be used.",
    "These forms must be signed by the insolvency resolution professional, resolution professional, or liquidator.",
-   "The signing applies to companies under resolution or liquidation.",
+   "This applies only when companies are under resolution or liquidation.",
    "The signed forms must be filed with the Registrar."
   ],
-  "example": "Meera Textiles Private Limited entered into corporate liquidation due to financial distress. Mr. Sharma was appointed as the official liquidator to manage the winding-up process. When official documents regarding company charges required filing, Mr. Sharma signed Form CHG-4 and Form CHG-9 in his official capacity as the liquidator. He then filed these signed forms with the Registrar as required by the rules.",
+  "example": "Meera Textiles Private Limited is undergoing a formal resolution process. The resolution professional handling the company needs to file Form No. CHG-1 regarding a charge. Instead of regular company directors, the resolution professional signs the form and files it directly with the Registrar.",
   "terms": [
    {
-    "term": "Liquidator",
+    "term": "liquidator",
     "meaning": "A person appointed to wind up the affairs of a company and distribute its assets."
    },
    {
     "term": "Registrar",
-    "meaning": "An official who maintains records of companies."
-   },
-   {
-    "term": "Charge",
-    "meaning": "An interest or lien created on the property or assets of a company as security."
+    "meaning": "An official who maintains records of companies under the law."
    }
   ],
-  "watch": "Do not assume any deadlines or fee amounts for filing, as the provided text does not mention them.",
-  "h": "2822686c7c68",
+  "watch": "Remember that this specific signing rule only applies to companies that are currently under resolution or liquidation.",
+  "h": "f0c3ebd908d2",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "This rule gives the official name to a specific set of company regulations under Indian law. It also states the exact date when these rules start applying. The text is very short and only covers the title and start date.",

@@ -130,30 +130,31 @@
   "d": "2026-11-13"
  },
  "6": {
-  "summary": "This rule requires the designated institute to send a yearly report about training and capacity building to certain people and companies. The report must be sent within sixty days after every financial year ends. It goes to every person whose name is in the data bank and every company where that person works as an independent director.",
+  "summary": "An institute must send an annual report about an independent director's capacity building. This report goes to the director and to every company where they serve. It must be sent within sixty days from the end of every financial year.",
   "points": [
-   "The institute must send an annual report within sixty days from the end of every financial year.",
-   "The report goes to every individual whose name is included in the data bank.",
-   "The report also goes to every company where that individual is appointed as an independent director."
+   "The institute sends the annual report.",
+   "The report goes to every individual in the data bank.",
+   "The report goes to every company where the individual is an independent director.",
+   "The report must be sent within sixty days from the end of every financial year."
   ],
-  "example": "At the end of the financial year, the official institute prepares an annual report detailing training and events. Within sixty days, the institute sends this report to Mr. Sharma, whose name is listed in the independent directors data bank. The institute also sends a copy of this same report to Alpha Tech Private Limited, the company where Mr. Sharma serves as an independent director, using the format given in the rules schedule.",
+  "example": "At the end of the financial year, Alpha Institute prepares an annual report on capacity building for Mr. Rohan, an independent director. Rohan is appointed at Beta Textiles Private Limited. Within sixty days from the end of the financial year, Alpha Institute sends this report to Rohan and also to Beta Textiles Private Limited, following the required format.",
   "terms": [
    {
     "term": "independent director",
-    "meaning": "A board member who helps a company make good decisions without having a material or pecuniary relationship with it."
+    "meaning": "A board member who helps bring an outside, unbiased view to a company."
    },
    {
     "term": "financial year",
-    "meaning": "The twelve-month period used for calculating yearly financial statements and reports."
+    "meaning": "A one-year period used for calculating yearly financial statements and reports."
    },
    {
     "term": "data bank",
-    "meaning": "An organized collection or database of information kept for reference."
+    "meaning": "A computerized collection of information or a database."
    }
   ],
-  "watch": "Make sure to remember that the report must be sent to both the individual in the data bank and the company where they work.",
-  "h": "5161fd970993",
+  "watch": "Note that the report is sent by the institute, not by the individual director or the company.",
+  "h": "92b3923ac27e",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-13"
+  "d": "2026-11-29"
  }
 }

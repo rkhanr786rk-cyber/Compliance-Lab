@@ -73,28 +73,27 @@
   "d": "2026-11-11"
  },
  "4": {
-  "summary": "This rule explains who counts as a relative of a person under company law. It lists specific family members and includes step-relatives where stated. This helps companies know who is officially related to someone.",
+  "summary": "This rule explains who counts as a relative under company law. It lists specific family members and includes step-relatives where stated. Knowing these relationships helps identify connected persons in a company.",
   "points": [
-   "A father includes a step-father.",
-   "A mother includes a step-mother.",
-   "A son includes a step-son, and a brother includes a step-brother.",
-   "A sister includes a step-sister."
+   "Parents include father and mother, and also step-father and step-mother.",
+   "Children include son and daughter, and also step-son, son's wife, and daughter's husband.",
+   "Siblings include brother and sister, and also step-brother and step-sister."
   ],
-  "example": "Aarav works with Meera Textiles Private Limited and needs to check his official relatives for company compliance. According to the rules, Aarav includes his step-father as his father, and his step-brother as his brother. This official list ensures that family connections like his sister, daughter, and son's wife are all correctly identified under the law without any confusion.",
+  "example": "At Meera Textiles Private Limited, Rohan is appointed to a role that requires checking family connections. Rohan wants to know if his step-brother, who also helps run the business, counts as a relative under the law. According to the rules, a brother includes a step-brother. Therefore, Rohan's step-brother is legally considered his relative for the company's purposes.",
   "terms": [
    {
     "term": "Deemed",
-    "meaning": "Treated as being something for the purpose of the law."
+    "meaning": "Treated by law as being something, even if it is slightly different in everyday use."
    },
    {
     "term": "Relative",
-    "meaning": "A person connected by blood, marriage, or adoption as defined by the rules."
+    "meaning": "A person connected by blood or marriage as specified in the rules."
    }
   ],
-  "watch": "Remember that step-parents and step-siblings count as relatives, but check the exact list because not every family member is included.",
-  "h": "c7fe9f0d0c47",
+  "watch": "Do not assume other family members like cousins or uncles are included since they are not in this list.",
+  "h": "f20ae8b17001",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "This rule gives a short title to the rules and states when they start to apply. It tells us that these rules are called the Companies (Specification of definitions details) Rules, 2014. They became effective starting on the first day of April in the year 2014.",

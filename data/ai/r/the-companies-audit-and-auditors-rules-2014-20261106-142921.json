@@ -237,32 +237,32 @@
   "d": "2026-11-11"
  },
  "14": {
-  "summary": "This rule explains how a cost auditor is appointed and how their pay is decided in companies. Companies with an audit committee must appoint a cost auditor based on that committee's recommendation and pay proposal. Companies without an audit committee appoint a cost auditor directly through the Board. In both cases, the shareholders must later ratify the payment.",
+  "summary": "This rule explains how a company appoints and pays a cost auditor. For companies with an audit committee, the committee suggests the auditor and pay, the board approves it, and the shareholders later ratify it. For other companies, the board appoints the auditor directly, and the shareholders ratify the pay.",
   "points": [
-   "For companies with an audit committee, the Board appoints a cost accountant or firm as cost auditor based on the audit committee's recommendation.",
-   "The audit committee also recommends the auditor's pay, which the Board approves and shareholders later ratify.",
-   "For companies without an audit committee, the Board appoints the cost auditor directly.",
-   "In companies without an audit committee, the shareholders must still subsequently ratify the cost auditor's remuneration."
+   "Companies with an audit committee must have the committee recommend the cost auditor and their pay.",
+   "The Board of Directors considers and approves the recommendations made by the audit committee.",
+   "Shareholders must subsequently ratify the cost auditor's remuneration for both types of companies.",
+   "Companies without an audit committee have their Board appoint the cost auditor directly."
   ],
-  "example": "Meera Textiles Private Limited is required to have an audit committee. The audit committee recommends appointing Mr. Sharma, a cost accountant in practice, as the company's cost auditor and also suggests his remuneration. The Board of Directors considers and approves this recommendation. Finally, the shareholders of Meera Textiles Private Limited review and ratify the remuneration of the cost auditor subsequently.",
+  "example": "Meera Textiles Private Limited is required to have an audit committee. The audit committee recommends appointing Mr. Sharma, a cost accountant, as the cost auditor and suggests a specific pay amount. Next, the Board of Directors reviews and approves this choice and pay. Finally, the shareholders of Meera Textiles Private Limited meet and ratify the remuneration of the cost auditor.",
   "terms": [
    {
-    "term": "Audit Committee",
-    "meaning": "A committee formed by the company's Board to oversee financial and auditing matters."
+    "term": "audit committee",
+    "meaning": "A committee of board members that helps oversee financial reporting and auditing matters."
    },
    {
-    "term": "Ratified",
-    "meaning": "Approved or confirmed formally after an action has taken place."
+    "term": "ratify",
+    "meaning": "To officially approve and confirm an action taken by someone else."
    },
    {
-    "term": "Cost Auditor",
-    "meaning": "An individual cost accountant or a firm of cost accountants appointed to audit cost records."
+    "term": "remuneration",
+    "meaning": "Payment or compensation given for services rendered."
    }
   ],
-  "watch": "Ensure you distinguish between companies that need an audit committee and those that do not, as the initial appointment route differs.",
-  "h": "041ed7bc50be",
+  "watch": "Ensure you know whether the company is required to have an audit committee, as the initial appointment steps differ slightly.",
+  "h": "a8ef6e910eb9",
   "m": "gemini-3.5-flash-lite",
-  "d": "2026-11-11"
+  "d": "2026-11-29"
  },
  "1": {
   "summary": "This rule gives a short title to a specific set of company regulations. It also states the exact date when these regulations become active. For anyone reading the law, this simply tells us what to call the rules and when they started applying.",
