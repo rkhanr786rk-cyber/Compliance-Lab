@@ -430,7 +430,7 @@ const GENS = [
     },
   },
   {
-    id: "sharecert", group: "Share documents", title: "Share certificate (Form SH-1 layout)", short: "Share certificate in the layout of Form SH-1, ready to print and sign.",
+    id: "sharecert-word", group: "Share documents", title: "Share certificate as a Word file (Form SH-1)", short: "Share certificate in the layout of Form SH-1, ready to print and sign.",
     basis: "Section 46, Companies Act, 2013; Rule 5, Companies (Share Capital and Debentures) Rules, 2014 (Form SH-1)",
     fields: [
       { id: "certno", label: "Certificate number" }, { id: "folio", label: "Folio number" }, { id: "holder", label: "Name(s) of the holder(s)", type: "textarea" }, { id: "shares", label: "Number of shares", type: "number" },
@@ -440,7 +440,7 @@ const GENS = [
     ],
     notes: ["Issue the certificate within two months of incorporation or allotment, and within one month of receiving a transfer request (Section 56(4)).", "It must be signed by two directors and the Company Secretary, or by the authorised officer if there is no Company Secretary.", "Record the certificate in the Register of Members and the Register of Share Certificates (Form SH-2). Check the layout against the current Form SH-1 in the Rules before issue."],
     build(v) {
-      const out = [C("**Form No. SH-1**"), C("[Pursuant to section 46(1) and rule 5(2) of the Companies (Share Capital and Debentures) Rules, 2014]"), S()].concat(header(v));
+      const out = [C("**Form No. SH-1**"), C("[Pursuant to sub-section (3) of section 46 of the Companies Act, 2013 and rule 5(2) of the Companies (Share Capital and Debentures) Rules, 2014]"), S()].concat(header(v));
       out.push(T("SHARE CERTIFICATE"));
       out.push(L("Certificate No.: " + va(v, "certno", "number") + "          Folio No.: " + va(v, "folio", "folio")));
       out.push(P(`This is to certify that the person(s) named below is/are the registered holder(s) of the fully or partly paid shares of **${va(v, "company", "Company name")}**, as set out below, subject to the Memorandum and Articles of Association of the Company.`));
@@ -3540,8 +3540,187 @@ sel.onchange=function(){show(sel.value);history.replaceState(null,"",sel.value?"
     print(f"{len(made)} Excel files written")
 
 
+CERT_CSS = r""".cd-wrap{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1fr);gap:1.4rem;align-items:start;margin-top:1rem}
+.cd-form{background:var(--page);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;position:sticky;top:7.4rem;max-height:calc(100vh - 8.4rem);overflow:auto}
+.cd-form h2{font:700 1rem var(--sans);margin:1rem 0 .4rem}.cd-form h2:first-child{margin-top:0}
+.cd-form label{display:block;font:600 .82rem var(--sans);margin:.55rem 0 .15rem}
+.cd-form input,.cd-form textarea,.cd-form select{width:100%;font:400 .92rem var(--sans);padding:.4rem .55rem;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink)}
+.cd-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.cd-styles{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.cd-styles button{border:2px solid var(--rule);background:var(--page);border-radius:8px;padding:.35rem;font:600 .78rem var(--sans);color:var(--ink);cursor:pointer}
+.cd-styles button[aria-pressed=true]{border-color:var(--tape);box-shadow:0 0 0 2px var(--soft,#dbe6f6)}
+.cd-styles i{display:block;height:2.2rem;border-radius:4px;margin-bottom:.25rem;border:1px solid var(--rule)}
+.cd-sw{display:flex;gap:.4rem;flex-wrap:wrap}.cd-sw button{width:1.9rem;height:1.9rem;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--rule);cursor:pointer}
+.cd-sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.cd-chk{display:flex;gap:.5rem;align-items:center;font:400 .88rem var(--sans);margin:.5rem 0}.cd-chk input{width:auto}
+.cd-acts{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
+.cd-acts button{font:600 .9rem var(--sans);padding:.5rem .9rem;border-radius:7px;border:1px solid var(--tape);background:var(--tape);color:#fff;cursor:pointer}
+.cd-acts button.alt{background:var(--page);color:var(--tape)}
+.cd-note{font:400 .82rem/1.45 var(--sans);color:var(--muted)}
+.cd-prev{min-width:0;display:flex;flex-direction:column;gap:1.2rem}
+.sheet{container-type:inline-size;position:relative;width:100%;aspect-ratio:297/210;background:#fffdf8;color:#1a1a1a;box-shadow:0 2px 14px rgba(15,30,60,.18);overflow:hidden;font-family:"Source Serif 4",Georgia,serif;--ac:#1c3d6e;--ac2:#c8a13a}
+.sheet *{box-sizing:border-box}
+.sheet .ph{color:#9a9a9a}
+.sh-co{font-weight:700;color:var(--ac)}
+.sh-sans{font-family:"IBM Plex Sans",Arial,sans-serif}
+.sh-form{font:600 1.25cqw "IBM Plex Sans",Arial,sans-serif;color:var(--ac2);letter-spacing:.04em}
+.sh-ref{font:400 1.1cqw/1.35 "IBM Plex Sans",Arial,sans-serif;color:#555;text-align:center}
+.sh-title{font:700 2.3cqw "IBM Plex Sans",Arial,sans-serif;letter-spacing:.35em;text-align:center;color:var(--ac)}
+.sh-cert{font:400 1.45cqw/1.6 "Source Serif 4",Georgia,serif;text-align:justify}
+.sh-grid{display:grid;grid-template-columns:auto 1fr auto 1fr;border:1px solid var(--ac);font:400 1.3cqw/1.35 "IBM Plex Sans",Arial,sans-serif}
+.sh-grid>*{padding:.55cqw .9cqw;border-bottom:1px solid #d8dde6}
+.sh-grid .k{font:500 1cqw "IBM Plex Sans",Arial,sans-serif;color:#555;background:#f3f1ea;text-transform:none}
+.sh-grid .v{font-weight:600}
+.sh-sig{display:flex;justify-content:space-between;align-items:flex-end;gap:2cqw}
+.sh-sig div{flex:1;text-align:center;font:400 1.15cqw/1.3 "IBM Plex Sans",Arial,sans-serif}
+.sh-sig div b{display:block;border-top:1px solid #333;padding-top:.4cqw;font-weight:600}
+.sh-seal{width:9cqw;height:9cqw;border:1.5px dashed var(--ac);border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 .95cqw "IBM Plex Sans",Arial,sans-serif;color:#888;text-align:center}
+.sh-note{font:italic 1cqw "Source Serif 4",Georgia,serif;color:#555;text-align:center}
+/* style 1: classic frame */
+.sheet.s1{padding:2.2cqw}.s1 .fr{position:absolute;inset:1.2cqw;border:.5cqw solid var(--ac);outline:.12cqw solid var(--ac2);outline-offset:-1.1cqw}
+.s1 .in{position:relative;height:100%;padding:1.6cqw 3.2cqw;display:flex;flex-direction:column;gap:1.05cqw;justify-content:space-between}
+.s1 .co{font:700 3cqw "Source Serif 4",Georgia,serif;text-align:center;color:var(--ac)}
+/* style 2: corporate band */
+.sheet.s2 .band{background:var(--ac);color:#fff;padding:2cqw 3cqw;display:flex;justify-content:space-between;align-items:center;gap:2cqw}
+.s2 .band .co{font:700 3cqw "Source Serif 4",Georgia,serif}.s2 .band .sm{font:400 1.05cqw/1.4 "IBM Plex Sans",Arial,sans-serif;opacity:.9}
+.s2 .badges{display:flex;gap:1cqw}.s2 .badges span{border:1px solid rgba(255,255,255,.6);border-radius:.6cqw;padding:.5cqw 1.1cqw;font:600 1.4cqw "IBM Plex Sans",Arial,sans-serif;text-align:center}.s2 .badges small{display:block;font:400 .8cqw "IBM Plex Sans",Arial,sans-serif;opacity:.8}
+.sheet.s2{display:flex;flex-direction:column}.s2 .in{flex:1;padding:1.6cqw 3.2cqw;display:flex;flex-direction:column;gap:1.3cqw;justify-content:space-between}
+.s2 .edge{position:absolute;inset:0;border:.25cqw solid var(--ac);pointer-events:none}
+/* style 3: modern side accent */
+.sheet.s3{display:grid;grid-template-columns:5.5cqw 1fr}
+.s3 .side{background:var(--ac);border-right:.45cqw solid var(--ac2);display:flex;align-items:center;justify-content:center}
+.s3 .side span{writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;font:600 1.3cqw "IBM Plex Sans",Arial,sans-serif;letter-spacing:.3em}
+.s3 .in{padding:2cqw 3.4cqw;display:flex;flex-direction:column;gap:1.2cqw;justify-content:space-between}
+.s3 .co{font:700 2.8cqw "IBM Plex Sans",Arial,sans-serif;color:var(--ac)}
+.s3 .sh-title{text-align:left;letter-spacing:.25em;border-bottom:.2cqw solid var(--ac2);padding-bottom:.6cqw}
+.s3 .sh-ref{text-align:left}
+/* back page */
+.bk{padding:2.4cqw 3cqw;height:100%;display:flex;flex-direction:column;gap:1.3cqw}
+.bk .co{font:700 2.4cqw "Source Serif 4",Georgia,serif;text-align:center;color:var(--ac)}
+.bk .ttl{font:700 1.7cqw "IBM Plex Sans",Arial,sans-serif;letter-spacing:.3em;text-align:center;color:var(--ac2)}
+.bk table{width:100%;border-collapse:collapse;flex:1;font:500 1.1cqw "IBM Plex Sans",Arial,sans-serif}
+.bk th{background:var(--ac);color:#fff;padding:.8cqw;text-align:left;border:1px solid var(--ac)}
+.bk td{border:1px solid #c9ccd4;height:6.5cqw}
+.sheet.s1.back .fr{display:block}
+.sheet.s3.back{display:block}.sheet.s3.back .bk{border-left:5.5cqw solid var(--ac);padding-left:3cqw}
+@media (max-width:980px){.cd-wrap{grid-template-columns:minmax(0,1fr)}.cd-form{position:static;max-height:none}}
+@media print{
+ @page{size:A4 landscape;margin:0}
+ body{background:#fff}header.bar,.sub,footer,.cd-form,.cd-head,.cd-hide{display:none!important}
+ main,.cd-wrap,.cd-prev{display:block!important;padding:0!important;margin:0!important;max-width:none!important}
+ .sheet{width:297mm!important;height:210mm!important;aspect-ratio:auto;box-shadow:none;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+.emb .cd-head h1{display:none}.emb .cd-form{top:.5rem;max-height:none}
+"""
+CERT_JS = r""""use strict";
+const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const COLS = [["#1c3d6e", "#c8a13a", "Navy and gold"], ["#7a1f2b", "#b88a2e", "Maroon"], ["#1d5c45", "#b8923a", "Green"], ["#3a4350", "#b0842f", "Charcoal"], ["#4a2c6d", "#b8923a", "Plum"]];
+const STYLES = [["s1", "Classic frame", "#fff"], ["s2", "Corporate band", "#fff"], ["s3", "Modern side bar", "#fff"]];
+const FIELDS = [
+  ["Company", [["company", "Company name", "text", "Acme Innovations Private Limited"], ["cin", "CIN", "text", "U12345MH2020PTC123456"], ["office", "Registered office", "textarea", "Plot 12, Tech Park, Baner Road, Pune, Maharashtra 411045"]]],
+  ["Certificate", [["certno", "Share certificate no.", "text", "01"], ["folio", "Folio no.", "text", "01"], ["idate", "Date of issue", "date", ""]]],
+  ["Holder", [["holder", "Name(s) of the holder(s)", "text", "Rohan Mehta"], ["rel", "Son, wife or daughter of", "text", "Suresh Mehta"], ["occ", "Occupation", "text", "Business"], ["addr", "Address", "textarea", "Flat 9B, Lake View, Baner, Pune, Maharashtra 411045"]]],
+  ["Shares", [["cls", "Class of shares", "text", "Equity"], ["n", "Number of shares", "number", "1000"], ["fv", "Face value per share (Rs.)", "number", "10"], ["paid", "Amount paid up per share (Rs.)", "number", "10"], ["from", "Distinctive no. from", "number", "1"], ["to", "Distinctive no. to", "number", "1000"]]],
+  ["Signatories", [["d1", "First director", "text", "Ramesh Kumar Sharma"], ["d2", "Second director", "text", "Anita Desai"], ["cs", "Company Secretary or authorised official", "text", ""]]]
+];
+const S = Object.assign({ style: "s1", col: 0, seal: true, sample: true, v: {} }, (() => { try { return JSON.parse(store.get("certd") || "{}"); } catch (e) { return {}; } })());
+if (!S.v) S.v = {};
+const today = () => new Date().toISOString().slice(0, 10);
+function words(n) {
+  n = Math.floor(+n); if (!n || n < 0) return n === 0 ? "Zero" : "";
+  const a = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"], b = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+  const two = x => x < 20 ? a[x] : b[Math.floor(x / 10)] + (x % 10 ? " " + a[x % 10] : "");
+  const three = x => (x >= 100 ? a[Math.floor(x / 100)] + " Hundred" + (x % 100 ? " " : "") : "") + (x % 100 ? two(x % 100) : "");
+  const p = []; const cr = Math.floor(n / 1e7); n %= 1e7; const lk = Math.floor(n / 1e5); n %= 1e5; const th = Math.floor(n / 1e3); n %= 1e3;
+  if (cr) p.push((cr > 99 ? three(cr) : two(cr)) + " Crore"); if (lk) p.push(two(lk) + " Lakh"); if (th) p.push(two(th) + " Thousand"); if (n) p.push(three(n));
+  return p.join(" ");
+}
+const fmtD = d => { if (!d) return ""; const m = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], x = new Date(d + "T00:00:00"); const dd = x.getDate(), sfx = dd % 10 === 1 && dd !== 11 ? "st" : dd % 10 === 2 && dd !== 12 ? "nd" : dd % 10 === 3 && dd !== 13 ? "rd" : "th"; return `${dd}${sfx} day of ${m[x.getMonth()]}, ${x.getFullYear()}`; };
+const V = (id, ph) => { const x = (S.v[id] || "").toString().trim(); return x ? esc(x) : `<span class="ph">${esc(ph || "………")}</span>`; };
+const nf = x => { const t = String(x || "").replace(/,/g, ""); return /^\d+$/.test(t) ? (+t).toLocaleString("en-IN") : esc(x || ""); };
+function parts() {
+  const v = S.v, n = +String(v.n || "").replace(/,/g, ""), w = n ? words(n) + " Only" : "";
+  const ref = `[Pursuant to sub-section (3) of section 46 of the Companies Act, 2013 and rule 5(2) of the Companies (Share Capital and Debentures) Rules, 2014]`;
+  const head = `<div class="sh-form">FORM NO. SH-1</div>`;
+  const sentence = `This is to certify that the person(s) named below is/are the Registered Holder(s) of the within mentioned share(s) bearing the distinctive number(s) herein specified in the above named Company, subject to the Memorandum and Articles of Association of the Company, and the amount indorsed herein has been paid up on each such share.`;
+  const grid = `<div class="sh-grid"><div class="k">Name(s) of the holder(s)</div><div class="v">${V("holder", "name")}</div><div class="k">Son / wife / daughter of</div><div class="v">${V("rel", "name")}</div>
+    <div class="k">Occupation</div><div class="v">${V("occ", "occupation")}</div><div class="k">Class of shares</div><div class="v">${V("cls", "class")}</div>
+    <div class="k">Number of shares</div><div class="v">${v.n ? nf(v.n) : V("n", "number")}</div><div class="k">In words</div><div class="v">${w ? esc(w) : '<span class="ph">………</span>'}</div>
+    <div class="k">Distinctive nos.</div><div class="v">${v.from || v.to ? nf(v.from) + " to " + nf(v.to) + " (both inclusive)" : '<span class="ph">………</span>'}</div><div class="k">Face value / paid up</div><div class="v">Rs. ${v.fv ? esc(v.fv) : '<span class="ph">…</span>'} / Rs. ${v.paid ? esc(v.paid) : '<span class="ph">…</span>'} per share</div>
+    <div class="k" style="border-bottom:0">Address</div><div class="v" style="grid-column:2/5;border-bottom:0">${V("addr", "address")}</div></div>`;
+  const given = `<p class="sh-cert" style="text-align:center;margin:0">${S.seal ? "Given under the Common Seal of the Company" : "Given under the authority of the Company"} on the ${v.idate ? esc(fmtD(v.idate)) : '<span class="ph">…… day of ……, 20…</span>'}.</p>`;
+  const sig = `<div class="sh-sig">${S.seal ? `<div class="sh-seal">Common<br>seal</div>` : ""}<div><b>${V("d1", "Director")}</b>Director</div><div><b>${V("d2", "Director")}</b>Director</div><div><b>${V("cs", "………")}</b>Company Secretary / Authorised Official</div></div>`;
+  const note = `<div class="sh-note">No transfer of any of the shares comprised in this certificate can be registered unless it is accompanied by this certificate.</div>`;
+  const ids = `<div class="sh-sans" style="font-size:1.25cqw;display:flex;justify-content:space-between;gap:2cqw"><span>Certificate No. <b>${V("certno", "…")}</b></span><span>Folio No. <b>${V("folio", "…")}</b></span></div>`;
+  const co = V("company", "Company name"), cin = `CIN: ${V("cin", "CIN")}`, ro = `Registered office: ${V("office", "address")}`;
+  return { ref, head, sentence, grid, given, sig, note, ids, co, cin, ro };
+}
+function front() {
+  const p = parts(), cs = `<p class="sh-cert" style="margin:0">${p.sentence}</p>`, ref = `<div class="sh-ref">${esc(p.ref)}</div>`;
+  if (S.style === "s2") return `<div class="sheet s2"><div class="band"><div><div class="co">${p.co}</div><div class="sm">${p.cin}<br>${p.ro}</div></div><div class="badges"><span><small>Certificate</small>${V("certno", "…")}</span><span><small>Folio</small>${V("folio", "…")}</span></div></div>
+    <div class="in"><div style="text-align:center">${p.head}${ref}</div><div class="sh-title">SHARE CERTIFICATE</div>${cs}${p.grid}${p.given}${p.sig}${p.note}</div><div class="edge"></div></div>`;
+  if (S.style === "s3") return `<div class="sheet s3"><div class="side"><span>FORM NO. SH-1</span></div><div class="in"><div><div class="co">${p.co}</div><div class="sh-ref" style="margin-top:.5cqw">${p.cin}. ${p.ro}</div></div>${ref}<div class="sh-title">SHARE CERTIFICATE</div>${p.ids}${cs}${p.grid}${p.given}${p.sig}${p.note}</div></div>`;
+  return `<div class="sheet s1"><div class="fr"></div><div class="in"><div style="text-align:center">${p.head}<div class="co">${p.co}</div><div class="sh-ref">${p.cin}. ${p.ro}</div>${ref}</div><div class="sh-title">SHARE CERTIFICATE</div>${p.ids}${cs}${p.grid}${p.given}${p.sig}${p.note}</div></div>`;
+}
+function back() {
+  const p = parts(), t = `<table><thead><tr><th style="width:12%">Date</th><th style="width:14%">Transfer no.</th><th style="width:16%">Registered folio</th><th>Name(s) of transferee(s)</th><th style="width:22%">Authorised signatory</th></tr></thead><tbody>${"<tr><td></td><td></td><td></td><td></td><td></td></tr>".repeat(5)}</tbody></table>`;
+  const inner = `<div class="bk"><div class="co">${p.co}</div><div class="ttl">MEMORANDUM OF TRANSFERS</div><div class="sh-ref">of the share(s) mentioned in Certificate No. ${V("certno", "…")}, Folio No. ${V("folio", "…")}</div>${t}<div class="sh-note">Transfers are made only on production of this certificate, and are subject to the stamp duty and the Rules in force on the date of transfer.</div></div>`;
+  return `<div class="sheet ${S.style} back">${S.style === "s1" ? '<div class="fr"></div>' : ""}${inner}${S.style === "s2" ? '<div class="edge"></div>' : ""}</div>`;
+}
+function paint() {
+  const c = COLS[S.col] || COLS[0];
+  const pv = $("#prev"); pv.innerHTML = front() + back();
+  $$(".sheet", pv).forEach(s => { s.style.setProperty("--ac", c[0]); s.style.setProperty("--ac2", c[1]); });
+  $$("#styles button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === S.style)));
+  $$("#cols button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.c === S.col)));
+  store.set("certd", JSON.stringify(S));
+  if (window.parent !== window) parent.postMessage({ cl_h: document.body.offsetHeight + 16 }, "*");
+}
+function build() {
+  const sample = Object.fromEntries(FIELDS.flatMap(g => g[1]).map(f => [f[0], f[3]]));
+  if (!Object.keys(S.v).length) { S.v = Object.assign({}, sample, { idate: today() }); }
+  $("#form").innerHTML = `<h2>Layout</h2><div class="cd-styles" id="styles">${STYLES.map(s => `<button type="button" data-s="${s[0]}" aria-pressed="false"><i style="background:${s[0] === "s1" ? "linear-gradient(#fff,#fff) padding-box,#1c3d6e;border:3px double #1c3d6e" : s[0] === "s2" ? "linear-gradient(#1c3d6e 0 38%,#fff 38%)" : "linear-gradient(90deg,#1c3d6e 0 14%,#fff 14%)"}"></i>${s[1]}</button>`).join("")}</div>
+    <label>Colour</label><div class="cd-sw" id="cols">${COLS.map((c, i) => `<button type="button" data-c="${i}" title="${c[2]}" aria-label="${c[2]}" style="background:${c[0]}" aria-pressed="false"></button>`).join("")}</div>
+    <label class="cd-chk"><input type="checkbox" id="seal"> Leave a circle for the common seal</label>
+    ${FIELDS.map(g => `<h2>${g[0]}</h2>${g[1].map(f => `<label for="f_${f[0]}">${f[1]}</label>${f[2] === "textarea" ? `<textarea id="f_${f[0]}" data-f="${f[0]}" rows="2"></textarea>` : `<input id="f_${f[0]}" data-f="${f[0]}" type="${f[2] === "date" ? "date" : "text"}"${f[2] === "number" ? ' inputmode="numeric"' : ""}>`}`).join("")}`).join("")}
+    <div class="cd-acts"><button type="button" id="print">Print or save as PDF</button><button type="button" class="alt" id="clear">Clear the sample</button></div>
+    <p class="cd-note">Choose “Save as PDF” in the print window. Set margins to None and turn on background graphics so the colours print.</p>`;
+  $$("#form [data-f]").forEach(el => { el.value = S.v[el.dataset.f] || ""; el.addEventListener("input", () => { S.v[el.dataset.f] = el.value; paint(); }); });
+  $("#seal").checked = !!S.seal; $("#seal").addEventListener("change", e => { S.seal = e.target.checked; paint(); });
+  $("#styles").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { S.style = b.dataset.s; paint(); } });
+  $("#cols").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { S.col = +b.dataset.c; paint(); } });
+  $("#print").addEventListener("click", () => window.print());
+  $("#clear").addEventListener("click", () => { S.v = { idate: today() }; $$("#form [data-f]").forEach(el => { el.value = S.v[el.dataset.f] || ""; }); paint(); });
+}
+build(); paint();
+"""
+
+
+def build_certificates():
+    out = SITE / "certificates"
+    out.mkdir(parents=True, exist_ok=True)
+    body = ('<div class="cd-head"><h1>Share certificate designer</h1><p class="lede">Fill in the details once and see the certificate and its Memorandum of Transfers update as you type. Choose a layout and a colour, then print it or save it as a PDF. The wording follows Form SH-1.</p></div>'
+            '<div class="cd-wrap"><aside class="cd-form" id="form" aria-label="Certificate details"></aside><div class="cd-prev" id="prev" aria-live="polite"></div></div>'
+            '<p class="cd-note cd-hide">Form SH-1 is prescribed by Rule 5(2) of the Companies (Share Capital and Debentures) Rules, 2014, so the words of the certificate do not change between layouts. Only the design changes. Check the wording against the Rules before you print, and have the certificate signed by two directors and the Company Secretary or authorised official (Section 46).</p>')
+    html = shell("Share certificate designer | Compliance Lab", "Design and print a share certificate in Form SH-1 with a choice of layouts and colours.", "gen", body, CERT_JS)
+    html = html.replace("</style>", CERT_CSS + "</style>", 1)
+    (out / "index.html").write_text(html, encoding="utf-8")
+    p = SITE / "data" / "gen" / "index.json"
+    try:
+        items = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        items = []
+    items = [i for i in items if i.get("id") != "sharecert"]
+    items.insert(0, {"id": "sharecert", "g": "Share documents", "t": "Share certificate designer (Form SH-1, three layouts)", "d": "Pick a layout and colour, fill in the holder and the shares, then print the certificate with its Memorandum of Transfers or save it as a PDF."})
+    p.write_text(json.dumps(items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print("Share certificate designer written")
+
+
 if __name__ == "__main__":
-    for step in (build_generators, build_calendar, build_stamp, build_excel):
+    for step in (build_generators, build_certificates, build_calendar, build_stamp, build_excel):
         try:
             step()
         except Exception as e:
