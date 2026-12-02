@@ -754,6 +754,8 @@ kbd{font:600 .75rem var(--sans);border:1px solid var(--rule);border-bottom-width
 @media (max-width:900px){.wk-split{grid-template-columns:minmax(0,1fr)}.wk-side{position:static;max-height:22rem}}
 .wk .find .field,.pg .find .field{max-width:none;width:100%}.pg.wk .find{max-width:46rem}
 
+.wp-banner{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:.8rem 0 1rem;padding:.9rem 1.1rem;border:1px solid var(--rule);border-left:4px solid var(--gold);background:var(--page);border-radius:6px}.wp-banner b{display:block}.wp-banner span{color:var(--muted);font-size:.92rem}.wp-banner .btn{background:var(--tape);color:#fff;padding:.55rem 1rem;border-radius:4px;text-decoration:none;font-weight:600}
+
 </style>
 </head>
 <body>
@@ -1946,6 +1948,7 @@ async function workItems() {
   const [P, R, D, G, F] = await Promise.all([getProcs().catch(() => null), ldx("resX", "data/res/index.json"), ldx("draftX", "drafts/data/index.json"), ldx("genX", "data/gen/index.json"), ldx("formsX", "data/forms.json")]);
   const out = [];
   (P || []).forEach(p => out.push({ type: "proc", tag: p.kind === "pack" ? "Pack" : "Process", id: p.id, t: p.title, d: p.summary, g: p.group, href: `#/work/processes/${p.id}`, hay: (p.title + " " + p.summary + " " + p.group + " " + p.law + " " + lbFormsOf(p).join(" ")).toLowerCase() }));
+  out.push({ type: "proc", tag: "Working pack", id: "pack-strike-off", t: "Working pack: striking off a company's name", d: "Legal requirement, company details, dated timeline and draft documents for strike-off under Section 248(2).", g: "Closure", href: "#/work/pack/strike-off-company-name", hay: "working pack strike off striking off company name section 248 stk-2 stk-3 stk-4 stk-8 closure timeline drafts" });
   if (R) R.items.forEach(i => out.push({ type: "res", tag: "Resolution", id: i.id, t: i.t, d: R.parts[i.p] + ": " + i.m, g: R.parts[i.p], href: `#/work/resolutions/${i.id}`, hay: (i.t + " " + i.m + " " + i.g + " " + i.f.join(" ") + " " + i.s.join(" ")).toLowerCase() }));
   if (D && D.drafts) D.drafts.forEach(d => out.push({ type: "draft", tag: "Draft", id: d.id, t: d.title, d: d.category, g: d.category, href: `#/work/drafts/${d.id}`, hay: (d.title + " " + d.category + " " + (d.desc || "")).toLowerCase() }));
   if (G) G.forEach(g => out.push({ type: "gen", tag: "Generator", id: g.id, t: g.t, d: g.d, g: g.g, href: `#/work/generators/${g.id}`, hay: (g.t + " " + g.d + " " + g.g).toLowerCase() }));
@@ -2395,6 +2398,7 @@ async function showWorkKind(kind, id, q) {
   const my = ++S.token; S.cur = null; S.d = null; S.lodrBuild = null;
   const type = { processes: "proc", resolutions: "res", drafts: "draft", generators: "gen", forms: "form" }[kind];
   setArea(`/work/${kind}`); setChrome();
+  if (kind === "pack") return showWorkPack(id || "");
   if (kind === "processes") return showProcesses(id || "");
   if (kind === "resolutions") return showRes(id || "", q);
   if (kind === "forms") return showFormsPage(q);
@@ -2416,6 +2420,28 @@ window.addEventListener("message", e => {
   const f = $("#wkf"); if (!f || e.source !== f.contentWindow || !e.data || typeof e.data.cl_h !== "number") return;
   f.style.height = Math.max(520, Math.min(e.data.cl_h, 20000)) + "px";
 });
+
+/* working packs: law, company details, timeline and drafts in one guided page */
+const WPACKS = { "strike-off-company-name": "Striking off a company's name", "strike-off": "Striking off a company's name" };
+function showWorkPack(id) {
+  const my = ++S.token; S.cur = null; S.d = null; setArea("/work/processes"); setChrome();
+  const t = WPACKS[id];
+  document.title = (t ? "Working pack: " + t : "Working packs") + " | Compliance Lab";
+  show(`<section class="pg wk wide">${crumbs([["Home", "#/"], ["Workspace", "#/work"], ["Processes", "#/work/processes"], [t ? "Working pack" : "Working packs", ""]])}<iframe id="wkf" class="wk-frame" title="Working pack" src="packwork/index.html?embed=1${t ? "#" + encodeURIComponent(id) : ""}" loading="eager"></iframe></section>`, false);
+  window.scrollTo(0, 0);
+}
+const _showProc0 = showProcesses;
+showProcesses = async function (arg) {
+  await _showProc0(arg);
+  const id = decodeURIComponent(arg || "").split("/")[0];
+  if (!WPACKS[id]) return;
+  const h = $(".pg h1"); if (h && !$(".wp-banner")) h.insertAdjacentHTML("afterend", `<div class="wp-banner"><div><b>Working pack available</b><span>Enter the company details once to get the legal requirement, a dated timeline you can edit, and the draft documents for this transaction.</span></div><a class="btn" href="#/work/pack/${esc(id)}">Open the working pack</a></div>`);
+};
+const _showWork0 = showWork;
+showWork = async function (q) {
+  await _showWork0(q);
+  const w = $(".wlaunch"); if (w && !$(".wl.wp")) w.insertAdjacentHTML("afterbegin", `<a class="wl wp" href="#/work/pack/strike-off-company-name"><b>Working packs</b><span>A guided pack for one transaction: the law, company details, a dated timeline and the drafts. Start with strike-off.</span><i>1</i></a>`);
+};
 
 /* E-forms: the old Forms page becomes a task list inside the Workspace */
 const _showForms = showForms;
@@ -2470,7 +2496,7 @@ async function route() {
   if (hb === "/cases") return showCases(q);
   if (hb.startsWith("/cases/")) return showCase(hb.slice(7));
   if (hb === "/work") return showWork(q);
-  if (hb.startsWith("/work/")) { const m = hb.match(/^\/work\/(processes|resolutions|drafts|generators|forms)(?:\/(.*))?$/); if (m) { const raw = m[2] || ""; return showWorkKind(m[1], /^(drafts|generators)$/.test(m[1]) ? decodeURIComponent(raw) : raw, q); } }
+  if (hb.startsWith("/work/")) { const m = hb.match(/^\/work\/(processes|resolutions|drafts|generators|forms|pack)(?:\/(.*))?$/); if (m) { const raw = m[2] || ""; return showWorkKind(m[1], /^(drafts|generators)$/.test(m[1]) ? decodeURIComponent(raw) : raw, q); } }
   if (hb === "/tools") return showToolsHub();
   if (hb === "/tools/calculator") return showCalc();
   if (hb === "/tools/pack") return showPackPage();
