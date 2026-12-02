@@ -3718,9 +3718,680 @@ def build_certificates():
     p.write_text(json.dumps(items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("Share certificate designer written")
 
+PW_CSS = r'''.pw-head{margin-bottom:1rem}.pw-crumb{margin:0 0 .3rem;font:600 .85rem var(--sans)}.pw-head h1{margin:.1rem 0 .3rem}
+.pw-steps{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem;border-bottom:2px solid var(--rule)}
+.pw-st{display:flex;align-items:center;gap:.5rem;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:.6rem .9rem;font:600 .95rem var(--sans);color:var(--muted);cursor:pointer}
+.pw-st span{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;border:1.5px solid currentColor;font-size:.8rem}
+.pw-st.on{color:var(--ink);border-bottom-color:var(--gold)}.pw-st.on span{background:var(--tape);border-color:var(--tape);color:#fff}
+.pw-card{background:var(--page);border:1px solid var(--rule);border-radius:3px;padding:1.1rem 1.3rem;margin:0 0 1rem}
+.pw-card h2{margin:.1rem 0 .5rem;font-size:1.2rem}.pw-card h3{font-size:1rem;margin:1rem 0 .4rem}
+.pw-grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.pw-sm{font-size:.9rem;color:var(--muted);margin:.4rem 0}.pw-sm.ok{color:#1d7a4a}.pw-sm.bad,.bad{color:#b3261e}
+.pw-routes{display:grid;gap:.5rem;margin:.8rem 0}
+.pw-route{text-align:left;background:var(--paper);border:1.5px solid var(--rule);border-radius:3px;padding:.7rem .9rem;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:.15rem}
+.pw-route span{font-size:.88rem;color:var(--muted)}
+.pw-route[aria-checked=true]{border-color:var(--tape);box-shadow:inset 4px 0 0 var(--tape);background:var(--page)}
+.pw-ol{padding-left:1.2rem;margin:.3rem 0}
+.pw-checks{display:grid;gap:.1rem}.pw-ck{display:flex;gap:.6rem;align-items:flex-start;padding:.35rem 0;cursor:pointer}.pw-ck input{margin-top:.35rem}
+.pw-res{margin-top:.8rem;padding:.7rem .9rem;border-left:4px solid;border-radius:3px;background:var(--paper)}.pw-res ul{margin:.3rem 0 0;padding-left:1.2rem}
+.pw-res.ok{border-color:#1d7a4a}.pw-res.warn{border-color:#b7791f}.pw-res.bad{border-color:#b3261e}
+.pw-prov{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:.8rem}
+.pw-pv{border-top:2px solid var(--rule);padding-top:.5rem}.pw-pv b{font-family:var(--sans)}.pw-pv p{margin:.2rem 0;font-size:.95rem}.pw-pv a{font-size:.88rem}
+.pw-bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem;color:var(--muted);font-size:.92rem}
+.pw-fs{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem 1rem}.pw-fs.c2{grid-template-columns:2fr 1fr}.pw-fs.c4{grid-template-columns:repeat(4,1fr)}
+.pw-f{display:flex;flex-direction:column;gap:.2rem;min-width:0}.pw-f.w2{grid-column:1/-1}
+.pw-f label{font:600 .85rem var(--sans);color:var(--muted)}.pw-f small{color:var(--muted);font-size:.8rem}
+.pw-f input[type=text],.pw-f input[type=date],.pw-f input[type=number],.pw-f input:not([type]),.pw-f select,.pw-f textarea{width:100%;font:inherit;font-size:.95rem;padding:.45rem .55rem;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:3px}
+.pw-f input:focus,.pw-f select:focus,.pw-f textarea:focus{border-color:var(--tape)}
+.pw-person{border:1px solid var(--rule);border-radius:3px;padding:.8rem;margin:0 0 .8rem;background:var(--paper)}
+.pw-ph{display:flex;gap:1rem;align-items:center;margin-bottom:.6rem;flex-wrap:wrap}.pw-sig{font-size:.88rem;color:var(--muted);margin-left:auto}
+.pw-row{display:flex;gap:.6rem;align-items:flex-end;margin-bottom:.5rem}.pw-row .pw-fs{flex:1}
+.pw-b{font:600 .9rem var(--sans);padding:.5rem .9rem;border:1.5px solid var(--tape);background:var(--page);color:var(--tape);border-radius:3px;cursor:pointer;margin:.1rem .2rem .1rem 0}
+.pw-b:hover{background:var(--paper)}.pw-b.pri{background:var(--tape);color:#fff}.pw-b.pri:hover{filter:brightness(1.12)}
+.pw-x,.pw-rs,.pw-lnk{background:none;border:0;color:var(--link);font:600 .85rem var(--sans);cursor:pointer;text-decoration:underline;padding:.2rem}
+.pw-acts{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center;margin:.5rem 0}.pw-msg{color:#1d7a4a;font-size:.9rem}
+.pw-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem;margin:1rem 0}
+.pw-sum div{border-left:3px solid var(--gold);padding:.1rem .7rem}.pw-sum small{display:block;color:var(--muted);font:600 .8rem var(--sans)}.pw-sum b{font-family:var(--sans)}
+.pw-ph2{margin:0 0 1rem}.pw-ph2>h3{font:700 1rem var(--sans);margin:1rem 0 .4rem;padding-bottom:.3rem;border-bottom:2px solid var(--rule)}
+.pw-t{display:grid;grid-template-columns:2rem 1fr auto;gap:.6rem;align-items:start;padding:.65rem .5rem;border-bottom:1px solid var(--rule);background:var(--page)}
+.pw-t.done .pw-tt b{text-decoration:line-through;color:var(--muted)}.pw-t.has-w{box-shadow:inset 4px 0 0 #b3261e}
+.pw-t.reg{background:var(--paper)}.pw-tt{min-width:0}.pw-tt b{display:inline;margin-right:.4rem}.pw-tt small{display:block;color:var(--muted);font-size:.85rem;margin-top:.15rem}
+.pw-chip{font:600 .72rem var(--sans);padding:.1rem .45rem;border-radius:999px;border:1px solid var(--rule);color:var(--muted);font-style:normal;white-space:nowrap}
+.pw-chip.law{border-color:var(--tape);color:var(--tape)}.pw-chip.reg{border-style:dashed}
+.pw-w{display:block;color:#b3261e;font-size:.85rem;font-style:normal;margin-top:.2rem}
+.pw-td{display:flex;flex-direction:column;align-items:flex-end;gap:.15rem}.pw-td input{font:inherit;font-size:.92rem;padding:.3rem .4rem;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:3px}
+.pw-wd{font-size:.8rem;color:var(--muted)}.pw-ed{font-size:.75rem;color:#b7791f;font-weight:600}
+.pw-dgrid{display:grid;grid-template-columns:20rem 1fr;gap:1.2rem;align-items:start}
+.pw-dl{position:sticky;top:.5rem;max-height:calc(100vh - 1rem);overflow:auto;background:var(--page);border:1px solid var(--rule);border-radius:3px;padding:.8rem}
+.pw-dl h3{font:700 .9rem var(--sans);margin:.9rem 0 .3rem;color:var(--muted)}
+.pw-di{display:grid;grid-template-columns:1fr auto;gap:.2rem .5rem;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:3px;padding:.45rem .5rem;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem}
+.pw-di:hover{background:var(--paper)}.pw-di.on{background:var(--paper);border-color:var(--tape)}.pw-di small{display:block;color:var(--muted);font-size:.8rem}
+.pw-di em{grid-column:1/-1;font-size:.78rem;font-style:normal}.pw-di em.bl{color:#b7791f}.pw-di em.okb{color:#1d7a4a}
+.pw-na{margin-top:1rem;font-size:.88rem}.pw-na small{display:block;color:var(--muted)}
+.pw-next{display:flex;gap:.5rem;justify-content:flex-end;margin:1rem 0}.pw-foot{font-size:.85rem;color:var(--muted)}
+.pw-paper{max-width:52rem}
+@media (max-width:900px){.pw-grid2,.pw-dgrid{grid-template-columns:1fr}.pw-dl{position:static;max-height:none}.pw-fs.c4{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.pw-fs,.pw-fs.c4,.pw-fs.c2{grid-template-columns:1fr}.pw-t{grid-template-columns:1.6rem 1fr}.pw-td{grid-column:2;align-items:flex-start;flex-direction:row;flex-wrap:wrap}.pw-st{padding:.5rem}.pw-paper{padding:1rem}}
+@media print{.pw-head,.pw-next,.pw-foot,.pw-dl,.pw-acts,.pw-steps,.pw-card.pw-plan .pw-fs,.pw-sm{display:none!important}
+body[data-print=doc] #pwbody>*:not(.pw-dgrid){display:none!important}body[data-print=doc] .pw-pv2>*:not(.pw-paper){display:none!important}
+body[data-print=time] .pw-bar{display:none}.pw-t{break-inside:avoid}.pw-td input{border:0;background:none;padding:0}.pw-paper{border:0;box-shadow:none;padding:0;max-width:none}}
+.pw-di i.pw-chip{justify-self:end;align-self:start;line-height:1.3;height:auto;padding:.1rem .45rem}.pw-di{align-items:start}
+'''
+PW_ENGINE = r'''/* ---------- working pack engine ---------- */
+const WFMAP = { "strike-off-company-name": "strike-off", "strike-off": "strike-off" };
+const pad2 = n => String(n).padStart(2, "0");
+const todayISO = () => { const d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); };
+const addDays = (iso, n) => { const p = iso.split("-").map(Number); return new Date(Date.UTC(p[0], p[1] - 1, p[2] + n)).toISOString().slice(0, 10); };
+const daysBetween = (a, b) => { const x = a.split("-").map(Number), y = b.split("-").map(Number); return Math.round((Date.UTC(y[0], y[1] - 1, y[2]) - Date.UTC(x[0], x[1] - 1, x[2])) / 864e5); };
+const WDN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const dow = iso => WDN[new Date(iso + "T00:00:00Z").getUTCDay()];
+const slug = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+const GATES = ["board", "consent", "mgt14", "noc", "overdue", "dues", "bank"];
+
+let WF = null, KEY = "", ST = null, SEL = null, SAMPLE = null;
+const blankDir = () => ({ name: "", rel: "S/o", father: "", din: "", pan: "", since: "", present: "", perm: "", permSame: true, place: "" });
+const blankMem = () => ({ name: "", shares: "" });
+const blankBank = () => ({ bank: "", branch: "", acc: "", ifsc: "" });
+function fresh() {
+  const v = { route: "consent" }; WF.groups.forEach(g => g.f.forEach(f => { v[f.id] = f.def || (f.type === "select" ? f.opts[0][0] : ""); }));
+  return { step: 1, v, dirs: [blankDir()], mems: [blankMem()], banks: [], sigDir: 0, checks: {}, ov: {}, done: {}, start: addDays(todayISO(), 14), short: false, buffer: 10 };
+}
+function load() { try { const x = JSON.parse(store.get(KEY) || "null"); return x && x.v ? Object.assign(fresh(), x) : null; } catch (e) { return null; } }
+function save() { store.set(KEY, JSON.stringify(ST)); }
+function V() { return Object.assign({}, ST.v, { dirs: ST.dirs, members: ST.mems, banks: ST.banks, sigDir: ST.sigDir, route: ST.v.route, regulated: !!ST.checks.regulated, overdueF: !!ST.checks.overdue, liab: !!ST.checks.liab }); }
+
+/* ----- timeline ----- */
+function compute() {
+  const v = V(), tasks = WF.tasks.filter(t => !t.when || t.when(v)), by = {}; tasks.forEach(t => by[t.id] = t);
+  const memo = {}, busy = {};
+  const base = {};
+  function dateOf(id) {
+    if (memo[id] !== undefined) return memo[id];
+    const t = by[id]; if (!t) return null;
+    if (busy[id]) return null; busy[id] = 1;
+    let d = null;
+    if (ST.ov[id]) d = ST.ov[id];
+    else if (t.anchor) d = ST.start || null;
+    else if (t.from === "ready") { const ds = tasks.filter(x => GATES.indexOf(x.id) >= 0).map(x => dateOf(x.id)).filter(Boolean).sort(); const r = ds.length ? ds[ds.length - 1] : null; d = r ? addDays(r, ST.buffer) : null; }
+    else { const p = dateOf(t.from); const gap = t.gapShort != null && ST.short ? t.gapShort : t.gap; d = p ? addDays(p, gap) : null; }
+    busy[id] = 0; return (memo[id] = d);
+  }
+  tasks.forEach(t => { base[t.id] = dateOf(t.id); });
+  const warns = {}; const w = (id, m) => { (warns[id] = warns[id] || []).push(m); };
+  const file = base.file;
+  tasks.forEach(t => {
+    const d = base[t.id]; if (!d) return;
+    if (file && t.id !== "file" && (GATES.indexOf(t.id) >= 0 || t.back) && d > file) w(t.id, "This date is after the filing date.");
+    if (t.id === "bnotice" && base.board && daysBetween(d, base.board) < 7) w(t.id, "Less than 7 days before the Board meeting (Section 173(3)).");
+    if (t.id === "egm" && base.enotice && !ST.short && daysBetween(base.enotice, d) < 22) w(t.id, "Less than 21 clear days after the notice (Section 101). Tick shorter notice only if the Act's consent is in hand.");
+    if (t.id === "mgt14" && base.egm && daysBetween(base.egm, d) > 30) w(t.id, "More than 30 days after the meeting (Section 117).");
+    if (t.id === "stk8" && file) { const g = daysBetween(d, file); if (g > 30) w(t.id, "More than 30 days before the filing date (Rule 4(3)(ii)). Move the STK-8 date or the filing date."); }
+    if (t.id === "board" && d < todayISO()) w(t.id, "This date is in the past.");
+    if (t.id === "file" && d < todayISO()) w(t.id, "This date is in the past.");
+    if (["sign", "file", "board", "egm", "bank"].indexOf(t.id) >= 0) { const wd = dow(d); if (wd === "Sun") w(t.id, "This date is a Sunday."); }
+  });
+  return { tasks, base, warns };
+}
+function dtMap(c) { const m = {}; c.tasks.forEach(t => { if (c.base[t.id]) m[t.id] = c.base[t.id]; }); return m; }
+function chipFor(t) { return t.kind === "reg" ? ["Registrar's process", "reg"] : t.kind === "if" ? ["If needed", "if"] : t.basis === "Practice" ? ["Practice", "pr"] : ["Law", "law"]; }
+
+/* ----- step 1: the requirement ----- */
+function eligibility() {
+  const stops = WF.checks.filter(c => c.bad === "stop" && ST.checks[c.id]), notes = WF.checks.filter(c => c.bad !== "stop" && ST.checks[c.id]);
+  return { stops, notes };
+}
+function renderReq() {
+  const L_ = WF.legal, el = eligibility();
+  const res = el.stops.length ? `<div class="pw-res bad"><b>This company cannot be struck off under Section 248(2) as things stand.</b><ul>${el.stops.map(c => `<li>${esc(c.q)} ${esc(c.why)}</li>`).join("")}</ul></div>` :
+    el.notes.length ? `<div class="pw-res warn"><b>The company can apply, with extra steps.</b><ul>${el.notes.map(c => `<li>${esc(c.why)}</li>`).join("")}</ul></div>` :
+      `<div class="pw-res ok"><b>No problem found so far.</b> Tick anything below that applies to the company.</div>`;
+  return `<div class="pw-grid2"><section class="pw-card"><h2>What the law requires</h2><p>${esc(L_.lead)}</p>
+    <div class="pw-routes" role="radiogroup" aria-label="Approval route">${L_.routes.map(r => `<button type="button" class="pw-route" role="radio" aria-checked="${ST.v.route === r[2]}" data-route="${r[2]}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></button>`).join("")}</div>
+    <h3>After the application</h3><ol class="pw-ol">${L_.after.map(x => `<li>${esc(x)}</li>`).join("")}</ol></section>
+    <section class="pw-card"><h2>Can this company apply?</h2><p class="pw-sm">Tick each statement that is true for the company.</p><div class="pw-checks">${WF.checks.map(c => `<label class="pw-ck"><input type="checkbox" data-chk="${c.id}"${ST.checks[c.id] ? " checked" : ""}><span>${esc(c.q)}</span></label>`).join("")}</div><div id="pwres">${res}</div></section></div>
+    <section class="pw-card"><h2>The provisions, in plain words</h2><div class="pw-prov">${L_.provisions.map(p => `<div class="pw-pv"><b>${esc(p[0])}</b><p>${esc(p[1])}</p>${p[2] ? `<a href="../${p[2]}" target="_top">Read it in the Library</a>` : ""}</div>`).join("")}</div></section>`;
+}
+
+/* ----- step 2: company details ----- */
+function fld(s, i, k, label, o) {
+  o = o || {}; const val = (s === "v" ? ST.v[k] : ST[s][i][k]) || "", id = `f_${s}_${i}_${k}`, at = `data-s="${s}" data-i="${i}" data-k="${k}"`;
+  let el;
+  if (o.type === "textarea") el = `<textarea id="${id}" ${at} rows="2" placeholder="${esc(o.ph || "")}">${esc(val)}</textarea>`;
+  else if (o.type === "select") el = `<select id="${id}" ${at}>${o.opts.map(x => `<option value="${esc(x[0])}"${(val || o.opts[0][0]) === x[0] ? " selected" : ""}>${esc(x[1])}</option>`).join("")}</select>`;
+  else el = `<input id="${id}" ${at} type="${o.type === "date" ? "date" : "text"}"${o.type === "number" ? ' inputmode="numeric"' : ""} value="${esc(val)}" placeholder="${esc(o.ph || "")}">`;
+  return `<div class="pw-f${o.w === 2 ? " w2" : ""}"><label for="${id}">${esc(label)}</label>${el}${o.help ? `<small>${esc(o.help)}</small>` : ""}</div>`;
+}
+function renderForm() {
+  const grp = WF.groups.map(g => `<section class="pw-card"><h2>${esc(g.t)}</h2><div class="pw-fs">${g.f.map(f => fld("v", 0, f.id, f.l, { type: f.type === "number" ? "number" : f.type, w: f.w, opts: f.opts, ph: f.ph, help: f.help })).join("")}</div>${g.id === "cap" ? `<p class="pw-sm" id="pwcap"></p>` : ""}</section>`);
+  const dirs = ST.dirs.map((d, i) => `<div class="pw-person"><div class="pw-ph"><b>Director ${i + 1}</b><label class="pw-sig"><input type="radio" name="sig" data-sig="${i}"${ST.sigDir === i ? " checked" : ""}> Signs and files STK-2</label>${ST.dirs.length > 1 ? `<button type="button" class="pw-x" data-rm="dirs" data-i="${i}">Remove</button>` : ""}</div><div class="pw-fs">
+    ${fld("dirs", i, "name", "Name", {})}${fld("dirs", i, "rel", "Relation", { type: "select", opts: [["S/o", "Son of"], ["D/o", "Daughter of"], ["W/o", "Wife of"]] })}${fld("dirs", i, "father", "Father's, husband's or mother's name", {})}${fld("dirs", i, "din", "DIN", {})}${fld("dirs", i, "pan", "PAN", {})}${fld("dirs", i, "since", "Director since", { type: "date" })}
+    ${fld("dirs", i, "present", "Present residential address", { type: "textarea", w: 2 })}<div class="pw-f w2"><label class="pw-ck"><input type="checkbox" data-same="${i}"${d.permSame ? " checked" : ""}><span>The permanent address is the same</span></label></div>${d.permSame ? "" : fld("dirs", i, "perm", "Permanent address", { type: "textarea", w: 2 })}${fld("dirs", i, "place", "Place of signing", {})}</div></div>`).join("");
+  const mems = ST.mems.map((m, i) => `<div class="pw-row"><div class="pw-fs c2">${fld("mems", i, "name", i ? "" : "Member's name", {})}${fld("mems", i, "shares", i ? "" : "Shares held", { type: "number" })}</div>${ST.mems.length > 1 ? `<button type="button" class="pw-x" data-rm="mems" data-i="${i}" aria-label="Remove member ${i + 1}">Remove</button>` : ""}</div>`).join("");
+  const banks = ST.banks.map((b, i) => `<div class="pw-person"><div class="pw-ph"><b>Account ${i + 1}</b><button type="button" class="pw-x" data-rm="banks" data-i="${i}">Remove</button></div><div class="pw-fs">${fld("banks", i, "bank", "Bank", {})}${fld("banks", i, "acc", "Account no.", {})}${fld("banks", i, "ifsc", "IFSC", {})}${fld("banks", i, "branch", "Branch address", { type: "textarea", w: 2 })}</div></div>`).join("");
+  return `<div class="pw-bar"><span>Fill in what you have. The timeline and the drafts use these details, and blanks show as [brackets] in the drafts.</span><span><button type="button" class="pw-b" data-act="sample">Try sample data</button><button type="button" class="pw-b" data-act="clear">Clear all</button></span></div>
+    ${grp[0]}${grp[1]}<section class="pw-card"><h2>Directors</h2>${dirs}<button type="button" class="pw-b" data-add="dirs">Add a director</button></section>
+    ${grp[2]}<section class="pw-card"><h2>Members who consent or vote</h2><p class="pw-sm">List the members whose consent is taken. Members holding 75% or more of the paid-up capital are needed.</p>${mems}<button type="button" class="pw-b" data-add="mems">Add a member</button> <button type="button" class="pw-b" data-act="dir2mem">Copy the directors as members</button><p class="pw-sm" id="pwconsent"></p></section>
+    <section class="pw-card"><h2>Bank accounts</h2><p class="pw-sm">Add every account the company has held, even if closed. Leave empty if there never was one.</p>${banks}<button type="button" class="pw-b" data-add="banks">Add a bank account</button></section>
+    ${grp[3]}${grp[4]}`;
+}
+function live() {
+  const tot = +String(ST.v.totsh || "").replace(/[^0-9.]/g, "") || 0, pp = +String(ST.v.paidpsh || "").replace(/[^0-9.]/g, "") || 0, cs = $("#pwcap");
+  if (cs) cs.textContent = tot ? `Paid-up capital: Rs. ${inrFmt(tot * pp)}.` : "";
+  const c = $("#pwconsent"); if (c) { const s = ST.mems.reduce((a, m) => a + (+String(m.shares || "").replace(/[^0-9.]/g, "") || 0), 0); const pct = tot ? Math.round(s / tot * 10000) / 100 : 0; c.innerHTML = tot ? `These members hold <b>${pct}%</b> of the paid-up capital. ${pct >= 75 ? "That is enough for the consent route." : "That is below the 75% the consent route needs."}` : "Enter the total shares above to see the percentage."; c.className = "pw-sm " + (tot ? (pct >= 75 ? "ok" : "bad") : ""); }
+}
+
+/* ----- step 3: the timeline ----- */
+function renderTime() {
+  const c = compute(), phases = []; c.tasks.forEach(t => { if (phases.indexOf(t.ph) < 0) phases.push(t.ph); });
+  const g = id => c.base[id] ? fdate(c.base[id]) : "-", nwarn = Object.keys(c.warns).length, doneN = c.tasks.filter(t => ST.done[t.id]).length;
+  const sum = [["Board meeting", c.base.board], ["File STK-2", c.base.file], ["Registrar's notice (guess)", c.base.stk6], ["Dissolution (guess)", c.base.stk7]].map(x => `<div><small>${x[0]}</small><b>${x[1] ? fdate(x[1]) : "-"}</b></div>`).join("");
+  const rows = ph => c.tasks.filter(t => t.ph === ph).map(t => {
+    const d = c.base[t.id], ch = chipFor(t), ed = !!ST.ov[t.id], ws = c.warns[t.id] || [];
+    return `<div class="pw-t${ST.done[t.id] ? " done" : ""}${ws.length ? " has-w" : ""}${t.kind ? " " + t.kind : ""}" data-id="${t.id}"><label class="pw-tk"><input type="checkbox" data-done="${t.id}"${ST.done[t.id] ? " checked" : ""} aria-label="Done: ${esc(t.t)}"></label>
+      <div class="pw-tt"><b>${esc(t.t)}</b><span class="pw-chip ${ch[1]}">${ch[0]}</span><small>${esc(t.basis)}${t.note ? ". " + esc(t.note) : ""}</small>${ws.map(x => `<em class="pw-w">${esc(x)}</em>`).join("")}</div>
+      <div class="pw-td"><input type="date" data-date="${t.id}" value="${d || ""}" aria-label="Date for ${esc(t.t)}"><span class="pw-wd">${d ? dow(d) : ""}</span>${ed ? `<button type="button" class="pw-rs" data-reset="${t.id}" title="Go back to the suggested date">Reset</button><span class="pw-ed">edited</span>` : ""}</div></div>`;
+  }).join("");
+  return `<section class="pw-card pw-plan"><div class="pw-fs c4">
+      <div class="pw-f"><label for="pw_start">Board meeting date</label><input id="pw_start" type="date" value="${ST.start}"></div>
+      <div class="pw-f"><label for="pw_route">Approval route</label><select id="pw_route">${WF.legal.routes.map(r => `<option value="${r[2]}"${ST.v.route === r[2] ? " selected" : ""}>${esc(r[0])}</option>`).join("")}</select></div>
+      <div class="pw-f"><label for="pw_buf">Days to keep between the last clearance and filing</label><input id="pw_buf" type="number" min="0" max="60" value="${ST.buffer}"></div>
+      ${ST.v.route === "egm" ? `<div class="pw-f"><label class="pw-ck"><input type="checkbox" id="pw_short"${ST.short ? " checked" : ""}><span>Hold the meeting on shorter notice, with the consent the Act requires</span></label></div>` : ""}</div>
+    <div class="pw-sum">${sum}</div>
+    <p class="pw-sm">These dates are suggestions built from the law's time limits. Change any date, and the dates that depend on it move with it. Dates you change are marked <i>edited</i>. ${nwarn ? `<b class="bad">${nwarn} date${nwarn > 1 ? "s need" : " needs"} a look.</b>` : ""} ${doneN} of ${c.tasks.length} tasks done.</p>
+    <div class="pw-acts"><button type="button" class="pw-b pri" data-act="ics">Add to my calendar (.ics)</button><button type="button" class="pw-b" data-act="tword">Download as Word</button><button type="button" class="pw-b" data-act="tprint">Print</button>${Object.keys(ST.ov).length ? `<button type="button" class="pw-b" data-act="resetall">Reset all dates</button>` : ""}</div></section>
+    <div id="pwtime">${phases.map(p => `<section class="pw-ph2"><h3>${esc(p)}</h3>${rows(p)}</section>`).join("")}</div>
+    <p class="pw-sm">The Registrar's own steps have no fixed dates. The dates shown for them are planning guesses and can be changed. Statutory limits are shown where the law gives them.</p>`;
+}
+
+/* ----- step 4: the documents ----- */
+function docItems() {
+  const v = V(), out = [];
+  WF.docs.forEach(d => {
+    const on = !d.when || d.when(v);
+    if (!on) { out.push({ d, on: false }); return; }
+    if (d.per === "dir") ST.dirs.forEach((p, i) => out.push({ d, on: true, p, label: p.name || "Director " + (i + 1), i }));
+    else if (d.per === "mem") ST.mems.forEach((p, i) => out.push({ d, on: true, p, label: p.name || "Member " + (i + 1), i }));
+    else if (d.per === "bank") ST.banks.forEach((p, i) => out.push({ d, on: true, p, label: p.bank || "Bank account " + (i + 1), i }));
+    else out.push({ d, on: true, p: null, label: "", i: 0 });
+  });
+  return out;
+}
+function mkBlocks(it, c) {
+  const v = V();
+  let p = it.p; if (it.d.per === "mem") { const cx = WF.ctxOf ? 0 : 0; const tot = +String(ST.v.totsh || "").replace(/[^0-9.]/g, "") || 0, s = +String(p.shares || "").replace(/[^0-9.]/g, "") || 0; p = Object.assign({}, p, { n: s, pct: tot ? Math.round(s / tot * 10000) / 100 : 0 }); }
+  return WF.build(it.d.id, v, dtMap(c), p);
+}
+const blanksOf = bs => (blocksText(bs).match(/\[[^\]\n]{2,42}\]/g) || []).length;
+function renderDocs() {
+  const c = compute(), items = docItems(), groups = []; WF.docs.forEach(d => { if (groups.indexOf(d.g) < 0) groups.push(d.g); });
+  if (!SEL || !items.some(x => x.on && x.d.id === SEL.id && x.i === SEL.i)) { const f = items.find(x => x.on); SEL = f ? { id: f.d.id, i: f.i } : null; }
+  const cnt = items.filter(x => x.on).length, na = items.filter(x => !x.on);
+  const list = groups.map(g => { const its = items.filter(x => x.on && x.d.g === g); if (!its.length) return ""; return `<h3>${esc(g)}</h3>${its.map(it => { const sel = SEL && SEL.id === it.d.id && SEL.i === it.i, n = blanksOf(mkBlocks(it, c)); return `<button type="button" class="pw-di${sel ? " on" : ""}" data-doc="${it.d.id}" data-i="${it.i}"><span><b>${esc(it.d.t)}</b>${it.label ? `<small>${esc(it.label)}</small>` : ""}</span>${it.d.tag ? `<i class="pw-chip ${it.d.tag === "Prescribed" ? "law" : "pr"}">${it.d.tag}</i>` : ""}<em class="${n ? "bl" : "okb"}">${n ? n + " blank" + (n > 1 ? "s" : "") : "Complete"}</em></button>`; }).join("")}`; }).join("");
+  const cur = SEL ? items.find(x => x.on && x.d.id === SEL.id && x.i === SEL.i) : null, bs = cur ? mkBlocks(cur, c) : [];
+  S_cur = { it: cur, bs };
+  return `<div class="pw-dgrid"><aside class="pw-dl"><div class="pw-acts"><button type="button" class="pw-b pri" data-act="zip">Download all as ZIP</button></div><p class="pw-sm">${cnt} drafts apply to this company, from your answers in steps 1 to 3.</p>${list}
+      ${na.length ? `<details class="pw-na"><summary>Not needed for this company (${na.length})</summary>${na.map(x => `<p><b>${esc(x.d.t)}</b><small>${esc(x.d.why || "")}</small></p>`).join("")}</details>` : ""}</aside>
+    <div class="pw-pv2">${cur ? `<div class="pw-acts"><button type="button" class="pw-b pri" data-act="dl">Download Word file</button><button type="button" class="pw-b" data-act="cp">Copy text</button><button type="button" class="pw-b" data-act="pr">Print</button><span class="pw-msg" id="pwmsg" aria-live="polite"></span></div>
+      <div class="paper pw-paper" id="doc">${blocksHtml(bs)}</div><p class="pw-sm">A starting draft made from the Act and the Rules. The prescribed forms follow the wording in the Rules. Have the pack reviewed by a Company Secretary or lawyer before anything is signed or filed.</p>` : `<p class="pw-sm">Nothing to show yet.</p>`}</div></div>`;
+}
+let S_cur = { it: null, bs: [] };
+const fileName = it => slug(it.d.t) + (it.label ? "-" + slug(it.label) : "") + ".docx";
+function dl(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+
+/* ----- calendar and timeline export ----- */
+function icsText() {
+  const c = compute(), co = ST.v.company || "Company", L_ = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Compliance Lab//Working pack//EN", "CALSCALE:GREGORIAN"], esc2 = s => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  c.tasks.filter(t => c.base[t.id] && t.kind !== "if").forEach(t => {
+    const d = c.base[t.id], e = addDays(d, 1);
+    L_.push("BEGIN:VEVENT", "UID:" + WF.id + "-" + t.id + "-" + d.replace(/-/g, "") + "@compliance-lab", "DTSTAMP:" + todayISO().replace(/-/g, "") + "T000000Z", "DTSTART;VALUE=DATE:" + d.replace(/-/g, ""), "DTEND;VALUE=DATE:" + e.replace(/-/g, ""),
+      "SUMMARY:" + esc2(co + ": " + t.t), "DESCRIPTION:" + esc2(t.basis + (t.note ? ". " + t.note : "")), "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + esc2(t.t), "TRIGGER:-P1D", "END:VALARM", "END:VEVENT");
+  });
+  L_.push("END:VCALENDAR"); return L_.join("\r\n");
+}
+function timeBlocks() {
+  const c = compute(), rows = [["Date", "Task", "Basis", "Done"]];
+  c.tasks.forEach(t => { const d = c.base[t.id]; rows.push([d ? fdate(d) + " (" + dow(d) + ")" : "-", t.t + (t.kind === "reg" ? " (planning guess)" : t.kind === "if" ? " (only if needed)" : ""), t.basis, ST.done[t.id] ? "Yes" : ""]); });
+  return [T("TENTATIVE TIMELINE"), C("Removal of the name of **" + (ST.v.company || "the Company") + "** from the register of companies, Section 248(2)"), S(), TB(rows, [1900, 4700, 1800, 600]), S(), P("The dates are suggestions. The Registrar's steps have no fixed dates, and the dates shown for them are planning guesses.")];
+}
+
+/* ----- events ----- */
+function renderSteps() {
+  const names = ["Requirement", "Company details", "Timeline", "Drafts"];
+  $("#pwsteps").innerHTML = names.map((n, i) => `<button type="button" role="tab" class="pw-st${ST.step === i + 1 ? " on" : ""}" aria-selected="${ST.step === i + 1}" data-step="${i + 1}"><span>${i + 1}</span>${n}</button>`).join("");
+}
+function render() {
+  renderSteps();
+  $("#pwbody").innerHTML = [renderReq, renderForm, renderTime, renderDocs][ST.step - 1]();
+  $("#pwnext").innerHTML = (ST.step > 1 ? `<button type="button" class="pw-b" data-step="${ST.step - 1}">Back</button>` : "") + (ST.step < 4 ? `<button type="button" class="pw-b pri" data-step="${ST.step + 1}">${["", "Next: company details", "Next: timeline", "Next: drafts"][ST.step]}</button>` : "");
+  if (ST.step === 2) live();
+  save(); sizeUp();
+}
+function sizeUp() { if (window.parent !== window) { try { parent.postMessage({ cl_h: document.body.offsetHeight + 16 }, "*"); } catch (e) {} } }
+function go(n) { ST.step = n; render(); window.scrollTo(0, 0); if (window.parent !== window) try { parent.scrollTo(0, 0); } catch (e) {} }
+const app = () => document.getElementById("pwapp");
+document.addEventListener("click", async e => {
+  const t = e.target.closest("[data-step],[data-route],[data-add],[data-rm],[data-act],[data-doc],[data-reset],[data-same]"); if (!t) return;
+  if (t.dataset.step) return go(+t.dataset.step);
+  if (t.dataset.route) { ST.v.route = t.dataset.route; return render(); }
+  if (t.dataset.add) { ST[t.dataset.add].push(t.dataset.add === "dirs" ? blankDir() : t.dataset.add === "mems" ? blankMem() : blankBank()); return render(); }
+  if (t.dataset.rm) { ST[t.dataset.rm].splice(+t.dataset.i, 1); if (ST.sigDir >= ST.dirs.length) ST.sigDir = 0; return render(); }
+  if (t.dataset.reset) { delete ST.ov[t.dataset.reset]; return render(); }
+  if (t.dataset.same != null) return;
+  if (t.dataset.doc) { SEL = { id: t.dataset.doc, i: +t.dataset.i }; render(); const p = $(".pw-pv2"); if (p && window.innerWidth < 900) p.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  const a = t.dataset.act;
+  if (a === "sample") { loadSample(); return render(); }
+  if (a === "clear") { if (confirm("Clear all the details and dates in this pack?")) { const s = ST.step; ST = fresh(); ST.step = s; render(); } return; }
+  if (a === "dir2mem") { ST.mems = ST.dirs.map(d => ({ name: d.name, shares: "" })); return render(); }
+  if (a === "resetall") { ST.ov = {}; return render(); }
+  if (a === "ics") return dl(new Blob([icsText()], { type: "text/calendar" }), slug(ST.v.company || "company") + "-strike-off-timeline.ics");
+  if (a === "tword") return dl(makeDocx(timeBlocks()), slug(ST.v.company || "company") + "-strike-off-timeline.docx");
+  if (a === "tprint") { document.body.dataset.print = "time"; window.print(); setTimeout(() => delete document.body.dataset.print, 500); return; }
+  if (a === "dl" && S_cur.it) return dl(makeDocx(S_cur.bs), fileName(S_cur.it));
+  if (a === "pr") { document.body.dataset.print = "doc"; window.print(); setTimeout(() => delete document.body.dataset.print, 500); return; }
+  if (a === "cp") { const tx = blocksText(S_cur.bs); try { await navigator.clipboard.writeText(tx); $("#pwmsg").textContent = "Copied."; } catch (er) { const ta = document.createElement("textarea"); ta.value = tx; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); $("#pwmsg").textContent = "Copied."; } return; }
+  if (a === "zip") {
+    const c = compute(), its = docItems().filter(x => x.on), files = []; let n = 0; const b = $("[data-act=zip]"); if (b) b.textContent = "Preparing the ZIP...";
+    for (const it of its) { const blob = makeDocx(mkBlocks(it, c)); files.push({ n: String(++n).padStart(2, "0") + "-" + fileName(it), d: new Uint8Array(await blob.arrayBuffer()) }); }
+    files.push({ n: "00-timeline.docx", d: new Uint8Array(await makeDocx(timeBlocks()).arrayBuffer()) }); files.sort((x, y) => x.n < y.n ? -1 : 1);
+    dl(zip(files, "application/zip"), slug(ST.v.company || "company") + "-strike-off-pack.zip"); if (b) b.textContent = "Download all as ZIP"; return;
+  }
+});
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (el.dataset && el.dataset.s) { const s = el.dataset.s; (s === "v" ? ST.v : ST[s][+el.dataset.i])[el.dataset.k] = el.value; if (ST.step === 2) live(); save(); return; }
+});
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (el.dataset.chk) { ST.checks[el.dataset.chk] = el.checked; return render(); }
+  if (el.dataset.done) { ST.done[el.dataset.done] = el.checked; save(); return render(); }
+  if (el.dataset.sig != null) { ST.sigDir = +el.dataset.sig; save(); return; }
+  if (el.dataset.same != null) { ST.dirs[+el.dataset.same].permSame = el.checked; return render(); }
+  if (el.id === "pw_start") { if (el.value) { ST.start = el.value; delete ST.ov.board; render(); } return; }
+  if (el.id === "pw_buf") { ST.buffer = Math.max(0, Math.min(60, +el.value || 0)); return render(); }
+  if (el.dataset.date) { if (el.value) ST.ov[el.dataset.date] = el.value; else delete ST.ov[el.dataset.date]; return render(); }
+  if (el.id === "pw_route") { ST.v.route = el.value; return render(); }
+  if (el.id === "pw_short") { ST.short = el.checked; return render(); }
+  if (el.dataset.s === "v" && el.tagName === "SELECT") { save(); }
+});
+function loadSample() {
+  Object.assign(ST.v, { company: "Acme Innovations Private Limited", cin: "U12345MH2020PTC123456", doi: "2020-03-12", ro: "Plot 12, Tech Park, Baner Road, Pune, Maharashtra 411045", website: "no", ground: "nobiz", since: "2022-04-01", lastbs: "2023-24", mainobj: "To carry on the business of developing and selling software products and services.", totsh: "10000", fv: "10", paidpsh: "10", pname: "Meera Joshi", pdes: "Chartered Accountant", pfirm: "Joshi and Associates, Chartered Accountants", pfrn: "123456W", pmem: "123456", paddr: "301, Business Court, FC Road, Pune 411004", btime: "11:00 a.m.", bplace: "The registered office of the Company" });
+  ST.dirs = [{ name: "Rohan Mehta", rel: "S/o", father: "Suresh Mehta", din: "01234567", pan: "ABCDE1234F", since: "2020-03-12", present: "Flat 9B, Lake View, Baner, Pune 411045", perm: "", permSame: true, place: "Pune" }, { name: "Anita Desai", rel: "D/o", father: "Prakash Desai", din: "07654321", pan: "PQRST5678U", since: "2020-03-12", present: "B-14, Green Park, Aundh, Pune 411007", perm: "", permSame: true, place: "Pune" }];
+  ST.mems = [{ name: "Rohan Mehta", shares: "6000" }, { name: "Anita Desai", shares: "4000" }]; ST.banks = [{ bank: "State Bank of India", branch: "Baner Branch, Pune 411045", acc: "30001234567", ifsc: "SBIN0001234" }]; ST.sigDir = 0;
+}
+function init() {
+  const id = decodeURIComponent(location.hash.replace(/^#/, "")), f = WFMAP[id];
+  if (!f) { document.getElementById("pwroot").innerHTML = `<h1>Working packs</h1><p class="lede">A working pack takes one process from the first check to the finished drafts: the law, your company's details, a dated timeline and the documents.</p><div class="cards"><a class="card" href="#strike-off-company-name"><b>Striking off a company's name</b><span>Section 248(2): voluntary removal of the name from the register.</span></a></div>`; window.addEventListener("hashchange", () => location.reload()); return; }
+  const s = document.createElement("script"); s.src = "wf/" + f + ".js"; s.onload = () => {
+    KEY = "pw:" + WF.id; ST = load() || fresh();
+    WF.tasks.forEach(t => { if (GATES.indexOf(t.id) >= 0) t.gate = true; });
+    document.title = WF.title + " | Compliance Lab";
+    document.getElementById("pwroot").innerHTML = `<div class="pw-head"><p class="pw-crumb"><a href="../#/work/processes/${WF.id}" target="_top">Process guide</a></p><h1>${esc(WF.title)}</h1><p class="lede">${esc(WF.tagline)}</p><div class="pw-steps" id="pwsteps" role="tablist" aria-label="Steps"></div></div><div id="pwbody" aria-live="polite"></div><div class="pw-next" id="pwnext"></div><p class="pw-foot">Your details stay in this browser. Nothing is sent anywhere. <button type="button" class="pw-lnk" id="pwsave">Save the case to a file</button> <label class="pw-lnk">Open a saved case<input type="file" id="pwopen" accept=".json" hidden></label></p>`;
+    document.getElementById("pwsave").onclick = () => dl(new Blob([JSON.stringify(ST)], { type: "application/json" }), slug(ST.v.company || "case") + "-" + WF.id + ".json");
+    document.getElementById("pwopen").onchange = ev => { const f0 = ev.target.files[0]; if (!f0) return; const r = new FileReader(); r.onload = () => { try { const x = JSON.parse(r.result); if (x && x.v) { ST = Object.assign(fresh(), x); render(); } } catch (er) { alert("That file is not a saved case."); } }; r.readAsText(f0); };
+    render();
+    if (window.ResizeObserver) new ResizeObserver(sizeUp).observe(document.body);
+  };
+  s.onerror = () => { document.getElementById("pwroot").innerHTML = "<p>The working pack could not be loaded. Reload the page.</p>"; };
+  document.head.appendChild(s);
+}
+init();
+'''
+PW_WF = r'''/* Working pack: voluntary strike-off under Section 248(2). Written in our own words; prescribed forms (STK-3, STK-4, STK-8) follow the Rules. */
+WF = {
+  id: "strike-off-company-name",
+  title: "Striking off a company's name (Section 248(2))",
+  tagline: "Voluntary closure: the company applies to the Registrar to remove its name from the register and stands dissolved on the Gazette notice.",
+  legal: {
+    lead: "A company that has stopped business and has cleared all its dues can ask the Registrar to remove its name from the register. When the Registrar publishes the strike-off notice in the Official Gazette, the company stands dissolved. The application goes to the Registrar, Centre for Processing Accelerated Corporate Exit (C-PACE), in Form STK-2, with a fee of Rs. 10,000.",
+    provisions: [
+      ["Section 248(2)", "The company may apply after it has extinguished all its liabilities. It needs a special resolution, or the consent of members holding 75% of the paid-up share capital. The grounds are those in Section 248(1): no business started within one year; no business for the two preceding financial years without a dormant-status application; subscription unpaid and no Section 10A declaration within 180 days; or no business found on physical verification.", "#/s/248"],
+      ["Proviso to Section 248(2)", "If the company is regulated under a special Act, the regulator's approval must be enclosed with the application.", "#/s/248"],
+      ["Section 248(3)", "A company registered under Section 8 cannot use this route.", "#/s/248"],
+      ["Section 248(5) and (6)", "At the end of the notice period the Registrar may strike off the name, after satisfying himself that dues and liabilities have been provided for. The company stands dissolved when the Gazette notice is published.", "#/s/248"],
+      ["Section 248(7) and (8)", "The liability of every director, officer and member continues as if the company had not been dissolved. The Tribunal can still wind up a struck-off company.", "#/s/248"],
+      ["Rule 3 (proviso)", "These companies cannot be struck off: listed or wrongly delisted companies, vanishing companies, companies under inspection, inquiry or investigation, companies with a prosecution or compounding application pending, companies with public deposits outstanding or in default, companies with charges pending satisfaction, and Section 8 companies.", "#/rules/45/3"],
+      ["Rule 4(1)", "File Form STK-2 with the Registrar, C-PACE, with the fee of Rs. 10,000. Before filing, the company must have filed all overdue financial statements (AOC-4) and annual returns (MGT-7) up to the end of the financial year in which it stopped business.", "#/rules/45/4"],
+      ["Rule 4(2)", "A no-objection certificate from the regulator is needed for NBFCs, housing finance companies, insurance companies, capital market intermediaries, collective investment schemes, asset management companies and any other regulated company.", "#/rules/45/4"],
+      ["Rule 4(3)", "Attach: a notarised indemnity bond by every director (STK-3); a statement of accounts (STK-8) made up to a day not more than 30 days before the application and certified by a Chartered Accountant; an affidavit by every director (STK-4); and a statement of pending litigation, if any.", "#/rules/45/4"],
+      ["Rule 4(4)", "If the Registrar finds a defect, the company gets 15 days to correct it, and 15 days more after a second defect. After that the form is treated as invalid.", "#/rules/45/4"],
+      ["Rules 5 and 6", "A director authorised by the Board signs STK-2, with a digital signature. If that director has none, a manually signed copy is attached. A Chartered Accountant, Company Secretary or Cost Accountant in whole-time practice certifies the form.", "#/rules/45/5"],
+      ["Rule 7", "The Registrar publishes the notice (STK-6) on the MCA website, in the Official Gazette and in English and vernacular newspapers, and writes to the tax authorities, who have 30 days to object. The company puts the application on its own website, if it has one, until it is decided.", "#/rules/45/7"],
+      ["Rule 8", "A director who is a foreign national or a non-resident Indian must have the bond and affidavit notarised, apostilled or consularised.", "#/rules/45/8"],
+      ["Rule 9", "The Registrar publishes the strike-off and dissolution notice in the Gazette in Form STK-7.", "#/rules/45/9"],
+      ["Sections 173, 101, 102, 117", "The Board meets on at least 7 days' notice. A general meeting needs at least 21 clear days' notice with an explanatory statement. A special resolution is filed in MGT-14 within 30 days.", "#/s/173"]
+    ],
+    routes: [
+      ["Consent of 75% of members", "Members holding at least 75% of the paid-up capital sign consent letters. No general meeting and no MGT-14 filing is needed. This is the quicker route and suits companies with few members.", "consent"],
+      ["Special resolution at a general meeting", "Call a general meeting on at least 21 clear days' notice (or shorter notice with the consent of members as the Act allows), pass a special resolution, and file MGT-14 within 30 days.", "egm"]
+    ],
+    after: [
+      "The Registrar examines the application. Defects must be corrected within 15 days, once more if needed.",
+      "The Registrar publishes the public notice (STK-6) and asks the tax and other authorities for objections within 30 days.",
+      "If nothing stops it, the Registrar publishes the strike-off notice (STK-7) in the Official Gazette. The company stands dissolved on that date.",
+      "Liability of directors, officers and members continues after dissolution, so keep the records and honour the indemnity bonds."
+    ]
+  },
+  checks: [
+    { id: "listed", q: "The company is listed, or was delisted for non-compliance.", bad: "stop", why: "Rule 3 proviso: not eligible." },
+    { id: "sec8", q: "The company is registered under Section 8.", bad: "stop", why: "Section 248(3): not eligible." },
+    { id: "inspect", q: "An inspection, inquiry or investigation is ordered or pending, or a prosecution arising from one is pending.", bad: "stop", why: "Rule 3 proviso: not eligible." },
+    { id: "pros", q: "A prosecution or a compounding application is pending against the company.", bad: "stop", why: "Rule 3 proviso: not eligible." },
+    { id: "dep", q: "Public deposits are outstanding, or the company is in default in repaying them.", bad: "stop", why: "Rule 3 proviso: not eligible." },
+    { id: "chg", q: "A charge on the company's assets is pending satisfaction.", bad: "stop", why: "Rule 3 proviso: not eligible. Check the charge records and file satisfaction first." },
+    { id: "liab", q: "Some dues or liabilities are still unpaid.", bad: "warn", why: "Section 248(2) needs liabilities extinguished first. Settle them, or get waiver letters from the creditors." },
+    { id: "regulated", q: "The company is regulated by another authority (RBI, NHB, IRDAI, SEBI or any other).", bad: "noc", why: "Get the regulator's no-objection certificate. It is added to the timeline and the documents." },
+    { id: "overdue", q: "Annual filings (AOC-4 and MGT-7) are overdue for any year up to the year business stopped.", bad: "overdue", why: "Rule 4(1): file them before STK-2. A task is added to the timeline." }
+  ],
+  groups: [
+    { id: "co", t: "The company", f: [
+      { id: "company", l: "Company name", w: 2 }, { id: "cin", l: "CIN" }, { id: "doi", l: "Date of incorporation", type: "date" },
+      { id: "ro", l: "Registered office address", type: "textarea", w: 2 },
+      { id: "roc", l: "Registrar's office the papers go to", def: "Centre for Processing Accelerated Corporate Exit (C-PACE)", w: 2, help: "Check the address on the MCA portal before you sign." },
+      { id: "website", l: "Does the company have a website?", type: "select", opts: [["no", "No"], ["yes", "Yes"]] }
+    ] },
+    { id: "biz", t: "Business status", f: [
+      { id: "ground", l: "Ground for the application", type: "select", w: 2, opts: [["nobiz", "No business or operations for the two preceding financial years"], ["nostart", "Business not started within one year of incorporation"], ["unpaid", "Subscription unpaid and no Section 10A declaration within 180 days"]] },
+      { id: "since", l: "Inoperative since", type: "date", help: "Usually the date of incorporation if the company never traded." },
+      { id: "lastbs", l: "Last financial year for which accounts were filed", ph: "For example 2024-25" },
+      { id: "mainobj", l: "Main object of the company (one line)", type: "textarea", w: 2 }
+    ] },
+    { id: "cap", t: "Share capital", f: [
+      { id: "totsh", l: "Total shares issued", type: "number" }, { id: "fv", l: "Face value per share (Rs.)", type: "number", def: "10" }, { id: "paidpsh", l: "Paid up per share (Rs.)", type: "number", def: "10" }
+    ] },
+    { id: "prof", t: "Professional who certifies", f: [
+      { id: "pname", l: "Name" }, { id: "pdes", l: "Capacity", type: "select", opts: [["Chartered Accountant", "Chartered Accountant"], ["Company Secretary", "Company Secretary"], ["Cost Accountant", "Cost Accountant"]] },
+      { id: "pfirm", l: "Firm", w: 2 }, { id: "pfrn", l: "Firm registration no." }, { id: "pmem", l: "Membership no." }, { id: "paddr", l: "Address", type: "textarea", w: 2 }
+    ] },
+    { id: "meet", t: "Board meeting", f: [
+      { id: "btime", l: "Time", def: "3:00 p.m." }, { id: "bplace", l: "Place", w: 2, ph: "The registered office of the Company" }
+    ] }
+  ],
+  dirFields: [["name", "Name"], ["rel", "Relation", "sel"], ["father", "Father's, husband's or mother's name"], ["din", "DIN"], ["pan", "PAN"], ["since", "Director since", "date"], ["present", "Present residential address", "ta"], ["perm", "Permanent address", "ta"], ["place", "Place of signing"]],
+  memFields: [["name", "Name"], ["shares", "Shares held", "num"]],
+  bankFields: [["bank", "Bank"], ["branch", "Branch address", "ta"], ["acc", "Account no."], ["ifsc", "IFSC"]],
+
+  /* ---------- timeline ---------- */
+  tasks: [
+    { id: "elig", ph: "Before the Board meeting", t: "Check eligibility and the ground", from: "board", gap: -14, basis: "Section 248(2); Rule 3", note: "Go through the checks in step 1. Search the charge records, litigation and the status of annual filings." },
+    { id: "kyc", ph: "Before the Board meeting", t: "Collect PAN and address proof of every director", from: "board", gap: -7, basis: "Practice", note: "C-PACE asks for attested KYC. Each director signs the self-attestation." },
+    { id: "bnotice", ph: "Before the Board meeting", t: "Send the Board meeting notice", from: "board", gap: -7, basis: "Section 173(3)", note: "At least 7 days' notice, unless shorter notice is valid under the Act and the Articles." },
+    { id: "board", ph: "Approval", t: "Board meeting: approve the application", anchor: true, basis: "Section 179; Section 248(2)", note: "The Board approves the application, the route and the authorised signatory." },
+    { id: "consent", ph: "Approval", t: "Members sign their consent letters", from: "board", gap: 0, basis: "Section 248(2)", when: v => v.route === "consent", note: "Members holding at least 75% by paid-up capital. Keep the letters close to the filing date." },
+    { id: "enotice", ph: "Approval", t: "Send the notice of general meeting with the explanatory statement", from: "board", gap: 1, basis: "Sections 101 and 102", when: v => v.route === "egm" },
+    { id: "egm", ph: "Approval", t: "General meeting: pass the special resolution", from: "enotice", gap: 22, gapShort: 8, basis: "Section 101: 21 clear days", when: v => v.route === "egm", note: "21 clear days' notice means 22 days from the day the notice is sent. Shorter notice needs the consent the Act requires." },
+    { id: "mgt14", ph: "Approval", t: "File MGT-14 for the special resolution", from: "egm", gap: 10, basis: "Section 117: within 30 days", when: v => v.route === "egm", limit: { of: "egm", days: 30, label: "30 days from the meeting" } },
+    { id: "noc", ph: "Clearances", t: "Obtain the regulator's no-objection certificate", from: "board", gap: 20, basis: "Rule 4(2)", when: v => v.regulated, note: "Timing depends on the regulator. Move this date when you know it." },
+    { id: "overdue", ph: "Clearances", t: "File overdue AOC-4 and MGT-7", from: "board", gap: 10, basis: "Rule 4(1) proviso", when: v => v.overdueF, note: "Up to the end of the financial year in which business stopped." },
+    { id: "dues", ph: "Clearances", t: "Settle all dues and liabilities (or get waiver letters)", from: "board", gap: 7, basis: "Section 248(2)", note: "The Act requires liabilities to be extinguished before the application." },
+    { id: "bank", ph: "Clearances", t: "Close the bank account(s) and collect the closure certificate", from: "board", gap: 12, basis: "Practice", when: v => v.banks.length > 0, note: "Banks take time to issue the certificate. Start early." },
+    { id: "cover", ph: "Papers for filing", t: "Send the STK-8 request to the Chartered Accountant", from: "file", gap: -8, back: true, basis: "Rule 4(3)(ii)" },
+    { id: "docs", ph: "Papers for filing", t: "Prepare the litigation statement and supporting declarations", from: "file", gap: -6, back: true, basis: "Rule 4(3)(v)" },
+    { id: "sign", ph: "Papers for filing", t: "Directors sign STK-3 and STK-4 before a notary", from: "file", gap: -4, back: true, basis: "Rule 4(3)(i), (iii); Rule 8", note: "Use stamp paper as the State's stamp law requires. Directors abroad need apostille or consularisation." },
+    { id: "stk8", ph: "Papers for filing", t: "STK-8 is made up to this date", from: "file", gap: -3, back: true, basis: "Rule 4(3)(ii)", limit: { of: "file", days: 30, label: "not more than 30 days before the application", before: true } },
+    { id: "assemble", ph: "Papers for filing", t: "Assemble the attachments and tick the checklist", from: "file", gap: -2, back: true, basis: "Rule 4" },
+    { id: "certify", ph: "Filing", t: "Professional certifies STK-2; the authorised director signs with DSC", from: "file", gap: -1, back: true, basis: "Rules 5 and 6" },
+    { id: "file", ph: "Filing", t: "File STK-2 with the fee of Rs. 10,000", from: "ready", gap: 10, basis: "Rule 4(1)", note: "Suggested: ten days after the last clearance, to leave room for the papers above." },
+    { id: "web", ph: "After filing", t: "Put the application on the company's website until it is decided", from: "file", gap: 0, basis: "Rule 7(1) proviso", when: v => v.website === "yes" },
+    { id: "defect", ph: "After filing", t: "If the Registrar finds a defect: resubmit within 15 days (15 more after a second defect)", from: "file", gap: 15, basis: "Rule 4(4)", kind: "if", note: "Only if the Registrar raises a defect. The date shows the latest day for a first resubmission if the notice came on the filing day." },
+    { id: "stk6", ph: "The Registrar's process", t: "Registrar publishes the public notice (STK-6)", from: "file", gap: 30, basis: "Rule 7", kind: "reg", note: "The Registrar controls this date. 30 days is only a planning guess." },
+    { id: "obj", ph: "The Registrar's process", t: "Time for objections from the tax and other authorities ends", from: "stk6", gap: 30, basis: "Rule 7(2)", kind: "reg" },
+    { id: "stk7", ph: "The Registrar's process", t: "Strike-off notice (STK-7) in the Gazette; the company stands dissolved", from: "obj", gap: 15, basis: "Section 248(5); Rule 9", kind: "reg", note: "A planning guess. The company is dissolved on the date of the Gazette notice." }
+  ],
+
+  /* ---------- documents ---------- */
+  docs: [
+    { id: "checklist", g: "Start here", t: "Checklist of documents for the application", per: "co", mand: true },
+    { id: "board", g: "Approvals", t: "Board resolution (certified true copy)", per: "co", mand: true },
+    { id: "consent", g: "Approvals", t: "Member's consent letter", per: "mem", when: v => v.route === "consent", why: "Needed for the consent route. One for each member who consents." },
+    { id: "enotice", g: "Approvals", t: "Notice of general meeting with explanatory statement", per: "co", when: v => v.route === "egm", why: "Needed for the special resolution route." },
+    { id: "spres", g: "Approvals", t: "Special resolution (certified true copy)", per: "co", when: v => v.route === "egm", why: "Needed for the special resolution route. Attach it to MGT-14." },
+    { id: "stk3", g: "Prescribed forms", t: "Form STK-3: indemnity bond", per: "dir", mand: true, tag: "Prescribed" },
+    { id: "stk4", g: "Prescribed forms", t: "Form STK-4: affidavit", per: "dir", mand: true, tag: "Prescribed" },
+    { id: "stk8", g: "Prescribed forms", t: "Form STK-8: statement of accounts", per: "co", mand: true, tag: "Prescribed" },
+    { id: "litig", g: "Statements and declarations", t: "Statement of pending litigation", per: "co", mand: true },
+    { id: "bankdecl", g: "Statements and declarations", t: "Statement of bank accounts", per: "co", when: v => v.banks.length > 0, why: "Needed when the company has or had a bank account." },
+    { id: "bankltr", g: "Statements and declarations", t: "Letter to the bank for the account closure certificate", per: "bank", when: v => v.banks.length > 0, why: "One for each bank account." },
+    { id: "kyc", g: "Statements and declarations", t: "KYC self-attestation with professional's certificate", per: "dir", mand: true },
+    { id: "mainobj", g: "Statements and declarations", t: "Statement of the main object and the reason for closure", per: "co", mand: true },
+    { id: "pantan", g: "Statements and declarations", t: "Declaration on surrender of PAN and TAN", per: "co", mand: true, tag: "Practice" },
+    { id: "waiver", g: "Statements and declarations", t: "Letter waiving dues", per: "co", when: v => v.liab, why: "Needed because some dues are still unpaid. Use one for each creditor." },
+    { id: "noc", g: "Statements and declarations", t: "Request to the regulator for a no-objection certificate", per: "co", when: v => v.regulated, why: "Needed because the company is regulated." },
+    { id: "cacover", g: "Letters", t: "Letter to the professional: STK-8 certification and STK-2 certification", per: "co", mand: true },
+    { id: "cacert", g: "Letters", t: "Professional's certificate: no business, no liabilities, no litigation", per: "co", mand: true, tag: "Practice" },
+    { id: "cover", g: "Letters", t: "Covering letter to the Registrar", per: "co", mand: true }
+  ]
+};
+
+/* ---------- document builders ---------- */
+const NO = n => String(n || "").trim();
+const ph = (s, p) => NO(s) || "[" + p + "]";
+const ordDate = s => { if (!s) return "[date]"; const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if (!m) return s; const d = +m[3], sfx = d % 10 === 1 && d !== 11 ? "st" : d % 10 === 2 && d !== 12 ? "nd" : d % 10 === 3 && d !== 13 ? "rd" : "th"; return `${d}${sfx} ${MONTHS[+m[2] - 1]}, ${m[1]}`; };
+const GROUND = { nobiz: "the Company has not carried on any business or operations for the two immediately preceding financial years and has not applied for the status of a dormant company under Section 455", nostart: "the Company failed to commence its business within one year of its incorporation", unpaid: "the subscribers to the Memorandum have not paid the subscription they undertook to pay and no declaration under Section 10A(1) was filed within one hundred and eighty days of incorporation" };
+function ctx(v, dt) {
+  const total = +String(v.totsh || "").replace(/[^0-9.]/g, "") || 0, fv = +String(v.fv || "").replace(/[^0-9.]/g, "") || 0;
+  const mem = v.members.map(m => { const s = +String(m.shares || "").replace(/[^0-9.]/g, "") || 0; return Object.assign({}, m, { n: s, pct: total ? Math.round(s / total * 10000) / 100 : 0 }); });
+  const consent = mem.reduce((a, m) => a + m.n, 0), cpct = total ? Math.round(consent / total * 10000) / 100 : 0;
+  const sig = v.dirs[v.sigDir || 0] || v.dirs[0] || {};
+  return { v, dt, co: ph(v.company, "Company name"), cin: ph(v.cin, "CIN"), ro: ph(v.ro, "registered office").replace(/\n+/g, ", "), rocx: ph(v.roc, "Registrar office"), roc: "The Registrar of Companies, " + ph(v.roc, "Registrar office"), doi: ordDate(v.doi), total, fv, paidup: total * (+String(v.paidpsh || "").replace(/[^0-9.]/g, "") || fv), mem, consent, cpct, sig, prof: { name: ph(v.pname, "Name of professional"), des: v.pdes || "Chartered Accountant", firm: ph(v.pfirm, "Firm"), frn: ph(v.pfrn, "FRN"), mem: ph(v.pmem, "Membership no."), addr: ph(v.paddr, "address").replace(/\n+/g, ", ") }, ground: GROUND[v.ground] || GROUND.nobiz, since: v.since ? ordDate(v.since) : ordDate(v.doi) };
+}
+const D = (c, id) => c.dt[id] ? fdate(c.dt[id]) : "[date]";
+const hd = c => [C("**" + c.co.toUpperCase() + "**"), C("CIN: " + c.cin), C(c.ro)];
+const dsig = (c, d) => [L("**" + ph(d.name, "Director name") + "**"), L("Director"), L("DIN: " + ph(d.din, "DIN"))];
+const forCo = (c, d) => [R("For **" + c.co + "**"), S(), S(), R("**" + ph(d.name, "Director name") + "**"), R("Director"), R("DIN: " + ph(d.din, "DIN"))];
+const dline = (d, withPAN) => `${ph(d.name, "Director name")} ${NO(d.rel) || "S/o"} ${ph(d.father, "father's name")}` + (withPAN ? `, holder of DIN ${ph(d.din, "DIN")} and PAN ${ph(d.pan, "PAN")}` : "");
+
+const B = {
+  checklist(c) {
+    const v = c.v, rows = [["#", "Document", "Reference", "Where it comes from"]]; let n = 0;
+    const add = (t, ref, src) => rows.push([String(++n), t, ref, src]);
+    add("Form STK-2 with the fee of Rs. 10,000, certified by a practising CA, CS or Cost Accountant", "Rule 4(1); Rules 5 and 6", "File on the MCA portal");
+    add("Board resolution approving the application and authorising the signatory", "Section 179", "In this pack");
+    if (v.route === "consent") add("Written consent of members holding at least 75% of paid-up capital", "Section 248(2)", "In this pack. Keep on file");
+    else { add("Special resolution passed at the general meeting, with the notice and explanatory statement", "Section 248(2); Sections 101 and 102", "In this pack"); add("Form MGT-14 for the special resolution, within 30 days of the meeting", "Section 117", "File on the MCA portal"); }
+    add("Indemnity bond (Form STK-3) by every director, notarised", "Rule 4(3)(i)", "In this pack: one for each director");
+    add("Affidavit (Form STK-4) by every director, notarised", "Rule 4(3)(iii)", "In this pack: one for each director");
+    add("Statement of accounts (Form STK-8), made up to a day not more than 30 days before filing, certified by a Chartered Accountant", "Rule 4(3)(ii)", "In this pack. The CA certifies");
+    add("Statement of pending litigation", "Rule 4(3)(v)", "In this pack");
+    if (v.regulated) add("No-objection certificate from the regulator", "Rule 4(2); Section 248(2) proviso", "Request letter in this pack");
+    if (v.overdueF) add("Proof that overdue AOC-4 and MGT-7 are filed", "Rule 4(1) proviso", "Attach the SRNs and acknowledgements");
+    add("Bank closure certificate and latest bank statement", "Practice", v.banks.length ? "Letter to the bank in this pack" : "Not needed if the company never had a bank account");
+    add("Declaration on surrender of PAN and TAN", "Practice", "In this pack");
+    add("Professional's certificate: no business, no liabilities, no litigation", "Practice", "Format in this pack");
+    add("PAN and address proof of every director, self-attested and certified", "Practice", "Self-attestation format in this pack");
+    add("Latest financial statements and income tax return, if filed", "Practice", "From the company's records");
+    add("Certificate of incorporation, Memorandum and Articles", "Practice", "From the company's records");
+    add("Latest AOC-4 and MGT-7 acknowledgements", "Rule 4(1) proviso", "From the MCA portal");
+    add("Statement of the main object and reason for closure", "Practice", "In this pack");
+    if (v.liab) add("Letters waiving dues from creditors", "Section 248(2)", "Format in this pack");
+    add("Covering letter to the Registrar", "Practice", "In this pack");
+    add("Valid DSC of the authorised director", "Rule 5", "Check the expiry date");
+    return [T("CHECKLIST OF DOCUMENTS"), C("Application to remove the name of **" + c.co + "** from the register of companies under Section 248(2)"), S(), TB(rows, [500, 4300, 2100, 2100]), S(),
+      P("**Directors and members on record**"), TB([["Name", "DIN", "Role"]].concat(c.v.dirs.map(d => [ph(d.name, "name"), ph(d.din, "DIN"), "Director"])), [3600, 2400, 3000]), S(),
+      P("The Rules no longer require the special resolution or consent letters to be attached to STK-2 (the clause was omitted from 1 May 2023). Keep them on file, because Section 248(2) still requires them and the Registrar may ask for them."), P("Check the list against the current checklist on the MCA portal before filing.")];
+  },
+  board(c) {
+    const v = c.v, o = [C("**" + c.co.toUpperCase() + "**"), C("CIN: " + c.cin), C(c.ro), S(),
+      P(`**CERTIFIED TRUE COPY OF THE RESOLUTION PASSED AT THE MEETING OF THE BOARD OF DIRECTORS OF ${c.co.toUpperCase()} HELD ON ${D(c, "board").toUpperCase()} AT ${ph(v.btime, "time").toUpperCase()} AT ${ph(v.bplace, "the registered office of the Company").toUpperCase()}**`), S(),
+      P("**Approval for the application to remove the name of the Company from the register of companies under Section 248(2) of the Companies Act, 2013**"), S(),
+      RES(`pursuant to Section 248(2) and other applicable provisions of the Companies Act, 2013, read with the Companies (Removal of Names of Companies from the Register of Companies) Rules, 2016, the Board approves an application to the Registrar of Companies, ${c.rocx}, to remove the name of the Company, **${c.co}** (CIN: ${c.cin}), from the register of companies, on the ground that ${c.ground}, after all liabilities of the Company have been extinguished.`)];
+    if (v.route === "consent") o.push(RESF(`the Board notes that the members named below, holding ${c.consent.toLocaleString("en-IN")} of ${c.total ? c.total.toLocaleString("en-IN") : "[total]"} equity shares (${c.cpct}% of the paid-up share capital), have given written consent to the application, as Section 248(2) permits in place of a special resolution, and the Board resolves to proceed on that basis without a general meeting.`), TB([["Member", "Shares held", "% of paid-up capital"]].concat(c.mem.map(m => [ph(m.name, "member"), m.n ? m.n.toLocaleString("en-IN") : "[shares]", String(m.pct)])), [4400, 2300, 2300]), S());
+    else o.push(RESF(`a general meeting of the members be held on ${D(c, "egm")} to pass a special resolution for the application, the notice of the meeting with the explanatory statement placed before the Board is approved, and it be sent to the members, directors and the auditor, if any.`));
+    o.push(RESF(`a statement of accounts of the Company in Form STK-8, made up to a day not more than thirty days before the date of the application and certified by a Chartered Accountant, be obtained and filed with the application.`),
+      RESF(`**${ph(c.sig.name, "Director name")}**, Director (DIN: ${ph(c.sig.din, "DIN")}), be authorised to sign and file Form STK-2 with its attachments on behalf of the Company, and every director be authorised to sign the indemnity bond in Form STK-3 and the affidavit in Form STK-4 for himself or herself.`),
+      RESF(`a practising ${c.prof.des} be engaged to certify Form STK-2 and the statement of accounts, and any director be authorised to do all acts and things needed to give effect to this resolution.`),
+      RESF(`the Board records, after verification, that the Company: (i) is not a listed company and has not been delisted for non-compliance; (ii) is not registered under Section 8; (iii) has no inspection, inquiry or investigation pending, and no prosecution or compounding application pending; (iv) has no public deposits outstanding and is not in default on any; (v) has no charge pending satisfaction; (vi) has no dues or liabilities outstanding; (vii) has no litigation or management dispute pending, and is not under any order staying the filing of documents; and (viii) ${v.regulated ? "is regulated by the authority named in the application and has applied for its no-objection certificate" : "is not regulated by any sectoral regulator, so no regulator's approval is needed"}.`),
+      S(), L("Certified to be a true copy."), S());
+    return o.concat(forCo(c, c.sig));
+  },
+  consent(c, m) {
+    return [T("CONSENT LETTER OF MEMBER"), C("(Consent for removal of the name of the Company under Section 248(2))"), S(), L("Date: " + D(c, "consent")), S(), L("To,"), L("The Board of Directors"), L("**" + c.co + "**"), L(c.ro), S(),
+      P("**Subject: Consent to the application under Section 248(2) of the Companies Act, 2013 for removal of the name of the Company from the register of companies**"), S(),
+      P(`I, **${ph(m.name, "member name")}**, a member of **${c.co}** (CIN: ${c.cin}), hold ${m.n ? m.n.toLocaleString("en-IN") : "[shares]"} equity shares, which is ${m.pct}% of the paid-up share capital of the Company (${c.total ? c.total.toLocaleString("en-IN") : "[total]"} shares in all).`),
+      P(`I give my free and unconditional consent to the Company applying to the Registrar of Companies, ${c.rocx}, in Form STK-2 under Section 248(2) of the Companies Act, 2013, to remove its name from the register of companies. I understand that the Company will be dissolved when the name is struck off.`), S(), S(),
+      L("Signature: ______________________________"), L("Name: **" + ph(m.name, "member name") + "**"), L("Shares held: " + (m.n ? m.n.toLocaleString("en-IN") : "[shares]") + " (" + m.pct + "%)")];
+  },
+  enotice(c) {
+    const v = c.v;
+    return [C("**" + c.co.toUpperCase() + "**"), C("CIN: " + c.cin), C(c.ro), S(), T("NOTICE OF EXTRAORDINARY GENERAL MEETING"), S(),
+      P(`Notice is given that an Extraordinary General Meeting of the members of **${c.co}** will be held on **${D(c, "egm")}** at ${ph(v.btime, "time")} at ${ph(v.bplace, "the registered office of the Company")}, to transact the following business:`), S(),
+      P("**Special business**"), P(`To consider and, if thought fit, to pass the following resolution as a **Special Resolution**:`),
+      RES(`pursuant to Section 248(2) of the Companies Act, 2013 and the Companies (Removal of Names of Companies from the Register of Companies) Rules, 2016, the consent of the members be given to the Company applying to the Registrar of Companies, ${c.rocx}, for removal of its name from the register of companies, after extinguishing all its liabilities, on the ground that ${c.ground}.`),
+      RESF(`${ph(c.sig.name, "Director name")}, Director (DIN: ${ph(c.sig.din, "DIN")}), be authorised to sign and file Form STK-2 and all other documents, and to do all acts needed to give effect to this resolution.`), S(),
+      R("By order of the Board of Directors"), R("For **" + c.co + "**"), S(), R("**" + ph(c.sig.name, "Director name") + "**"), R("Director | DIN: " + ph(c.sig.din, "DIN")), L("Date: " + D(c, "enotice")), L("Place: " + ph(c.sig.place, "place")), S(),
+      P("**Notes**"), I("1. A member entitled to attend and vote may appoint a proxy to attend and vote for him or her. The proxy need not be a member. The proxy form must reach the Company at least 48 hours before the meeting."), I("2. The explanatory statement under Section 102 is annexed."), I("3. Members who cannot attend may send a duly authorised representative if the member is a body corporate."), PB(),
+      T("EXPLANATORY STATEMENT UNDER SECTION 102"), S(),
+      P(`The Company has not carried on any business or operations since ${c.since}. It has extinguished its liabilities, or made provision for them, and the directors believe there is no purpose in keeping the Company on the register. Section 248(2) of the Companies Act, 2013 lets a company that has extinguished all its liabilities apply to the Registrar to remove its name, if the members pass a special resolution or members holding 75% of the paid-up share capital consent.`),
+      P(`If the name is removed, the Company will stand dissolved on the publication of the notice in the Official Gazette. The directors will give an indemnity bond and an affidavit as the Rules require. The liability of the directors, officers and members continues as if the Company had not been dissolved.`),
+      P(`None of the directors or key managerial personnel, or their relatives, has any interest in the resolution except as members, to the extent of their shareholding. The Board recommends the resolution for approval.`), S(), R("For **" + c.co + "**"), S(), R("**" + ph(c.sig.name, "Director name") + "**"), R("Director")];
+  },
+  spres(c) {
+    return [C("**" + c.co.toUpperCase() + "**"), C("CIN: " + c.cin), C(c.ro), S(),
+      P(`**CERTIFIED TRUE COPY OF THE SPECIAL RESOLUTION PASSED AT THE EXTRAORDINARY GENERAL MEETING OF ${c.co.toUpperCase()} HELD ON ${D(c, "egm").toUpperCase()} AT ${ph(c.v.bplace, "the registered office of the Company").toUpperCase()}**`), S(),
+      RES(`pursuant to Section 248(2) of the Companies Act, 2013 and the Companies (Removal of Names of Companies from the Register of Companies) Rules, 2016, the consent of the members be and is given to the Company applying to the Registrar of Companies, ${c.rocx}, for removal of its name from the register of companies, after extinguishing all its liabilities, on the ground that ${c.ground}.`),
+      RESF(`${ph(c.sig.name, "Director name")}, Director (DIN: ${ph(c.sig.din, "DIN")}), be authorised to sign and file Form STK-2 and all other documents, and to do all acts needed to give effect to this resolution.`), S(),
+      L("Certified to be a true copy. This resolution was passed as a special resolution."), S()].concat(c.v.dirs.length ? c.v.dirs.flatMap(d => [R("**" + ph(d.name, "Director name") + "**"), R("Director | DIN: " + ph(d.din, "DIN")), S()]) : forCo(c, {}));
+  },
+  stk3(c, d) {
+    const v = c.v;
+    return [T("FORM STK-3"), C("**INDEMNITY BOND**"), C("[Pursuant to sub-section (2) of section 248 and clause (i) of sub-rule (3) of rule 4 of the Companies (Removal of Names of Companies from Register of Companies) Rules, 2016]"), S(),
+      L("To,"), L(c.roc), S(),
+      P(`1. I, **${dline(d)}**, Director of **“${c.co}”** (hereinafter called “the Company”), incorporated on the ${c.doi} under the Companies Act, 2013, having its registered office at “${c.ro}”, do hereby declare that:`),
+      I(`I. I, ${dline(d)}, am a Director of the Company.`), I("II. I have made an affidavit confirming that the Company does not have any assets and liabilities as on date."),
+      I(`III. The Company has been inoperative since ${c.since}. The Company is therefore defunct, and I request the Registrar of Companies to remove the name of the Company from the register of companies under section 248 of the Companies Act, 2013.`),
+      P("2. I undertake to indemnify:"),
+      I("I. the claimants for all lawful claims against the Company arising in future after the name of the Company is struck off;"), I("II. any person for any losses that may arise as a result of striking off the name of the Company;"),
+      I("III. the claimants for all lawful claims and liabilities that have not come to our notice up to now, and any claim that arises or is found even after the name of the Company has been struck off under section 248 of the Companies Act, 2013."), S(),
+      L("Place: " + ph(d.place, "place")), L("Date: " + D(c, "sign")), S(), L("**" + ph(d.name, "Director name") + "**"), L("DIN: " + ph(d.din, "DIN")), L(`${NO(d.rel) || "S/o"}: ${ph(d.father, "father's name")}`), L("R/o: " + ph(d.present, "residential address").replace(/\n+/g, ", ")), S(),
+      P("**WITNESSES**"), TB([["", "Witness 1", "Witness 2"], ["Signature", "", ""], ["Name", "", ""], ["Father's name", "", ""], ["Address", "", ""], ["Occupation", "", ""]], [2000, 3500, 3500]), S(),
+      C("Print on non-judicial stamp paper of the value the State stamp law requires, and have it notarised.")];
+  },
+  stk4(c, d) {
+    const same = d.permSame || !NO(d.perm), bank = c.v.banks.length ? c.v.banks.map(b => `${ph(b.bank, "bank")} account no. ${ph(b.acc, "account no.")}`).join("; ") : "";
+    return [T("FORM STK-4"), C("**AFFIDAVIT**"), C("[Pursuant to sub-section (2) of section 248 and clause (iii) of sub-rule (3) of rule 4 of the Companies (Removal of Names of Companies from Register of Companies) Rules, 2016]"), S(),
+      P(`1. I, **${dline(d)}**, Director of **“${c.co}”** (hereinafter called “the Company”), incorporated on the ${c.doi} under the Companies Act, 2013, having its registered office at “${c.ro}” and having CIN ${c.cin}, do solemnly affirm and state as under:`),
+      I(`I. I am ${dline(d, true)}, a Director of the Company since ${d.since ? ordDate(d.since) : "[date]"}.`),
+      I(`II. My present residential address is “${ph(d.present, "present address").replace(/\n+/g, ", ")}”. A copy of the documentary evidence, attested by a whole-time practising Chartered Accountant, is enclosed.`),
+      I(`III. My permanent address is “${same ? ph(d.present, "present address").replace(/\n+/g, ", ") : d.perm.replace(/\n+/g, ", ")}”. A copy of the documentary evidence, attested by a whole-time practising Chartered Accountant, is enclosed.`),
+      I(c.v.banks.length ? `IV. The Company maintains ${c.v.banks.length === 1 ? "only one bank account" : c.v.banks.length + " bank accounts"} as on date: ${bank}.` : "IV. The Company does not maintain any bank account as on date."),
+      I(`V. The Company does not have any assets or liabilities as on date.`), I(`VI. The Company has been inoperative since ${c.since}.`),
+      I("VII. As on date the Company does not have any dues towards Income Tax, Sales Tax, Central Excise, banks and financial institutions, other Central or State Government departments or authorities, or any local authority."),
+      P("2. I further affirm that:"),
+      I("I. No inquiry, technical scrutiny, inspection or investigation is ordered or pending against the Company."), I("II. No prosecution or compounding application for any offence under the Act or any other Act is pending against the Company or against me."),
+      I("III. The Company is neither listed nor delisted for non-compliance of a listing agreement."), I("IV. The Company is not a company incorporated for charitable purposes under section 8 of the Companies Act, 2013."),
+      I("V. The Company has no management disputes, and no litigation is pending about the management or shareholding of the Company."), I("VI. No order is in operation staying the filing of documents by a court, tribunal or other competent authority."),
+      I("VII. The Company is not prevented from applying for strike off by section 249 of the Act."), S(), R("**DEPONENT**"), S(),
+      C("**VERIFICATION**"), P(`Verified at ${ph(d.place, "place")} on ${ordDate(c.dt.sign)} that the contents of the above affidavit are true and correct to the best of my knowledge and belief and that nothing material has been concealed.`), S(), R("**DEPONENT**"), S(),
+      C("Print on non-judicial stamp paper of the value the State stamp law requires, and have it notarised.")];
+  },
+  stk8(c) {
+    const z = "0.00";
+    return [R("Date: " + D(c, "stk8")), T("FORM NO. STK-8"), C("**STATEMENT OF ACCOUNT**"), S(), L("Name of the Company: **" + c.co + "**"), L("CIN: " + c.cin), L("Statement of account as on: **" + ordDate(c.dt.stk8) + "**"), S(),
+      TB([["Particulars", "Amount (Rs.)"], ["**I. Sources of funds**", ""], ["(1) Capital", z], ["(2) Reserves and surplus (including balance in profit and loss account)", z],
+        ["(3) Loan funds: secured loans from financial institutions, banks, Government and others; debentures; unsecured loans; deposits and interest thereon. Total loan funds", z], ["Total of (1) to (3)", z],
+        ["**II. Application of funds**", ""], ["(1) Fixed assets", z], ["(2) Investments", z], ["(3) (i) Current assets, loans and advances, less (ii) current liabilities and provisions (creditors, unpaid dividend, payables, others). Net current assets (i - ii)", z],
+        ["(4) Miscellaneous expenditure to the extent not written off or adjusted", z], ["(5) Profit and loss account (debit balance)", z], ["Total of 1 to 5", z]], [7000, 2000]), S(),
+      P("This statement shows nil assets and liabilities. If any balance exists on the date, correct the figures before it is signed and certified."), S(),
+      TB([["Certified by", "Certified by"], ["For **" + c.co + "**", "For **" + c.prof.firm + "**, " + c.prof.des + "s"], ["", ""], [c.v.dirs.map(d => ph(d.name, "Director") + " (Director, DIN " + ph(d.din, "DIN") + ")").join("\n") || "[Directors]", c.prof.name + "\nMembership No.: " + c.prof.mem + "\nFRN: " + c.prof.frn]], [4500, 4500])];
+  },
+  litig(c) {
+    return [T("DECLARATION REGARDING PENDING LITIGATION"), S(), P(`We, the Board of Directors of **${c.co}** (CIN: ${c.cin}), having our registered office at ${c.ro}, declare that:`),
+      I("1. No suit, prosecution or legal proceeding of any kind is pending by or against the Company before any court, tribunal, authority or forum in India or abroad."),
+      I("2. No inquiry, inspection, investigation or prosecution is pending or has been started against the Company under the Companies Act, 2013 or any other law."),
+      I("3. No dues, demands or proceedings are pending against the Company under the Income-tax Act, 1961, the GST law or any other statute."),
+      I("4. The Company has no employees on its rolls, so there are no dues towards employees, provident fund, ESI or gratuity."),
+      I("5. This declaration is made for the Company's application under Section 248(2) of the Companies Act, 2013 (Rule 4(3)(v))."), S(),
+      L("Date: " + D(c, "docs")), S(), R("For and on behalf of the Board of Directors"), R("**" + c.co + "**"), S()].concat(c.v.dirs.flatMap(d => [R("**" + ph(d.name, "Director name") + "**"), R("Director | DIN: " + ph(d.din, "DIN")), S()]));
+  },
+  bankdecl(c) {
+    return [T("STATEMENT OF BANK ACCOUNTS OF THE COMPANY"), S(), P(`**${c.co}** (CIN: ${c.cin}) confirms that it has maintained the following bank account(s):`),
+      TB([["#", "Bank and branch", "Account no. and IFSC", "Status"]].concat(c.v.banks.map((b, i) => [String(i + 1), ph(b.bank, "bank") + (NO(b.branch) ? ", " + b.branch.replace(/\n+/g, ", ") : ""), ph(b.acc, "account no.") + " | " + ph(b.ifsc, "IFSC"), "To be closed. Closure certificate to be annexed"])), [500, 3600, 2900, 2000]), S(),
+      P("The Company has not maintained any other bank account at any time. Add any account that existed earlier, even if closed, before this statement is signed."), S(), L("Date: " + D(c, "docs")), L("Place: " + ph(c.sig.place, "place")), S()].concat(forCo(c, c.sig));
+  },
+  bankltr(c, b) {
+    return [L("Date: " + D(c, "bank")), S(), L("To,"), L("The Branch Manager"), L("**" + ph(b.bank, "bank") + "**"), L(ph(b.branch, "branch address").replace(/\n+/g, ", ")), S(),
+      P(`**Subject: Request to close account no. ${ph(b.acc, "account no.")} of ${c.co} and to issue a closure certificate**`), S(), L("Dear Sir or Madam,"), S(),
+      P(`We refer to the current account no. ${ph(b.acc, "account no.")} (IFSC ${ph(b.ifsc, "IFSC")}) held with your branch in the name of **${c.co}** (CIN: ${c.cin}).`),
+      P(`The Company is applying under Section 248(2) of the Companies Act, 2013 to have its name removed from the register of companies. Please close the account and issue, on the bank's letterhead, a closure certificate that states the date of closure and that no balance or dues remain. We will give it to the Registrar.`),
+      P("Please send the certificate to the registered office at the earliest. We enclose the board resolution, the KYC of the authorised signatory and a cheque or request for closing the balance, if any."), S(), L("Yours faithfully,")].concat(forCo(c, c.sig));
+  },
+  kyc(c, d) {
+    return [T("SELF-ATTESTATION AND CERTIFICATION OF KYC DOCUMENTS"), C("Director: **" + ph(d.name, "Director name") + "** | DIN: " + ph(d.din, "DIN") + " | PAN: " + ph(d.pan, "PAN")), S(),
+      P("I, the director named above, self-attest that the copies of the following documents, enclosed with this declaration, are true copies of the originals:"), I("1. Permanent Account Number (PAN) card"), I("2. Aadhaar or passport, showing the present residential address"), I("3. Proof of the permanent address, if it is different"), S(),
+      L("Self-attested by: ______________________________"), L("**" + ph(d.name, "Director name") + "** | DIN: " + ph(d.din, "DIN")), S(),
+      P("**Certificate by a practising professional**"),
+      P(`I, **${c.prof.name}**, ${c.prof.des} in whole-time practice (FRN ${c.prof.frn}, Membership No. ${c.prof.mem}), certify that I have verified the self-attested KYC documents of ${ph(d.name, "Director name")} (DIN ${ph(d.din, "DIN")}) with the originals produced before me and found them to be true copies.`), S(),
+      L("Signature: ______________________________"), L("**" + c.prof.name + "**, " + c.prof.des), L("Membership No.: " + c.prof.mem + " | FRN: " + c.prof.frn), L("Date: " + D(c, "kyc") + "      Place: " + ph(c.sig.place, "place")), S(),
+      C("The certificate may also be signed by a practising Company Secretary, Cost Accountant or a gazetted officer. Attach the self-attested copies to this page.")];
+  },
+  mainobj(c) {
+    return [T("STATEMENT OF THE MAIN OBJECT AND REASON FOR CLOSURE"), S(), P(`**${c.co}** (CIN: ${c.cin}) was incorporated on ${c.doi}.`),
+      P("**Main object of the Company:** " + ph(c.v.mainobj, "main object, as in the Memorandum").replace(/\n+/g, " ")),
+      P(`**Business status:** ${c.ground.charAt(0).toUpperCase() + c.ground.slice(1)}. The Company has been inoperative since ${c.since}.`),
+      P("**Reason for closure:** The Company has no business to carry on and no liabilities. The Board and the members have decided to apply for removal of its name under Section 248(2) of the Companies Act, 2013, to avoid the cost of keeping it on the register."), S(), L("Date: " + D(c, "docs")), S()].concat(forCo(c, c.sig));
+  },
+  pantan(c) {
+    return [T("DECLARATION ON SURRENDER OF PAN AND TAN"), S(), P(`We, the directors of **${c.co}** (CIN: ${c.cin}), declare that the Company is applying under Section 248(2) of the Companies Act, 2013 to have its name removed from the register of companies, and that the Company has no business, income or tax dues.`),
+      P("After the Company is dissolved, its Permanent Account Number and Tax Deduction Account Number will not be needed. We undertake to apply to the Income-tax Department for their surrender or cancellation, and to file any return or closing intimation the Department requires."), S(), L("Date: " + D(c, "docs")), S()].concat(c.v.dirs.flatMap(d => [R("**" + ph(d.name, "Director name") + "**"), R("Director | DIN: " + ph(d.din, "DIN")), S()]));
+  },
+  waiver(c) {
+    return [T("LETTER WAIVING DUES"), S(), L("Date: [date]"), L("To,"), L("The Board of Directors"), L("**" + c.co + "**"), L(c.ro), S(),
+      P(`I, **[name of creditor]**, [capacity / address], state that the Company owes me Rs. [amount] on account of [nature of the dues].`),
+      P(`I waive the whole of this amount, and I confirm that I have no further claim of any kind against the Company or its directors. I give this waiver freely, so that the Company can apply under Section 248(2) of the Companies Act, 2013 to have its name removed from the register of companies.`), S(), L("Signature: ______________________________"), L("Name: [name of creditor]")];
+  },
+  noc(c) {
+    return [L("Date: [date]"), S(), L("To,"), L("[Name and address of the regulator]"), S(), P(`**Subject: Request for a no-objection certificate for the removal of the name of ${c.co} from the register of companies**`), S(), L("Sir or Madam,"), S(),
+      P(`**${c.co}** (CIN: ${c.cin}) is regulated by you under [name of Act or direction]. The Company has no business and no liabilities and proposes to apply under Section 248(2) of the Companies Act, 2013 for removal of its name from the register of companies.`),
+      P("Rule 4(2) of the Companies (Removal of Names of Companies from the Register of Companies) Rules, 2016 requires us to enclose your no-objection certificate with the application. Please issue it, or tell us what more you need."), S(), L("Yours faithfully,")].concat(forCo(c, c.sig));
+  },
+  cacover(c) {
+    return [L("Date: " + D(c, "cover")), S(), L("To,"), L("**" + c.prof.name + "**"), L(c.prof.des + ", " + c.prof.firm), L(c.prof.addr), L("FRN " + c.prof.frn + " | Membership No. " + c.prof.mem), S(),
+      P(`**Subject: Request to certify the statement of accounts in Form STK-8, and Form STK-2, for ${c.co}**`), S(), L("Dear Sir or Madam,"), S(),
+      P(`We are applying in Form STK-2 under Section 248(2) of the Companies Act, 2013 to remove the name of **${c.co}** (CIN: ${c.cin}) from the register of companies.`),
+      P(`Rule 4(3)(ii) of the Companies (Removal of Names of Companies from the Register of Companies) Rules, 2016 requires a statement of accounts in Form STK-8, made up to a day not more than thirty days before the application, certified by a Chartered Accountant. Please prepare and certify the statement as at **${ordDate(c.dt.stk8)}**, showing nil assets and liabilities.`),
+      P(`Rule 6 also requires Form STK-2 to be certified by a Chartered Accountant, Company Secretary or Cost Accountant in whole-time practice. Please certify the form when we send it, planned for **${D(c, "certify")}**.`),
+      P(`${c.v.lastbs ? "The last accounts filed are for the year " + c.v.lastbs + ". " : ""}We enclose the latest balance sheet, the bank statement and the books of account for your reference. Please tell us if you need anything more.`), S(), L("Thanking you,")].concat(forCo(c, c.sig));
+  },
+  cacert(c) {
+    return [L("[To be printed on the professional's letterhead]"), S(), T("CERTIFICATE"), S(), P(`I have examined the books and records of **${c.co}** (CIN: ${c.cin}), registered office ${c.ro}, and the information and explanations given to me. On that basis I certify that, as at ${ordDate(c.dt.stk8)}:`),
+      I("1. The Company has not carried on any business or operations since " + c.since + "."), I("2. The Company has no assets and no liabilities, and no creditors."), I("3. No litigation, prosecution or legal proceeding is pending by or against the Company, according to the declaration of the directors."),
+      c.v.banks.length ? I("4. The bank account(s) of the Company are closed, or will be closed before the application, and the closure certificate is attached.") : I("4. The Company does not have any bank account."), S(),
+      L("Place: [place]"), L("Date: [date]"), S(), R("**" + c.prof.name + "**"), R(c.prof.des), R("Membership No.: " + c.prof.mem + " | FRN: " + c.prof.frn), R("UDIN: [UDIN]")];
+  },
+  cover(c) {
+    const v = c.v, att = ["Form STK-2 with the fee of Rs. 10,000", "Board resolution", v.route === "consent" ? "Consent letters of members holding " + c.cpct + "% of the paid-up capital" : "Special resolution passed at the general meeting, and the MGT-14 acknowledgement", "Indemnity bonds in Form STK-3 by every director", "Affidavits in Form STK-4 by every director", "Statement of accounts in Form STK-8, certified by a Chartered Accountant", "Statement of pending litigation"].concat(v.regulated ? ["No-objection certificate of the regulator"] : [], ["Bank closure certificate and bank statement", "Declaration on surrender of PAN and TAN", "KYC of the directors", "Certificate of incorporation, Memorandum and Articles", "Latest AOC-4 and MGT-7 acknowledgements"]);
+    return [L("Date: " + D(c, "file")), S(), L("To,"), L(c.roc), S(),
+      P(`**Subject: Application under Section 248(2) of the Companies Act, 2013 to remove the name of ${c.co} (CIN: ${c.cin}) from the register of companies**`), S(), L("Sir or Madam,"), S(),
+      P(`We, the directors of **${c.co}**, having our registered office at ${c.ro}, submit our application in Form STK-2 under Section 248(2) of the Companies Act, 2013, read with the Companies (Removal of Names of Companies from the Register of Companies) Rules, 2016, to remove the name of the Company from the register of companies, on the ground that ${c.ground}.`),
+      P(v.route === "consent" ? `The application is made on the consent of members holding ${c.cpct}% of the paid-up share capital, as Section 248(2) allows.` : `The application is made on the special resolution passed by the members at the general meeting held on ${D(c, "egm")}.`),
+      P("We enclose:")].concat(att.map((x, i) => I((i + 1) + ". " + x)), [S(), P("We request you to take the application on record and to remove the name of the Company from the register in accordance with the Act."), S(), L("Thanking you,")], forCo(c, c.sig), [S(), L("Encl.: As above")]);
+  }
+};
+WF.build = (id, v, dt, person) => B[id](ctx(v, dt), person);
+'''
+
+
+def build_packwork():
+    out = SITE / "packwork"
+    (out / "wf").mkdir(parents=True, exist_ok=True)
+    g = GEN_JS
+    a = g[: g.index("/* ---------- common company details")]
+    b = g[g.index("/* ---------- document blocks") : g.index("/* ---------- the generators")]
+    c = g[g.index("/* ---------- blocks -> html") : g.index("/* ---------- the page")]
+    c = c.replace("function zip(files) {", "function zip(files, mime) {")
+    c = c.replace("data = enc.encode(f.d)", 'data = typeof f.d === "string" ? enc.encode(f.d) : f.d')
+    c = c.replace('{ type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }', '{ type: mime || "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }')
+    assert "mime ||" in c and "typeof f.d" in c
+    script = a + "\n" + b + "\n" + c + "\n" + PW_ENGINE
+    body = '<div id="pwroot"><p>Loading the working pack...</p></div>'
+    html = shell("Working pack | Compliance Lab", "Step by step working packs: the law, your company details, a dated timeline and the draft documents.", "gen", body, script)
+    html = html.replace("</style>", PW_CSS + "</style>", 1)
+    (out / "index.html").write_text(html, encoding="utf-8")
+    (out / "wf" / "strike-off.js").write_text(PW_WF, encoding="utf-8")
+    print("Working pack page written")
+
 
 if __name__ == "__main__":
-    for step in (build_generators, build_certificates, build_calendar, build_stamp, build_excel):
+    for step in (build_generators, build_certificates, build_packwork, build_calendar, build_stamp, build_excel):
         try:
             step()
         except Exception as e:
